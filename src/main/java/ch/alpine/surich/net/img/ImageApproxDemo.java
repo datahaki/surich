@@ -11,7 +11,6 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.math.Meshgrid;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.subare.net.lay.FourierLayer;
 import ch.alpine.subare.net.lay.NetChain;
 import ch.alpine.subare.net.lay.NetLayer;
 import ch.alpine.subare.net.lay.SingletonLayer;
@@ -22,6 +21,7 @@ import ch.alpine.surich.net.BaseNetDemo;
 import ch.alpine.surich.net.NetModelData;
 import ch.alpine.surich.net.NetTrainComponent;
 import ch.alpine.surich.net.NetTrainComponentSupplier;
+import ch.alpine.surich.net.OptFourier;
 import ch.alpine.surich.net.OptLinearChain;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -63,8 +63,7 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
   private static final Scalar xFF = RealScalar.of(255.0);
   public ImageName imageName = ImageName.gray_ma;
   public Integer samples = 60;
-  public Integer numFreq = 40;
-  public Scalar sigma = RealScalar.of(10);
+  public final OptFourier optFourier = new OptFourier();
   public final OptLinearChain optLinearChain = new OptLinearChain();
 
   @Override
@@ -112,10 +111,10 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      NetLayer enhanceLayer = new FourierLayer(2, numFreq, sigma);
+      NetLayer enhanceLayer = optFourier.create(2);
       NetLayer netLayer = NetChain.join( //
           enhanceLayer, //
-          optLinearChain.create(2 * numFreq, 1), SingletonLayer.VectorToScalar);
+          optLinearChain.create(optFourier.d_out(), 1), SingletonLayer.VectorToScalar);
       return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), trainingData);
     }
 

@@ -10,15 +10,14 @@ import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
 public abstract class BaseNetDemo implements ManipulateProvider {
   private final ExecutorService executorService = Executors.newSingleThreadExecutor();
   // ---
-  @FieldFuse
-  public transient Boolean retrain = false;
+  public transient Fuse retrain = Fuse.init();
   public Integer batch_size = 20;
   public final OptParam optParam = new OptParam();
   private NetTrainComponent netTrainComponent;
@@ -27,8 +26,7 @@ public abstract class BaseNetDemo implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    if (retrain) {
-      retrain = false;
+    if (retrain.getAndClear()) {
       if (Objects.isNull(netTrainComponent) || !netTrainComponent.isRunning()) {
         NetTrainComponentSupplier netTrainComponentSupplier = supplier();
         netTrainComponent = netTrainComponentSupplier.get();
