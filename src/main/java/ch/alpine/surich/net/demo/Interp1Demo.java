@@ -84,7 +84,7 @@ class Interp1Component extends NetTrainComponentSupplier {
     protected void paintComponent(Graphics graphics, NetModel netModel) {
       NetLayer netLayer = netModel.netLayer();
       List<Rectangle> list = rectangles(1);
-      Clip eval = Clips.operator(RealScalar.of(1.5)::multiply).apply(DOMAIN);
+      Clip eval = Clips.operator(RealScalar.of(1.1)::multiply).apply(DOMAIN);
       Show show = new Show("interpolation");
       show.add(Plot.of(truth, eval));
       show.add(Plot.of(s -> (Scalar) netLayer.forward(s), eval)).setLabel("gelu");

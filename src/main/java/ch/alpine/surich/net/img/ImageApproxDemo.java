@@ -93,7 +93,7 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
       Scalar redux = RealScalar.of((double) Math.max(dimension.width - 1, dimension.height - 1));
       notes.add("network domain: ");
       notes.add(networkDomain);
-      meshgrid = Meshgrid.of(networkDomain, AwtUtil.aspect(samples, dimension));
+      meshgrid = Meshgrid.of(networkDomain, AwtUtil.aspect(samples, dimension.width, dimension.height));
       notes.add(meshgrid);
       Tensor px = meshgrid.px_incr();
       Tensor py = meshgrid.py_decr();
@@ -130,7 +130,7 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
       {
         Show show = new Show("approximation");
         Tensor image2 = Meshgrid.of(networkDomain, dimension).image(true, netLayer::forward);
-        show.add(ImagePlot.of(ImageFormat.of(image2.multiply(xFF).maps(Clips.positive(255)))));
+        show.add(ImagePlot.of(ImageFormat.of(image2.multiply(xFF).maps(Clips.positive(xFF)))));
         // show.add(ListPlot.of(trainingData.xdata()));
         show.render_autoIndent(graphics, list.get(1));
       }
