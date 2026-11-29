@@ -129,7 +129,7 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
       }
       {
         Show show = new Show("approximation");
-        Tensor image2 = Meshgrid.of(networkDomain, dimension).image(netLayer::forward);
+        Tensor image2 = Meshgrid.of(networkDomain, dimension).image(true, netLayer::forward);
         show.add(ImagePlot.of(ImageFormat.of(image2.multiply(xFF).maps(Clips.positive(255)))));
         // show.add(ListPlot.of(trainingData.xdata()));
         show.render_autoIndent(graphics, list.get(1));

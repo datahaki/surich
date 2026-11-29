@@ -7,6 +7,7 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.List;
 
+import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Rasterize;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.DensityPlot;
@@ -89,6 +90,7 @@ class Interp2Component extends NetTrainComponentSupplier {
       Show show = new Show("function");
       ScalarBinaryOperator sbo = (x, y) -> (Scalar) truth.apply(Tensors.of(x, y));
       DensityPlot densityPlot = DensityPlot.of(sbo, ext, cdg);
+      densityPlot.set(PlotOption.SEQUENTIAL, true);
       densityPlot.setPlotPoints(plotPoints);
       show.add(densityPlot);
       show.add(ListPlot.of(trainingData.xdata()));
@@ -134,6 +136,7 @@ class Interp2Component extends NetTrainComponentSupplier {
           return (Scalar) netLayer.forward(p).subtract(truth.apply(p));
         };
         DensityPlot densityPlot = DensityPlot.of(sbo, ext, cdg);
+        densityPlot.set(PlotOption.SEQUENTIAL, true);
         densityPlot.setPlotPoints(plotPoints);
         show.add(densityPlot);
         show.add(ListPlot.of(trainingData.xdata()));
