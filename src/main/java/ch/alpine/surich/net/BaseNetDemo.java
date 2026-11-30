@@ -10,8 +10,8 @@ import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.Fuse;
 
 @ReflectionMarker
 public abstract class BaseNetDemo implements ManipulateProvider {
