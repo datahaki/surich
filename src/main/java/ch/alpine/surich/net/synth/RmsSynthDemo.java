@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.surich.net.demo;
+package ch.alpine.surich.net.synth;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;

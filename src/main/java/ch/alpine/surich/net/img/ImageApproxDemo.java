@@ -31,7 +31,6 @@ import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.io.ImageFormat;
-import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.itp.Interpolation;
 import ch.alpine.tensor.itp.LinearInterpolation;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -54,14 +53,7 @@ class ImageApproxDemo extends BaseNetDemo {
 
 @ReflectionMarker
 class ImageApproxComponent extends NetTrainComponentSupplier {
-  enum ImageName {
-    gray_wa,
-    gray_ma,
-    gray_ec,
-  }
-
-  private static final Scalar xFF = RealScalar.of(255.0);
-  public ImageName imageName = ImageName.gray_ma;
+  public GrayscaleImage imageName = GrayscaleImage.ma;
   public Integer samples = 60;
   public final OptFourier optFourier = new OptFourier();
   public final OptLinearChain optLinearChain = new OptLinearChain();
@@ -80,9 +72,9 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
 
     public InnerComponent() {
       super(seed);
-      image = Import.of("ch/alpine/surich/net/img/" + imageName.name() + ".jpg");
+      image = imageName.load_unitize();
       dimension = new Dimension(Unprotect.dimension1(image), image.length());
-      Interpolation interpolation = LinearInterpolation.of(Transpose.of(Reverse.of(image.divide(xFF))));
+      Interpolation interpolation = LinearInterpolation.of(Transpose.of(Reverse.of(image)));
       {
         Scalar redux = RealScalar.of((double) Math.max(dimension.width, dimension.height));
         // for example [0, 1] x [0, 0.75]
@@ -94,7 +86,7 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
       notes.add("network domain: ");
       notes.add(networkDomain);
       meshgrid = Meshgrid.of(networkDomain, AwtUtil.aspect(samples, dimension.width, dimension.height));
-      notes.add(meshgrid);
+      notes.add("w x h = " + meshgrid.width() + " x " + meshgrid.height());
       Tensor px = meshgrid.px_incr();
       Tensor py = meshgrid.py_decr();
       Tensor xdata = Tensors.reserve(samples * samples);
@@ -124,13 +116,15 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
       List<Rectangle> list = rectangles(2);
       {
         Show show = new Show("original");
-        show.add(ImagePlot.of(ImageFormat.of(image)));
+        show.add(ImagePlot.of(ImageFormat.of(image.multiply(GrayscaleImage.xFF))));
         show.render_autoIndent(graphics, list.get(0));
       }
       {
         Show show = new Show("approximation");
         Tensor image2 = Meshgrid.of(networkDomain, dimension).image(true, netLayer::forward);
-        show.add(ImagePlot.of(ImageFormat.of(image2.multiply(xFF).maps(Clips.positive(xFF)))));
+        show.add(ImagePlot.of(ImageFormat.of(image2.multiply(GrayscaleImage.xFF)
+        // .maps(Clips.positive(ImageName.xFF))
+        )));
         // show.add(ListPlot.of(trainingData.xdata()));
         show.render_autoIndent(graphics, list.get(1));
       }

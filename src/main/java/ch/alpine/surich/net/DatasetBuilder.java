@@ -23,7 +23,7 @@ public class DatasetBuilder {
   public static DatasetBuilder of(Tensor matrix) {
     MatrixQ.require(matrix);
     String[] strings = matrix.get(0).stream().map(Tensor::toString).toArray(String[]::new);
-    return new DatasetBuilder(strings, Drop.head(matrix, 1));
+    return new DatasetBuilder(strings, Drop.HEAD.of(matrix, 1));
   }
 
   private final String[] header;

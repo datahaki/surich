@@ -1,9 +1,6 @@
 // code by jph
 package ch.alpine.surich.net;
 
-import java.awt.Graphics;
-import java.awt.Point;
-import java.util.List;
 import java.util.Optional;
 
 import ch.alpine.bridge.fig.Show;
@@ -12,8 +9,6 @@ import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.MatrixPlot;
 import ch.alpine.subare.net.lay.NetLayer;
 import ch.alpine.subare.net.lay.NetLayers;
-import ch.alpine.subare.net.mod.NetModel;
-import ch.alpine.subare.net.mod.NetModels;
 import ch.alpine.subare.net.run.NetParamDeltaTracker;
 import ch.alpine.subare.net.run.NetParamStatTracker;
 import ch.alpine.subare.net.run.NetTrain;
@@ -25,16 +20,6 @@ import ch.alpine.tensor.sca.Sign;
 
 public enum NetShows {
   ;
-  public static int layers(Graphics graphics, Point point, NetModel netModel) {
-    List<String> list = NetModels.toString(netModel);
-    int piy = 16;
-    for (String string : list) {
-      graphics.drawString(string, point.x, point.y + piy);
-      piy += 16;
-    }
-    return piy;
-  }
-
   public static Show loss(TableBuilder tloss) {
     Show show = new Show("losses");
     Tensor[] tensors = tloss.oneToMany();
