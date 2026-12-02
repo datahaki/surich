@@ -80,13 +80,16 @@ class ImageConv1Component extends NetTrainComponentSupplier {
       Tensor mask = NormalizeTotal.FUNCTION.apply( //
           Subdivide.intermediate_increasing(Clips.absolute(Rational.HALF), blur_width).maps(wf.get()));
       Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v)).maps(Tensors::of);
-      Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1)).maps(Tensors::of);
+      Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
+      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize, d_in);
+      NetLayers.initialize(convolutionLayer);
+      convolutionLayer.forwardBatch(xdata).subtract(ydata);
       trainingData = new TrainingData(xdata, ydata);
     }
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize, d_in, d_out);
+      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize, d_in);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);
@@ -116,7 +119,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
         show.render_autoIndent(graphics, list.get(0));
       }
       final Tensor pdata = netLayer.forwardBatch(trainingData.xdata());
-      final Tensor image = pdata.get(Tensor.ALL, Tensor.ALL, 0);
+      final Tensor image = pdata;
       {
         Show show = new Show("network output");
         Tensor preim = image;
@@ -127,7 +130,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
       }
       {
         Show show = new Show("error");
-        Tensor preim = image.subtract(trainingData.ydata().get(Tensor.ALL, Tensor.ALL, 0));
+        Tensor preim = image.subtract(trainingData.ydata());
         show.add(MatrixPlot.of(preim, true));
         show.render_autoIndent(graphics, list.get(2));
       }
