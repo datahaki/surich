@@ -28,7 +28,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Subdivide;
@@ -60,8 +59,6 @@ class ImageConv1Component extends NetTrainComponentSupplier {
   public WindowFunctions wf = WindowFunctions.DIRICHLET;
   public Integer blur_width = 5;
   public Integer kernelSize = 3;
-  public final Integer d_in = 1;
-  public final Integer d_out = 1;
   public Scalar l2 = RealScalar.of(0.001);
   public ErrorType errorType = ErrorType._SquaredErrorLoss;
   public Boolean clip_xFF = false;
@@ -79,9 +76,9 @@ class ImageConv1Component extends NetTrainComponentSupplier {
       final Tensor image = imageName.load_unitize();
       Tensor mask = NormalizeTotal.FUNCTION.apply( //
           Subdivide.intermediate_increasing(Clips.absolute(Rational.HALF), blur_width).maps(wf.get()));
-      Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v)).maps(Tensors::of);
+      Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v));
       Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
-      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize, d_in);
+      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize);
       NetLayers.initialize(convolutionLayer);
       convolutionLayer.forwardBatch(xdata).subtract(ydata);
       trainingData = new TrainingData(xdata, ydata);
@@ -89,7 +86,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize, d_in);
+      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);
@@ -114,7 +111,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
       List<Rectangle> list = GraphicsGrid.row(3, rectangle);
       {
         Show show = new Show("horz. blurred image");
-        Tensor image = trainingData.xdata().get(Tensor.ALL, Tensor.ALL, 0);
+        Tensor image = trainingData.xdata();
         show.add(ImagePlot.of(ImageFormat.of(image.multiply(GrayscaleImage.xFF))));
         show.render_autoIndent(graphics, list.get(0));
       }
