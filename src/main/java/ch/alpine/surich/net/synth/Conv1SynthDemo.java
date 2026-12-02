@@ -49,7 +49,7 @@ class Conv1SynthComponent extends NetTrainComponentSupplier {
   }
 
   private NetLayer create() {
-    ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize, d_in, d_out);
+    ConvolutionLayer convolutionLayer = ConvolutionLayer.of(kernelSize, d_in, d_out);
     convolutionLayer.netRegularization = NoRegularization.INSTANCE;
     return convolutionLayer;
   }

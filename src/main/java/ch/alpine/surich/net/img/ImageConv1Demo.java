@@ -78,7 +78,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
           Subdivide.intermediate_increasing(Clips.absolute(Rational.HALF), blur_width).maps(wf.get()));
       Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v));
       Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
-      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(kernelSize);
       NetLayers.initialize(convolutionLayer);
       convolutionLayer.forwardBatch(xdata).subtract(ydata);
       trainingData = new TrainingData(xdata, ydata);
@@ -86,7 +86,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(kernelSize);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);

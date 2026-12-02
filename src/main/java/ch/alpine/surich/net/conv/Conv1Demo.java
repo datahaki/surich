@@ -98,7 +98,7 @@ class Conv1Component extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = new ConvolutionLayer(kernelSize, d_in, d_out);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.of(kernelSize, d_in, d_out);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);
