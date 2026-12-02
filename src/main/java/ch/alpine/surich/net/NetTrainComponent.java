@@ -37,7 +37,7 @@ import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 public abstract class NetTrainComponent extends JComponent implements NetTrainListener {
-  private final Watchdog watchdog = SoftWatchdog.barking(Quantity.of(50, "ms"));
+  private final Watchdog watchdog = SoftWatchdog.barking(Quantity.of(200, "ms"));
   private final NetParamStatTracker netParamStatTracker = new NetParamStatTracker();
   private final NetParamDeltaTracker netParamDeltaTracker = new NetParamDeltaTracker();
   private volatile boolean running = true;

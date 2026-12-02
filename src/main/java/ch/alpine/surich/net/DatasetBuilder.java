@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.surich.net;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.IntStream;
@@ -34,8 +35,20 @@ public class DatasetBuilder {
     this.matrix = matrix;
   }
 
+  public int columns() {
+    return header.length;
+  }
+
+  public void setUnit(Enum<? extends ColumnMarker> e, Unit unit) {
+    setUnit(e.ordinal(), unit);
+  }
+
   public void setUnit(int col, Unit unit) {
     matrix.set(s -> Quantity.of((Scalar) s, unit), Tensor.ALL, col);
+  }
+
+  public int encode(Enum<? extends ColumnMarker> e) {
+    return encode(e.ordinal());
   }
 
   public int encode(int col) {
@@ -47,13 +60,27 @@ public class DatasetBuilder {
     return map.size();
   }
 
+  public int distinctCount(Enum<? extends ColumnMarker> e) {
+    return distinctCount(e.ordinal());
+  }
+
   public int distinctCount(int col) {
     return (int) matrix.get(Tensor.ALL, col).stream().distinct().count();
   }
 
-  public void rescale(int col) {
+  public Rescale rescale(Enum<? extends ColumnMarker> e) {
+    return rescale(e.ordinal());
+  }
+
+  public Rescale rescale(int col) {
     Rescale rescale = new Rescale(matrix.get(Tensor.ALL, col));
     matrix.set(rescale.result(), Tensor.ALL, col);
+    return rescale;
+  }
+
+  @SafeVarargs
+  public final Tensor extract(Enum<? extends ColumnMarker>... es) {
+    return extract(Arrays.stream(es).mapToInt(Enum::ordinal).toArray());
   }
 
   public Tensor extract(int... cols) {
@@ -61,6 +88,17 @@ public class DatasetBuilder {
         .map(row -> Tensor.of(IntStream.of(cols) //
             .mapToObj(row::Get), cols.length)), //
         matrix.length());
+  }
+
+  public Tensor extractRange(int i, int j) {
+    return Tensor.of(matrix.stream() //
+        .map(row -> Tensor.of(IntStream.range(i, j) //
+            .mapToObj(row::Get), j - i)), //
+        matrix.length());
+  }
+
+  public Tensor single(Enum<? extends ColumnMarker> e) {
+    return single(e.ordinal());
   }
 
   public Tensor single(int col) {

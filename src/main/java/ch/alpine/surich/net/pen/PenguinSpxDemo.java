@@ -26,11 +26,15 @@ import ch.alpine.surich.net.NetModelData;
 import ch.alpine.surich.net.NetTrainComponent;
 import ch.alpine.surich.net.NetTrainComponentSupplier;
 import ch.alpine.surich.net.OptLinearChain;
+import ch.alpine.surich.net.pen.PenguinDataset.Column;
 import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.nrm.Vector2Norm;
 
+/** purpose of demo:
+ * from mixed type data (island, ..., sex)
+ * to predict both: penguin species (category 0, 1, or 2) and weight */
 @ReflectionMarker
 class PenguinSpxDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
@@ -64,12 +68,12 @@ class PenguinSpxComponent extends NetTrainComponentSupplier {
       // assignment of random labels to points
       trainingData = new TrainingData( //
           datasetBuilder.extract(1, 2, 3, 4, 6), //
-          datasetBuilder.extract(0, 5)); // species and mass
+          datasetBuilder.extract(Column.species, Column.body_mass)); // species and mass
     }
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      int vi = datasetBuilder.distinctCount(1); // island
+      int vi = datasetBuilder.distinctCount(Column.island); // island
       NetLayer fi = NetChain.join(SingletonLayer.VectorToScalar, new UnitVectorLayer(vi));
       NetLayer fn = IdentityLayer.INSTANCE;
       NetLayer netLayer = NetChain.join( //

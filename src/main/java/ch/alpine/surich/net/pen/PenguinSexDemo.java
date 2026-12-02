@@ -26,6 +26,7 @@ import ch.alpine.surich.net.NetModelData;
 import ch.alpine.surich.net.NetTrainComponent;
 import ch.alpine.surich.net.NetTrainComponentSupplier;
 import ch.alpine.surich.net.OptLinearChain;
+import ch.alpine.surich.net.pen.PenguinDataset.Column;
 import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Range;
@@ -33,6 +34,9 @@ import ch.alpine.tensor.red.Entrywise;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Round;
 
+/** purpose of demo:
+ * from mixed type data (species, island, ..., body mass)
+ * to predict penguin sex, i.e. binary prediction */
 @ReflectionMarker
 class PenguinSexDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
@@ -66,13 +70,13 @@ class PenguinSexComponent extends NetTrainComponentSupplier {
       // assignment of random labels to points
       trainingData = new TrainingData( //
           datasetBuilder.extract(0, 1, 2, 3, 4, 5), //
-          datasetBuilder.single(6));
+          datasetBuilder.single(Column.sex));
     }
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      int vs = datasetBuilder.distinctCount(0); // species
-      int vi = datasetBuilder.distinctCount(1); // island
+      int vs = datasetBuilder.distinctCount(Column.species);
+      int vi = datasetBuilder.distinctCount(Column.island);
       NetLayer fs = NetChain.join(SingletonLayer.VectorToScalar, new UnitVectorLayer(vs));
       NetLayer fi = NetChain.join(SingletonLayer.VectorToScalar, new UnitVectorLayer(vi));
       NetLayer fn = IdentityLayer.INSTANCE;
