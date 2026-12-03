@@ -43,7 +43,7 @@ public abstract class BaseNetDemo implements ManipulateProvider {
       }
     }
     return Objects.isNull(netTrainComponent) //
-        ? new JLabel("press button", SwingConstants.CENTER)
+        ? new JLabel("press button to start", SwingConstants.CENTER)
         : netTrainComponent;
   }
 

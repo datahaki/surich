@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.awt.VerticalTextDrawer;
-import ch.alpine.bridge.fig.GraphicsGrid;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.fig.plt.MatrixPlot;
@@ -39,7 +38,7 @@ import ch.alpine.tensor.sca.Round;
 import ch.alpine.tensor.sca.win.WindowFunctions;
 
 @ReflectionMarker
-class ImageConv1Demo extends BaseNetDemo {
+class GrayConv1Demo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
   public final NetTrainComponentSupplier supplier = new ImageConv1Component();
 
@@ -49,7 +48,7 @@ class ImageConv1Demo extends BaseNetDemo {
   }
 
   static void main() {
-    new ImageConv1Demo().runStandalone();
+    new GrayConv1Demo().runStandalone();
   }
 }
 
@@ -80,7 +79,10 @@ class ImageConv1Component extends NetTrainComponentSupplier {
       Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
       ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(kernelSize);
       NetLayers.initialize(convolutionLayer);
-      convolutionLayer.forwardBatch(xdata).subtract(ydata);
+      {
+        // dimensionality check:
+        convolutionLayer.forwardBatch(xdata).subtract(ydata);
+      }
       trainingData = new TrainingData(xdata, ydata);
     }
 
@@ -95,7 +97,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
     @Override
     protected void paintComponent(Graphics graphics, NetModel netModel) {
       NetLayer netLayer = netModel.netLayer();
-      Rectangle rectangle = rectangles(1).get(0);
+      List<Rectangle> list = rectangles(4);
       {
         Tensor allP = NetLayers.parameters(netLayer).findFirst().orElseThrow().maps(Round._3);
         List<String> list2 = allP //
@@ -103,17 +105,13 @@ class ImageConv1Component extends NetTrainComponentSupplier {
             .map(Object::toString) //
             .collect(Collectors.toList());
         list2.add(0, "Kernel " + Dimensions.of(allP));
-        VerticalTextDrawer.draw(graphics, list2, rectangle, 14f);
+        VerticalTextDrawer.draw(graphics, list2, list.get(0), 14f);
       }
-      int indent = 100;
-      rectangle.x += indent;
-      rectangle.width -= indent + 100;
-      List<Rectangle> list = GraphicsGrid.row(3, rectangle);
       {
         Show show = new Show("horz. blurred image");
         Tensor image = trainingData.xdata();
         show.add(ImagePlot.of(ImageFormat.of(image.multiply(GrayscaleImage.xFF))));
-        show.render_autoIndent(graphics, list.get(0));
+        show.render_autoIndent(graphics, list.get(1));
       }
       final Tensor pdata = netLayer.forwardBatch(trainingData.xdata());
       final Tensor image = pdata;
@@ -123,7 +121,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
         if (clip_xFF)
           preim = preim.maps(Clips.unit());
         show.add(ImagePlot.of(ImageFormat.of(preim.multiply(GrayscaleImage.xFF))));
-        show.render_autoIndent(graphics, list.get(1));
+        show.render_autoIndent(graphics, list.get(3));
       }
       {
         Show show = new Show("error");
