@@ -41,6 +41,7 @@ class Conv1SynthComponent extends NetTrainComponentSupplier {
   public Integer kernelSize = 3;
   public Integer d_in = 2;
   public Integer d_out = 4;
+  public Boolean bias = false;
   public Integer length = 6;
 
   @Override
@@ -49,7 +50,7 @@ class Conv1SynthComponent extends NetTrainComponentSupplier {
   }
 
   private NetLayer create() {
-    ConvolutionLayer convolutionLayer = ConvolutionLayer.of(kernelSize, d_in, d_out);
+    ConvolutionLayer convolutionLayer = ConvolutionLayer.of(bias, kernelSize, d_in, d_out);
     convolutionLayer.netRegularization = NoRegularization.INSTANCE;
     return convolutionLayer;
   }

@@ -60,6 +60,7 @@ class ColorConv1Component extends NetTrainComponentSupplier {
   public WindowFunctions wf = WindowFunctions.DIRICHLET;
   public Integer blur_width = 5;
   public Integer kernelSize = 3;
+  public Boolean bias = false;
   public Tensor redux = Tensors.vector(.2, .3, .4, .0);
   public Scalar l2 = RealScalar.of(0.001);
   public ErrorType errorType = ErrorType._SquaredErrorLoss;
@@ -81,7 +82,7 @@ class ColorConv1Component extends NetTrainComponentSupplier {
       Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v));
       Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
       ydata = TensorMap.of(redux::dot, ydata, 2);
-      ConvolutionLayer convolutionLayer = ConvolutionLayer.toScalar(kernelSize, 4);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.toScalar(bias, kernelSize, 4);
       NetLayers.initialize(convolutionLayer);
       convolutionLayer.forwardBatch(xdata).subtract(ydata);
       trainingData = new TrainingData(xdata, ydata);
@@ -89,7 +90,7 @@ class ColorConv1Component extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = ConvolutionLayer.toScalar(kernelSize, 4);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.toScalar(bias, kernelSize, 4);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);

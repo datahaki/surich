@@ -62,6 +62,7 @@ class Conv1Component extends NetTrainComponentSupplier {
   public Integer kernelSize = 3;
   public final Integer d_in = 1;
   public Integer d_out = 2;
+  public Boolean bias = false;
   public Integer length = 30;
   public Scalar l2 = RealScalar.of(0.01);
   public ErrorType errorType = ErrorType._SquaredErrorLoss;
@@ -98,7 +99,7 @@ class Conv1Component extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = ConvolutionLayer.of(kernelSize, d_in, d_out);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.of(bias, kernelSize, d_in, d_out);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);

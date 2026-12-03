@@ -58,6 +58,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
   public WindowFunctions wf = WindowFunctions.DIRICHLET;
   public Integer blur_width = 5;
   public Integer kernelSize = 3;
+  public Boolean bias = false;
   public Scalar l2 = RealScalar.of(0.001);
   public ErrorType errorType = ErrorType._SquaredErrorLoss;
   public Boolean clip_xFF = false;
@@ -77,7 +78,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
           Subdivide.intermediate_increasing(Clips.absolute(Rational.HALF), blur_width).maps(wf.get()));
       Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v));
       Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
-      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(kernelSize);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(bias, kernelSize);
       NetLayers.initialize(convolutionLayer);
       {
         // dimensionality check:
@@ -88,7 +89,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(kernelSize);
+      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(bias, kernelSize);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);
