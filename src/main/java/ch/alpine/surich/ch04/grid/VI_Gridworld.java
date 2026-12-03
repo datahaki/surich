@@ -2,6 +2,10 @@
 // inspired by Shangtong Zhang
 package ch.alpine.surich.ch04.grid;
 
+import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.plt.ImagePlot;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ValueIteration;
 import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
@@ -9,8 +13,9 @@ import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.val.DiscreteValueFunctions;
 import ch.alpine.surich.util.gfx.StateRasters;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.io.Export;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.img.ImageResize;
+import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.sca.Chop;
 
 /** solving grid world
@@ -35,9 +40,10 @@ import ch.alpine.tensor.sca.Chop;
  * {3, 1} -2
  * {3, 2} -1
  * {3, 3} 0 */
-enum VI_Gridworld {
-  ;
-  static void main() throws Exception {
+@ReflectionMarker
+class VI_Gridworld extends ShowManipulate {
+  @Override
+  public Show getShow() {
     Ch04Gridworld gridworld = new Ch04Gridworld();
     GridworldRaster gridworldStateRaster = new GridworldRaster(gridworld);
     ValueIteration vi = new ValueIteration(gridworld);
@@ -45,8 +51,13 @@ enum VI_Gridworld {
     DiscreteUtils.print(vi.vs());
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gridworld, vi.vs(), null);
     Policies.print(policy, gridworld.states());
-    Export.of(HomeDirectory.Pictures.resolve("gridworld_vs_vi.png"), //
-        StateRasters.vs(gridworldStateRaster, DiscreteValueFunctions.rescaled(vi.vs())));
-    // GridworldHelper.render(gridworld, vi.vs())
+    Tensor tensor = StateRasters.vs(gridworldStateRaster, DiscreteValueFunctions.rescaled(vi.vs()));
+    Show show = new Show();
+    show.add(ImagePlot.of(ImageFormat.of(tensor), ImageResize.DEGREE_0));
+    return show;
+  }
+
+  static void main() {
+    new VI_Gridworld().runStandalone();
   }
 }

@@ -4,7 +4,8 @@ package ch.alpine.surich.ch03.grid;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.IterativePolicyEvaluation;
 import ch.alpine.subare.pol.EquiprobablePolicy;
 import ch.alpine.subare.util.DiscreteUtils;
@@ -38,7 +39,8 @@ import ch.alpine.tensor.sca.Round;
  * {4, 2} -1.2
  * {4, 3} -1.4
  * {4, 4} -2.0 */
-class IPE_Gridworld implements ShowProvider {
+@ReflectionMarker
+class IPE_Gridworld extends ShowManipulate {
   @Override
   public Show getShow() {
     Ch03Gridworld gridworld = new Ch03Gridworld();

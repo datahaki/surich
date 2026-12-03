@@ -7,7 +7,7 @@ import java.util.Map.Entry;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.surich.ch02.Agent;
 import ch.alpine.surich.ch02.EGreedyAgent;
 import ch.alpine.surich.ch02.GradientAgent;
@@ -23,8 +23,8 @@ import ch.alpine.tensor.alg.Range;
 
 /** chapter 2:
  * Multi-arm Bandits */
-enum Training implements ShowProvider {
-  INSTANCE;
+class Training extends ShowManipulate {
+  public Integer epochs = 100;
 
   static Judger train(int epochs) {
     final int n = 3;
@@ -47,7 +47,7 @@ enum Training implements ShowProvider {
 
   @Override
   public Show getShow() {
-    Judger judger = train(100);
+    Judger judger = train(epochs);
     judger.ranking();
     Map<Agent, Tensor> map = judger.map();
     Show show = new Show();
@@ -59,6 +59,6 @@ enum Training implements ShowProvider {
   }
 
   static void main() {
-    INSTANCE.runStandalone();
+    new Training().runStandalone();
   }
 }

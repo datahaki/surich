@@ -4,7 +4,8 @@ package ch.alpine.surich.ch03.grid;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.val.DiscreteVs;
@@ -40,7 +41,8 @@ import ch.alpine.tensor.sca.Round;
  * {4, 2} 14.4
  * {4, 3} 13.0
  * {4, 4} 11.7 */
-class AVI_Gridworld implements ShowProvider {
+@ReflectionMarker
+class AVI_Gridworld extends ShowManipulate {
   @Override
   public Show getShow() {
     Ch03Gridworld gridworld = new Ch03Gridworld();
