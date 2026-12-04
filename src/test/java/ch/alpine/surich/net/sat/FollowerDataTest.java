@@ -20,9 +20,14 @@ class FollowerDataTest {
   void test() {
     Random random = new Random();
     int l = 8;
+    int samples = 20;
     FollowerData synData = new FollowerData(l, 10);
-    TrainingData trainingData = synData.next(random, 20);
+    TrainingData trainingData = synData.next(random, samples);
     assertEquals(trainingData.xdata().get(0).length(), l);
+    for (int i = 0; i < samples; ++i) {
+      String string = trainingData.xdata().get(i) + " -> " + trainingData.ydata().get(i);
+      IO.println(string);
+    }
   }
 
   @Test

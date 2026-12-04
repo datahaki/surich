@@ -5,6 +5,7 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.util.List;
 
+import ch.alpine.bridge.fig.GraphicsGrid;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListDiscretePlot;
 import ch.alpine.bridge.math.SI;
@@ -27,17 +28,14 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Range;
-import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.red.Entrywise;
 import ch.alpine.tensor.red.Total;
-import ch.alpine.tensor.sca.Clip;
-import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
-class SelfAttentionDemo extends BaseNetDemo {
+class FollowerDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new SelfAttentionComponent();
+  public final NetTrainComponentSupplier supplier = new FollowerComponent();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -45,17 +43,17 @@ class SelfAttentionDemo extends BaseNetDemo {
   }
 
   static void main() {
-    new SelfAttentionDemo().runStandalone();
+    new FollowerDemo().runStandalone();
   }
 }
 
 @ReflectionMarker
-class SelfAttentionComponent extends NetTrainComponentSupplier {
-  public static final Clip DOMAIN = Clips.absoluteOne();
+class FollowerComponent extends NetTrainComponentSupplier {
   public Integer samples = 100;
   public Integer v = 9;
-  public Integer length = 10;
-  public Integer d_k = 16;
+  public Integer length = 8;
+  public Integer d_k = 24;
+  public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
 
   @Override
@@ -64,17 +62,22 @@ class SelfAttentionComponent extends NetTrainComponentSupplier {
   }
 
   class InnerComponent extends NetTrainComponent {
-    final CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
     final TrainingData trainingData;
+    final TrainingData validateData;
+
+    TrainingData createTrainingData() {
+      return new FollowerData(length, v).next(randomGenerator, samples);
+    }
 
     public InnerComponent() {
       super(seed);
-      trainingData = new FollowerData(length, v).next(randomGenerator, samples);
+      trainingData = createTrainingData();
+      validateData = createTrainingData();
     }
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      SelfAttentionLayer selfAttentionLayer = SelfAttentionLayer.of(v, d_k, false);
+      SelfAttentionLayer selfAttentionLayer = SelfAttentionLayer.of(v, d_k, causal);
       selfAttentionLayer.netRegularization = L2Regularization.of(l2);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(v), //
@@ -85,20 +88,23 @@ class SelfAttentionComponent extends NetTrainComponentSupplier {
       return new NetModelData(netModel, trainingData);
     }
 
-    @Override
-    protected void paintComponent(Graphics graphics, NetModel netModel) {
-      NetLayer netLayer = netModel.netLayer();
-      List<Rectangle> list = rectangles(1);
-      // Clip eval = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
+    private Show eval(NetLayer netLayer, String string, TrainingData trainingData) {
       Show show = new Show();
-      // show.add(DensityPlot.of((x, y) -> (Scalar) netLayer.forward(Tensors.of(x, y)), ext, foreAndBackPalettes.cdb()));
       Tensor xdata = trainingData.xdata();
       Tensor ydata = trainingData.ydata();
       Tensor apply = Entrywise.eq().apply(netLayer.forwardBatch(xdata), ydata);
       Scalar ratio = Total.ofVector(apply).divide(RealScalar.of(apply.length()));
-      show.setShowLabel("success: " + SI.PERCENT.unitConvert(ratio).maps(Round._2));
+      show.setShowLabel(string + " success: " + SI.PERCENT.unitConvert(ratio).maps(Round._2));
       show.add(ListDiscretePlot.of(Range.of(0, apply.length()), apply));
-      show.render_autoIndent(graphics, list.get(0));
+      return show;
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics, NetModel netModel) {
+      NetLayer netLayer = netModel.netLayer();
+      List<Rectangle> list = GraphicsGrid.column(2, rectangles(1).get(0));
+      eval(netLayer, "training", trainingData).render_autoIndent(graphics, list.get(0));
+      eval(netLayer, "validate", validateData).render_autoIndent(graphics, list.get(1));
     };
   }
 }
