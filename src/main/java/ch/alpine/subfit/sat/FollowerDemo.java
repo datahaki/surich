@@ -16,7 +16,8 @@ import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
-import ch.alpine.subnet.lay.att.SelfAttentionLayer;
+import ch.alpine.subnet.lay.att.RopeSelfAttentionLayer;
+import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.lin.LinearLayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
@@ -77,13 +78,56 @@ class FollowerComponent extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      SelfAttentionLayer selfAttentionLayer = SelfAttentionLayer.of(v, d_k, causal);
-      selfAttentionLayer.netRegularization = L2Regularization.of(l2);
+      // SelfAttentionLayer selfAttentionLayer = SelfAttentionLayer.of(v, d_k, causal);
+      // selfAttentionLayer.netRegularization = L2Regularization.of(l2);
+      // NetLayer netLayer = NetChain.join( //
+      // new UnitVectorLayer(v), //
+      // selfAttentionLayer, //
+      // new ExtractLayer(length - 1), //
+      // new LinearLayer(d_k, v));
+      // NetModel netModel = NetModels.softmax_argMax(netLayer);
+      ///////////////
+      // RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(v, d_k, causal);
+      // ropeAttentionLayer.netRegularization = L2Regularization.of(l2);
+      // LinearLayer linearLayer = new LinearLayer(d_k, v);
+      // linearLayer.netRegularization = L2Regularization.of(l2);
+      // NetLayer netLayer = NetChain.join( //
+      // new UnitVectorLayer(v), //
+      // ropeAttentionLayer, //
+      // new ExtractLayer(length - 1), //
+      // linearLayer);
+      // NetModel netModel = NetModels.softmax_argMax(netLayer);
+      ///////////////
+      // int dHidden = d_k;
+      // RopeSelfAttentionLayer attn1 = RopeSelfAttentionLayer.of(v, dHidden, causal);
+      // attn1.netRegularization = L2Regularization.of(l2);
+      // RopeSelfAttentionLayer attn2 = RopeSelfAttentionLayer.of(dHidden, dHidden, causal);
+      // attn2.netRegularization = L2Regularization.of(l2);
+      // LinearLayer linearLayer = new LinearLayer(dHidden, v);
+      // linearLayer.netRegularization = L2Regularization.of(l2);
+      // NetLayer netLayer = NetChain.join( //
+      // new UnitVectorLayer(v), //
+      // attn1, //
+      // attn2, //
+      // new ExtractLayer(length - 1), //
+      // linearLayer);
+      // NetModel netModel = NetModels.softmax_argMax(netLayer);
+      ///////////////////
+      boolean bias = true;
+      int kernelSize = 2;
+      int extractIndex = length - kernelSize; // adjust to length - 1 if Convolution1DLayer pads to preserve length
+      Convolution1DLayer conv1D = Convolution1DLayer.of(bias, kernelSize, v, d_k);
+      conv1D.netRegularization = L2Regularization.of(l2);
+      RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(d_k, d_k, causal);
+      ropeAttentionLayer.netRegularization = L2Regularization.of(l2);
+      LinearLayer linearLayer = new LinearLayer(d_k, v);
+      linearLayer.netRegularization = L2Regularization.of(l2);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(v), //
-          selfAttentionLayer, //
-          new ExtractLayer(length - 1), //
-          new LinearLayer(d_k, v));
+          conv1D, //
+          ropeAttentionLayer, //
+          new ExtractLayer(extractIndex), //
+          linearLayer);
       NetModel netModel = NetModels.softmax_argMax(netLayer);
       return new NetModelData(netModel, trainingData);
     }
