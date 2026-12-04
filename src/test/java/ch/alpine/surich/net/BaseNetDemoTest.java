@@ -8,15 +8,15 @@ import org.junit.jupiter.api.TestFactory;
 
 import ch.alpine.bridge.cgr.InstanceDiscovery;
 import ch.alpine.bridge.cgr.InstanceRecord;
-import ch.alpine.subare.net.lay.NetLayer;
-import ch.alpine.subare.net.lay.NetLayers;
-import ch.alpine.subare.net.los.LossFunction;
-import ch.alpine.subare.net.los.NetLoss;
-import ch.alpine.subare.net.mod.NetModel;
-import ch.alpine.subare.net.mod.NetModels;
-import ch.alpine.subare.net.opt.NetOptimizers;
-import ch.alpine.subare.net.run.NetTrain;
-import ch.alpine.subare.net.run.TrainingData;
+import ch.alpine.subnet.lay.NetLayer;
+import ch.alpine.subnet.lay.NetLayers;
+import ch.alpine.subnet.los.LossFunction;
+import ch.alpine.subnet.los.NetLoss;
+import ch.alpine.subnet.mod.NetModel;
+import ch.alpine.subnet.mod.NetModels;
+import ch.alpine.subnet.opt.NetOptimizers;
+import ch.alpine.subnet.run.NetTrain;
+import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.chq.DeterminateTensorQ;
 

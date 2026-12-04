@@ -2,8 +2,8 @@
 package ch.alpine.surich.net;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.subare.net.lay.FourierLayer;
-import ch.alpine.subare.net.lay.NetLayer;
+import ch.alpine.subnet.lay.NetLayer;
+import ch.alpine.subnet.lay.emb.FourierLayer;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 

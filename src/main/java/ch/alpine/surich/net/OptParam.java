@@ -2,8 +2,8 @@
 package ch.alpine.surich.net;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.subare.net.opt.NetOptimizerFactory;
-import ch.alpine.subare.net.opt.NetOptimizers;
+import ch.alpine.subnet.opt.NetOptimizerFactory;
+import ch.alpine.subnet.opt.NetOptimizers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 

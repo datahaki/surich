@@ -2,13 +2,13 @@
 package ch.alpine.surich.net.synth;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.subare.net.lay.NetLayer;
-import ch.alpine.subare.net.lay.NetLayers;
-import ch.alpine.subare.net.lay.SwiGLULayer;
-import ch.alpine.subare.net.los.SquaredErrorLoss;
-import ch.alpine.subare.net.mod.NetModel;
-import ch.alpine.subare.net.reg.NoRegularization;
-import ch.alpine.subare.net.run.TrainingData;
+import ch.alpine.subnet.lay.NetLayer;
+import ch.alpine.subnet.lay.NetLayers;
+import ch.alpine.subnet.lay.lin.SwiGLULayer;
+import ch.alpine.subnet.los.SquaredErrorLoss;
+import ch.alpine.subnet.mod.NetModel;
+import ch.alpine.subnet.reg.NoRegularization;
+import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.surich.net.BaseNetDemo;
 import ch.alpine.surich.net.NetModelData;
 import ch.alpine.surich.net.NetTrainComponent;

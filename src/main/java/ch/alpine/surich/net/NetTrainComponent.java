@@ -20,13 +20,13 @@ import ch.alpine.bridge.fig.GraphicsGrid;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.wdog.SoftWatchdog;
 import ch.alpine.bridge.wdog.Watchdog;
-import ch.alpine.subare.net.lay.NetLayers;
-import ch.alpine.subare.net.mod.NetModel;
-import ch.alpine.subare.net.mod.NetModels;
-import ch.alpine.subare.net.run.NetParamDeltaTracker;
-import ch.alpine.subare.net.run.NetParamStatTracker;
-import ch.alpine.subare.net.run.NetTrain;
-import ch.alpine.subare.net.run.NetTrainListener;
+import ch.alpine.subnet.lay.NetLayers;
+import ch.alpine.subnet.mod.NetModel;
+import ch.alpine.subnet.mod.NetModels;
+import ch.alpine.subnet.run.NetParamDeltaTracker;
+import ch.alpine.subnet.run.NetParamStatTracker;
+import ch.alpine.subnet.run.NetTrain;
+import ch.alpine.subnet.run.NetTrainListener;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.ext.Serialization;
@@ -124,7 +124,7 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     return running;
   }
 
-  public List<Rectangle> rectangles(int n) {
+  public final List<Rectangle> rectangles(int n) {
     Dimension dimension = getSize();
     dimension.height /= 2;
     return GraphicsGrid.row(n, new Rectangle(new Point(0, dimension.height), dimension));

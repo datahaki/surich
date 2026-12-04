@@ -11,12 +11,12 @@ import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.fig.plt.MatrixPlot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.subare.net.lay.ConvolutionLayer;
-import ch.alpine.subare.net.lay.NetLayer;
-import ch.alpine.subare.net.lay.NetLayers;
-import ch.alpine.subare.net.mod.NetModel;
-import ch.alpine.subare.net.reg.L2Regularization;
-import ch.alpine.subare.net.run.TrainingData;
+import ch.alpine.subnet.lay.NetLayer;
+import ch.alpine.subnet.lay.NetLayers;
+import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
+import ch.alpine.subnet.mod.NetModel;
+import ch.alpine.subnet.reg.L2Regularization;
+import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.surich.net.BaseNetDemo;
 import ch.alpine.surich.net.ErrorType;
 import ch.alpine.surich.net.NetModelData;
@@ -78,7 +78,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
           Subdivide.intermediate_increasing(Clips.absolute(Rational.HALF), blur_width).maps(wf.get()));
       Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v));
       Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
-      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(bias, kernelSize);
+      Convolution1DLayer convolutionLayer = Convolution1DLayer.scalar2scalar(bias, kernelSize);
       NetLayers.initialize(convolutionLayer);
       {
         // dimensionality check:
@@ -89,7 +89,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      ConvolutionLayer convolutionLayer = ConvolutionLayer.scalar2scalar(bias, kernelSize);
+      Convolution1DLayer convolutionLayer = Convolution1DLayer.scalar2scalar(bias, kernelSize);
       convolutionLayer.netRegularization = L2Regularization.of(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, trainingData);

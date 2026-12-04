@@ -4,7 +4,7 @@ package ch.alpine.surich.net.sat;
 import java.util.Map;
 import java.util.random.RandomGenerator;
 
-import ch.alpine.subare.net.run.TrainingData;
+import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;

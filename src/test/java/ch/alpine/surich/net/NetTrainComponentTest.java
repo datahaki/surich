@@ -8,8 +8,8 @@ import org.junit.jupiter.api.TestFactory;
 
 import ch.alpine.bridge.cgr.InstanceDiscovery;
 import ch.alpine.bridge.cgr.InstanceRecord;
-import ch.alpine.subare.net.mod.NetModel;
-import ch.alpine.subare.net.mod.NetModels;
+import ch.alpine.subnet.mod.NetModel;
+import ch.alpine.subnet.mod.NetModels;
 
 /* point_wise
  * sequential */

@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.surich.net.res;
 
-import ch.alpine.subare.net.lay.NetLayers;
-import ch.alpine.subare.net.run.NetTrain;
-import ch.alpine.subare.net.run.NetTrainListener;
+import ch.alpine.subnet.lay.NetLayers;
+import ch.alpine.subnet.run.NetTrain;
+import ch.alpine.subnet.run.NetTrainListener;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.TableBuilder;

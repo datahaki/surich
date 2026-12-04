@@ -1,10 +1,11 @@
+// code by jph
 package ch.alpine.surich.net.sat;
 
 import java.util.Random;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.subare.net.run.TrainingData;
+import ch.alpine.subnet.run.TrainingData;
 
 class TallyDataTest {
   @Test
