@@ -16,7 +16,7 @@ import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
-import ch.alpine.subnet.lay.att.SelfAttentionLayer;
+import ch.alpine.subnet.lay.att.MultiHeadSelfAttentionLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.lin.LinearLayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
@@ -55,6 +55,8 @@ class TallyComponent extends NetTrainComponentSupplier {
   public Integer d_k = 16;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
+  public Integer numHeads = 2;
+  public Integer d_head = 8;
 
   @Override
   public NetTrainComponent get() {
@@ -77,13 +79,48 @@ class TallyComponent extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
-      SelfAttentionLayer selfAttentionLayer = SelfAttentionLayer.of(v, d_k, causal);
-      selfAttentionLayer.netRegularization = L2Regularization.of(l2);
+      // SelfAttentionLayer selfAttentionLayer = SelfAttentionLayer.of(v, d_k, causal);
+      // selfAttentionLayer.netRegularization = L2Regularization.of(l2);
+      // NetLayer netLayer = NetChain.join( //
+      // new UnitVectorLayer(v), //
+      // selfAttentionLayer, //
+      // new ExtractLayer(length - 1), //
+      // new LinearLayer(d_k, length - 1)); // {0,1,...,length-2}
+      // NetModel netModel = NetModels.softmax_argMax(netLayer);
+      //////////////////
+      // int numClasses = length - 1; // counts 0 .. length - 2
+      // RopeSelfAttentionLayer attentionLayer = RopeSelfAttentionLayer.of(v, d_k, false);
+      // attentionLayer.netRegularization = L2Regularization.of(l2);
+      // LinearLayer linearLayer = new LinearLayer(d_k, numClasses);
+      // linearLayer.netRegularization = L2Regularization.of(l2);
+      // NetLayer netLayer = NetChain.join( //
+      // new UnitVectorLayer(v), //
+      // attentionLayer, //
+      // new ExtractLayer(length - 1), //
+      // linearLayer);
+      // NetModel netModel = NetModels.softmax_argMax(netLayer);
+      ////////////////////
+      // int numClasses = length - 1;
+      // MultiHeadSelfAttentionLayer attentionLayer = MultiHeadSelfAttentionLayer.of(v, numHeads, d_head, false);
+      // attentionLayer.netRegularization = L2Regularization.of(l2);
+      // LinearLayer linearLayer = new LinearLayer(numHeads * d_head, numClasses);
+      // linearLayer.netRegularization = L2Regularization.of(l2);
+      // NetLayer netLayer = NetChain.join( //
+      // new UnitVectorLayer(v), //
+      // attentionLayer, //
+      // new ExtractLayer(length - 1), //
+      // linearLayer);
+      // NetModel netModel = NetModels.softmax_argMax(netLayer);
+      int numClasses = length - 1;
+      MultiHeadSelfAttentionLayer attentionLayer = MultiHeadSelfAttentionLayer.of(v, numHeads, d_head, false);
+      attentionLayer.netRegularization = L2Regularization.of(l2);
+      LinearLayer linearLayer = new LinearLayer(v, numClasses);
+      linearLayer.netRegularization = L2Regularization.of(l2);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(v), //
-          selfAttentionLayer, //
+          attentionLayer, //
           new ExtractLayer(length - 1), //
-          new LinearLayer(d_k, length - 1)); // {0,1,...,length-2}
+          linearLayer);
       NetModel netModel = NetModels.softmax_argMax(netLayer);
       return new NetModelData(netModel, trainingData);
     }
