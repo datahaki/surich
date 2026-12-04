@@ -7,7 +7,7 @@ import java.awt.Rectangle;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ch.alpine.bridge.awt.ImprovedTextFitter;
+import ch.alpine.bridge.awt.TextFitter;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.fig.plt.MatrixPlot;
@@ -109,11 +109,8 @@ class ColorConv1Component extends NetTrainComponentSupplier {
             .collect(Collectors.toList());
         list2.add(0, "Kernel " + Dimensions.of(allP));
         String collect = list2.stream().collect(Collectors.joining(" "));
-        Rectangle rectangle = list.get(0);
-        // graphics.setColor(Color.LIGHT_GRAY);
-        // graphics.drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
         graphics.setColor(Color.BLACK);
-        ImprovedTextFitter.drawFittedText(collect, rectangle, graphics, 14);
+        TextFitter.draw(graphics, collect, list.get(0), 14);
       }
       {
         Show show = new Show("horz. blurred image");

@@ -4,7 +4,8 @@ package ch.alpine.surich.ch04.gambler;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ValueIteration;
 import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
@@ -25,7 +26,8 @@ import ch.alpine.tensor.sca.N;
  * all other optimal actions
  * 
  * chapter 4, example 3 */
-class VI_Gambler implements ShowProvider {
+@ReflectionMarker
+class VI_Gambler extends ShowManipulate {
   @Override
   public Show getShow() {
     GamblerModel gamblerModel = GamblerModel.createDefault();

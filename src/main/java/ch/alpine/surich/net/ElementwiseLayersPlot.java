@@ -4,14 +4,16 @@ package ch.alpine.surich.net;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.net.lay.ElementwiseLayers;
 import ch.alpine.subare.net.lay.NetLayer;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-class ElementwiseLayersPlot implements ShowProvider {
+@ReflectionMarker
+class ElementwiseLayersPlot extends ShowManipulate {
   @Override
   public Show getShow() {
     Show show = new Show();

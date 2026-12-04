@@ -3,7 +3,8 @@ package ch.alpine.surich.ch03.grid;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.alg.Random1StepTabularQPlanning;
 import ch.alpine.subare.pol.StepDigest;
@@ -18,7 +19,8 @@ import ch.alpine.tensor.io.TableBuilder;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.exp.Log;
 
-class RSTQP_Gridworld implements ShowProvider {
+@ReflectionMarker
+class RSTQP_Gridworld extends ShowManipulate {
   private static final TensorUnaryOperator LOGY = row -> Tensors.of(row.Get(0), Log.FUNCTION.apply(row.Get(1)));
 
   @Override

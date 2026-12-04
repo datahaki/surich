@@ -3,7 +3,8 @@ package ch.alpine.surich.ch05.infvar;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.IterativePolicyEvaluation;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.subare.pol.Policy;
@@ -13,7 +14,8 @@ import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.Round;
 
 // TODO check again
-class IPE_InfiniteVariance implements ShowProvider {
+@ReflectionMarker
+class IPE_InfiniteVariance extends ShowManipulate {
   @Override
   public Show getShow() {
     StandardModel standardModel = new InfiniteVariance();

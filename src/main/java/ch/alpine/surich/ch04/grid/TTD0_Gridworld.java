@@ -3,7 +3,8 @@ package ch.alpine.surich.ch04.grid;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ValueIteration;
 import ch.alpine.subare.pol.EquiprobablePolicy;
 import ch.alpine.subare.pol.Policy;
@@ -39,7 +40,8 @@ import ch.alpine.tensor.sca.Round;
  * {3, 2} -18.52
  * {3, 3} 0 */
 // TODO does not seem to converge to anything
-class TTD0_Gridworld implements ShowProvider {
+@ReflectionMarker
+class TTD0_Gridworld extends ShowManipulate {
   @Override
   public Show getShow() {
     Ch04Gridworld gridWorld = new Ch04Gridworld();

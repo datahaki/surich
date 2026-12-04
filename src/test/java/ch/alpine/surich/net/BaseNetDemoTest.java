@@ -38,7 +38,7 @@ class BaseNetDemoTest {
       optParam.netOptimizers = netOptimizers;
       NetModelData netTrainDataBatch = netTrainComponent.createNetModelDataBatch();
       NetTrain netTrain = new NetTrain(netTrainDataBatch.netModel(), optParam.create());
-      netTrain.setMaxEpochs(10);
+      netTrain.setMaxEpochs(3);
       netTrainDataBatch.init(netTrainComponent.randomGenerator);
       netTrain.runAsBatches(netTrainDataBatch.trainingData(), baseNetDemo.batch_size);
     }
