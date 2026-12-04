@@ -2,8 +2,12 @@
 package ch.alpine.surich.net.sat;
 
 import java.awt.Graphics;
-import java.util.stream.Stream;
+import java.awt.Rectangle;
+import java.util.List;
 
+import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.plt.ListDiscretePlot;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.net.lay.ExtractLayer;
 import ch.alpine.subare.net.lay.LinearLayer;
@@ -13,15 +17,22 @@ import ch.alpine.subare.net.lay.SelfAttentionLayer;
 import ch.alpine.subare.net.lay.UnitVectorLayer;
 import ch.alpine.subare.net.mod.NetModel;
 import ch.alpine.subare.net.mod.NetModels;
+import ch.alpine.subare.net.reg.L2Regularization;
 import ch.alpine.subare.net.run.TrainingData;
 import ch.alpine.surich.net.BaseNetDemo;
 import ch.alpine.surich.net.NetModelData;
 import ch.alpine.surich.net.NetTrainComponent;
 import ch.alpine.surich.net.NetTrainComponentSupplier;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.red.Entrywise;
+import ch.alpine.tensor.red.Total;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
+import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 class SelfAttentionDemo extends BaseNetDemo {
@@ -43,8 +54,9 @@ class SelfAttentionComponent extends NetTrainComponentSupplier {
   public static final Clip DOMAIN = Clips.absoluteOne();
   public Integer samples = 100;
   public Integer v = 9;
-  public Integer l = 10;
+  public Integer length = 10;
   public Integer d_k = 16;
+  public Scalar l2 = RealScalar.of(0.001);
 
   @Override
   public NetTrainComponent get() {
@@ -57,19 +69,17 @@ class SelfAttentionComponent extends NetTrainComponentSupplier {
 
     public InnerComponent() {
       super(seed);
-      SynData synData = new SynData(l, v);
-      Tensor tables = Tensor.of(Stream.generate(() -> synData.next(randomGenerator)) //
-          .limit(samples), samples);
-      // assignment of random labels to points
-      trainingData = new TrainingData(tables.get(Tensor.ALL, 0), tables.get(Tensor.ALL, 1));
+      trainingData = new FollowerData(length, v).next(randomGenerator, samples);
     }
 
     @Override
     public NetModelData createNetModelDataBatch() {
+      SelfAttentionLayer selfAttentionLayer = SelfAttentionLayer.of(v, d_k, false);
+      selfAttentionLayer.netRegularization = L2Regularization.of(l2);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(v), //
-          SelfAttentionLayer.of(v, d_k, false), //
-          new ExtractLayer(l - 1), //
+          selfAttentionLayer, //
+          new ExtractLayer(length - 1), //
           new LinearLayer(d_k, v));
       NetModel netModel = NetModels.softmax_argMax(netLayer);
       return new NetModelData(netModel, trainingData);
@@ -77,24 +87,18 @@ class SelfAttentionComponent extends NetTrainComponentSupplier {
 
     @Override
     protected void paintComponent(Graphics graphics, NetModel netModel) {
-      // NetLayer netLayer = netModel.netLayer();
-      // List<Rectangle> list = rectangles(1);
-      // ForeAndBackPalettes foreAndBackPalettes = optColor.create();
+      NetLayer netLayer = netModel.netLayer();
+      List<Rectangle> list = rectangles(1);
       // Clip eval = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
-      // CoordinateBoundingBox ext = CoordinateBoundingBox.of(eval, eval);
-      // Show show = new Show();
+      Show show = new Show();
       // show.add(DensityPlot.of((x, y) -> (Scalar) netLayer.forward(Tensors.of(x, y)), ext, foreAndBackPalettes.cdb()));
-      // Tensor xdata = trainingData.xdata();
-      // Tensor ydata = trainingData.ydata();
-      // for (int k = 0; k < labels; ++k) {
-      // Scalar label = RealScalar.of(k);
-      // Tensor p0 = Tensor.of(IntStream.range(0, xdata.length()) //
-      // .filter(i -> ydata.Get(i).equals(label)).mapToObj(xdata::get));
-      // Showable showable = show.add(ListPlot.of(p0));
-      // showable.setColor(foreAndBackPalettes.cdi().getColor(k));
-      // }
-      // show.add(PolygonPlot.of(cbb)).setAlpha(64);
-      // show.render_autoIndent(graphics, list.get(0));
+      Tensor xdata = trainingData.xdata();
+      Tensor ydata = trainingData.ydata();
+      Tensor apply = Entrywise.eq().apply(netLayer.forwardBatch(xdata), ydata);
+      Scalar ratio = Total.ofVector(apply).divide(RealScalar.of(apply.length()));
+      show.setShowLabel("success: " + SI.PERCENT.unitConvert(ratio).maps(Round._2));
+      show.add(ListDiscretePlot.of(Range.of(0, apply.length()), apply));
+      show.render_autoIndent(graphics, list.get(0));
     };
   }
 }
