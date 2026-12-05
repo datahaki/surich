@@ -6,12 +6,12 @@ import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.NetTrainComponentSupplier;
+import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.att.RopeSelfAttentionLayer;
 import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
-import ch.alpine.subnet.lay.lin.LinearLayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
@@ -40,6 +40,7 @@ class MaximumComponent extends NetTrainComponentSupplier {
   public Integer d_k = 24;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
+  public final OptLinearChain optLinearChain = new OptLinearChain();
 
   @Override
   public NetTrainComponent get() {
@@ -61,7 +62,7 @@ class MaximumComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // new LinearLayer(d_k, v));
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      ///
+      //
       // RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(v, d_k, causal);
       // ropeAttentionLayer.netRegularization = L2Regularization.of(l2);
       // LinearLayer linearLayer = new LinearLayer(d_k, v);
@@ -72,7 +73,7 @@ class MaximumComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // linearLayer);
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      ///
+      //
       // int dHidden = d_k;
       // RopeSelfAttentionLayer attn1 = RopeSelfAttentionLayer.of(v, dHidden, causal);
       // attn1.netRegularization = L2Regularization.of(l2);
@@ -87,7 +88,7 @@ class MaximumComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // linearLayer);
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      ///////
+      //
       boolean bias = true;
       // FIXME extract layer needs Query position, which is different for each attention data
       int kernelSize = 2;
@@ -96,8 +97,7 @@ class MaximumComponent extends NetTrainComponentSupplier {
       conv1D.netRegularization = L2Regularization.of(l2);
       RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(d_k, d_k, causal);
       ropeAttentionLayer.netRegularization = L2Regularization.of(l2);
-      LinearLayer linearLayer = new LinearLayer(d_k, optTask.numClasses());
-      linearLayer.netRegularization = L2Regularization.of(l2);
+      NetLayer linearLayer = optLinearChain.create(d_k, optTask.numClasses());
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(optTask.v), //
           conv1D, //

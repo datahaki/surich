@@ -63,7 +63,7 @@ class CountingComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // new LinearLayer(d_k, length - 1)); // {0,1,...,length-2}
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      ////////////
+      //
       // int numClasses = length - 1; // counts 0 .. length - 2
       // RopeSelfAttentionLayer attentionLayer = RopeSelfAttentionLayer.of(v, d_k, false);
       // attentionLayer.netRegularization = L2Regularization.of(l2);
@@ -75,7 +75,7 @@ class CountingComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // linearLayer);
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      //////////////
+      //
       // int numClasses = length - 1;
       // MultiHeadSelfAttentionLayer attentionLayer = MultiHeadSelfAttentionLayer.of(v, numHeads, d_head, false);
       // attentionLayer.netRegularization = L2Regularization.of(l2);
