@@ -17,6 +17,7 @@ import javax.swing.JComponent;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.awt.VerticalTextDrawer;
 import ch.alpine.bridge.fig.GraphicsGrid;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.wdog.SoftWatchdog;
 import ch.alpine.bridge.wdog.Watchdog;
@@ -27,6 +28,8 @@ import ch.alpine.subnet.run.NetParamDeltaTracker;
 import ch.alpine.subnet.run.NetParamStatTracker;
 import ch.alpine.subnet.run.NetTrain;
 import ch.alpine.subnet.run.NetTrainListener;
+import ch.alpine.subnet.run.TrainingData;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.ext.Serialization;
@@ -37,6 +40,7 @@ import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 public abstract class NetTrainComponent extends JComponent implements NetTrainListener {
+  private static final int MAX_EPOCHS = 20_000;
   private final Watchdog watchdog = SoftWatchdog.barking(Quantity.of(200, "ms"));
   private final NetParamStatTracker netParamStatTracker = new NetParamStatTracker();
   private final NetParamDeltaTracker netParamDeltaTracker = new NetParamDeltaTracker();
@@ -52,18 +56,21 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     randomGenerator = RandomGeneratorFactory.of("L64X256MixRandom").create(seed);
   }
 
+  private TrainingData trainingData = null;
+
   public abstract NetModelData createNetModelDataBatch();
 
   public final void runAsBatches(OptParam optParam, int batch_size) {
-    NetModelData netTrainDataBatch = createNetModelDataBatch();
-    NetModel netModel = netTrainDataBatch.netModel();
+    NetModelData netModelData = createNetModelDataBatch();
+    trainingData = netModelData.trainingData();
+    NetModel netModel = netModelData.netModel();
     NetLayers.initialize(netModel.netLayer(), randomGenerator);
     netTrain = new NetTrain(netModel, optParam.create());
     netTrain.addListener(netParamStatTracker);
     netTrain.addListener(netParamDeltaTracker);
     netTrain.addListener(this);
-    netTrain.setMaxEpochs(20000);
-    netTrain.runAsBatches(netTrainDataBatch.trainingData(), batch_size);
+    netTrain.setMaxEpochs(MAX_EPOCHS);
+    netTrain.runAsBatches(netModelData.trainingData(), batch_size);
   }
 
   protected void paintComponent(Graphics graphics, NetModel copy) {
@@ -76,14 +83,20 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
       RenderQuality.setQuality(graphics);
       Dimension dimension = getSize();
       dimension.height /= 2;
+      dimension.height -= 10;
       List<Rectangle> list = GraphicsGrid.row(4, new Rectangle(new Point(0, 0), dimension));
       {
         List<String> strings = NetModels.toString(copy);
         notes.stream().map(Object::toString).forEach(strings::add);
         {
           Optional<Scalar> optional = netTrain.getEpochAverage();
-          if (optional.isPresent())
-            strings.add("epoch avg: " + optional.orElseThrow().maps(Round._3).toString());
+          if (optional.isPresent()) {
+            Scalar epochAvg = optional.orElseThrow();
+            strings.add("epoch avg: " + epochAvg.maps(Round._3).toString());
+            Scalar xdataAvg = epochAvg.divide(RealScalar.of(trainingData.xdata().length()));
+            xdataAvg = SI.MILLISECONDS.unitConvert(xdataAvg);
+            strings.add("sample avg: " + xdataAvg.maps(Round._3).toString());
+          }
         }
         {
           Optional<Tensor> optional = mss.getMean();
