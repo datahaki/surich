@@ -61,7 +61,7 @@ class MaximumComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // new LinearLayer(d_k, v));
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      /////
+      ///
       // RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(v, d_k, causal);
       // ropeAttentionLayer.netRegularization = L2Regularization.of(l2);
       // LinearLayer linearLayer = new LinearLayer(d_k, v);
@@ -72,7 +72,7 @@ class MaximumComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // linearLayer);
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      /////
+      ///
       // int dHidden = d_k;
       // RopeSelfAttentionLayer attn1 = RopeSelfAttentionLayer.of(v, dHidden, causal);
       // attn1.netRegularization = L2Regularization.of(l2);
@@ -87,16 +87,16 @@ class MaximumComponent extends NetTrainComponentSupplier {
       // new ExtractLayer(length - 1), //
       // linearLayer);
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
-      /////////
+      ///////
       boolean bias = true;
       // FIXME extract layer needs Query position, which is different for each attention data
       int kernelSize = 2;
-      int extractIndex = optTask.length - kernelSize; // adjust to length - 1 if Convolution1DLayer pads to preserve length
+      int extractIndex = optTask.queryIndex() - kernelSize + 1; // adjust to length - 1 if Convolution1DLayer pads to preserve length
       Convolution1DLayer conv1D = Convolution1DLayer.of(bias, kernelSize, optTask.v, d_k);
       conv1D.netRegularization = L2Regularization.of(l2);
       RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(d_k, d_k, causal);
       ropeAttentionLayer.netRegularization = L2Regularization.of(l2);
-      LinearLayer linearLayer = new LinearLayer(d_k, optTask.v);
+      LinearLayer linearLayer = new LinearLayer(d_k, optTask.numClasses());
       linearLayer.netRegularization = L2Regularization.of(l2);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(optTask.v), //

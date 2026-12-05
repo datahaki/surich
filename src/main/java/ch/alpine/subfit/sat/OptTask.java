@@ -16,4 +16,12 @@ class OptTask {
   public TrainingData createTrainingData(RandomGenerator randomGenerator) {
     return attentionData.next(length, v, randomGenerator, samples);
   }
+
+  public int queryIndex() {
+    return attentionData.queryIndex(length);
+  }
+
+  public int numClasses() {
+    return attentionData.numClasses(length, v);
+  }
 }
