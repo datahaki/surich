@@ -25,8 +25,8 @@ import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
 import ch.alpine.tensor.api.TensorScalarFunction;
@@ -76,7 +76,7 @@ class BinaryComponent extends NetTrainComponentSupplier {
       TensorScalarFunction tsf = xy -> Boole.of(Scalars.lessEquals(xy.Get(1), //
           RealScalar.of(0.6).multiply(Sin.FUNCTION.apply(xy.Get(0).multiply(RealScalar.of(8)))) //
       ));
-      trainingData = new TrainingData(X, Slash.of(X, tsf));
+      trainingData = new TrainingData(X, TensorMap.of(tsf, X));
     }
 
     @Override

@@ -27,8 +27,8 @@ import ch.alpine.subnet.lay.str.TakeListLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
 import ch.alpine.subnet.run.TrainingData;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.red.Entrywise;
 import ch.alpine.tensor.red.Mean;
@@ -95,7 +95,7 @@ class PenguinSexComponent extends NetTrainComponentSupplier {
       List<Rectangle> list = rectangles(1);
       Tensor xdata = trainingData.xdata();
       Tensor ydata = trainingData.ydata();
-      Tensor ypred = Slash.of(xdata, netLayer::forward);
+      Tensor ypred = TensorMap.of(netLayer::forward, xdata);
       Tensor x = Range.of(0, xdata.length());
       Tensor y = Entrywise.neq().apply(ypred, ydata);
       Tensor eperc = SI.PERCENT.unitConvert(Mean.ofVector(y)).maps(Round._1);

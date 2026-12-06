@@ -16,8 +16,8 @@ import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorSum;
 import ch.alpine.tensor.red.KroneckerDelta;
 import ch.alpine.tensor.sca.Round;
 
@@ -59,7 +59,7 @@ public abstract class AttentionComponent extends NetTrainComponent {
   private static String eval(NetLayer netLayer, TrainingData trainingData) {
     Tensor xdata = trainingData.xdata();
     Tensor ydata = trainingData.ydata();
-    Scalar sum2 = (Scalar) Slash.sum2(KroneckerDelta::of, netLayer.forwardBatch(xdata), ydata);
+    Scalar sum2 = (Scalar) TensorSum.sum(KroneckerDelta::of, netLayer.forwardBatch(xdata), ydata);
     return UnicodeString.of(Round._1.apply(SI.PERCENT.unitConvert(sum2.divide(RealScalar.of(ydata.length())))));
   }
 }

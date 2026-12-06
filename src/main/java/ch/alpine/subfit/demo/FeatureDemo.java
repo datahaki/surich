@@ -27,8 +27,8 @@ import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
@@ -99,8 +99,8 @@ class FeatureComponent extends NetTrainComponentSupplier {
       Tensor X = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples, 1);
       Tensor I = RandomVariate.of(DiscreteUniformDistribution.forArray(V), randomGenerator, samples, 1);
       Tensor xdata = Join.of(1, X, I);
-      Tensor ydata = Slash.of(xdata, //
-          xi -> featureFunc.create(xi.Get(1).number().intValue()).apply(xi.Get(0)));
+      Tensor ydata = TensorMap.of(xi -> featureFunc.create(xi.Get(1).number().intValue()).apply(xi.Get(0)), //
+          xdata);
       // assignment of random labels to points
       trainingData = new TrainingData(xdata, ydata);
     }

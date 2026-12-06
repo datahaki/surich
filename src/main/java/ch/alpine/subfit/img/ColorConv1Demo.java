@@ -26,13 +26,12 @@ import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.alg.TensorMap;
 import ch.alpine.tensor.fft.ListCorrelate;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.nrm.NormalizeTotal;
@@ -80,8 +79,8 @@ class ColorConv1Component extends NetTrainComponentSupplier {
       final Tensor image = imageName.load_unitize();
       Tensor mask = NormalizeTotal.FUNCTION.apply( //
           Subdivide.intermediate_increasing(Clips.absolute(Rational.HALF), blur_width).maps(wf.get()));
-      Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v));
-      Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
+      Tensor xdata = TensorMap.of(v -> ListCorrelate.of(mask, v), image);
+      Tensor ydata = TensorMap.of(v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1), image);
       ydata = TensorMap.of(redux::dot, ydata, 2);
       Convolution1DLayer convolutionLayer = Convolution1DLayer.toScalar(bias, kernelSize, 4);
       NetLayers.initialize(convolutionLayer);

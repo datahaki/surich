@@ -24,10 +24,9 @@ import ch.alpine.subnet.reg.L2Regularization;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -78,7 +77,7 @@ class SwiGLUInterp2Component extends NetTrainComponentSupplier {
       super(seed);
       Distribution dist = UniformDistribution.of(DOMAIN);
       Tensor X = RandomVariate.of(dist, randomGenerator, samples, 2);
-      Tensor Y = Slash.of(X, x -> truth(x));
+      Tensor Y = TensorMap.of(x -> truth(x), X);
       trainingData = new TrainingData(X, Y);
     }
 
@@ -112,7 +111,7 @@ class SwiGLUInterp2Component extends NetTrainComponentSupplier {
       {
         Show show = new Show("squared residual");
         ScalarBinaryOperator sbo = (x, y) -> {
-          Tensor p = Unprotect.using(List.of(x, y));
+          Tensor p = Tensor.wrap(List.of(x, y));
           return (Scalar) netLayer.forward(p).subtract(truth(p)).maps(AbsSquared.FUNCTION);
         };
         show.add(DensityPlot.of(sbo, ext, cdg));

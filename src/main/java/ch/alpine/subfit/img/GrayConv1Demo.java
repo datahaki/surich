@@ -25,8 +25,8 @@ import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Subdivide;
@@ -76,8 +76,8 @@ class ImageConv1Component extends NetTrainComponentSupplier {
       final Tensor image = imageName.load_unitize();
       Tensor mask = NormalizeTotal.FUNCTION.apply( //
           Subdivide.intermediate_increasing(Clips.absolute(Rational.HALF), blur_width).maps(wf.get()));
-      Tensor xdata = Slash.of(image, v -> ListCorrelate.of(mask, v));
-      Tensor ydata = Slash.of(image, v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1));
+      Tensor xdata = TensorMap.of(v -> ListCorrelate.of(mask, v), image);
+      Tensor ydata = TensorMap.of(v -> Drop.H__T.of(v, mask.length() - 1 + kernelSize - 1), image);
       Convolution1DLayer convolutionLayer = Convolution1DLayer.scalar2scalar(bias, kernelSize);
       NetLayers.initialize(convolutionLayer);
       {

@@ -17,8 +17,8 @@ import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.los.SquaredErrorLoss;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.run.TrainingData;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -108,8 +108,8 @@ class SwiGLUClassifyComponent extends NetTrainComponentSupplier {
       }
       {
         Show show = new Show("net foward of training samples");
-        show.add(ListPlot.of(Slash.of(X1, netLayer::forward)));
-        show.add(ListPlot.of(Slash.of(X2, netLayer::forward)));
+        show.add(ListPlot.of(TensorMap.of(netLayer::forward, X1)));
+        show.add(ListPlot.of(TensorMap.of(netLayer::forward, X2)));
         show.setAspectRatioOne();
         show.render_autoIndent(graphics, list.get(1));
       }

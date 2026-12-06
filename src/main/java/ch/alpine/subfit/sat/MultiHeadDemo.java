@@ -36,7 +36,7 @@ class MultiHeadDemo extends BaseNetDemo {
 @ReflectionMarker
 class CountingComponent extends NetTrainComponentSupplier {
   public final OptTask optTask = new OptTask();
-  public Integer d_k = 16;
+  // public Integer d_k = 16;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
   public Integer numHeads = 2;

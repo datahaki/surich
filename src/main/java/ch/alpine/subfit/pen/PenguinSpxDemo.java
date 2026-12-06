@@ -27,8 +27,8 @@ import ch.alpine.subnet.los.SquaredErrorLoss;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
 import ch.alpine.subnet.run.TrainingData;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.nrm.Vector2Norm;
 
@@ -95,9 +95,9 @@ class PenguinSpxComponent extends NetTrainComponentSupplier {
       List<Rectangle> list = rectangles(1);
       Tensor xdata = trainingData.xdata();
       Tensor ydata = trainingData.ydata();
-      Tensor ypred = Slash.of(xdata, netLayer::forward);
+      Tensor ypred = TensorMap.of(netLayer::forward, xdata);
       Tensor x = Range.of(0, xdata.length());
-      Tensor y = Slash.of(ypred.subtract(ydata), Vector2Norm::of);
+      Tensor y = TensorMap.of(Vector2Norm::of, ypred.subtract(ydata));
       Show show = new Show("error");
       show.add(ListDiscretePlot.of(x, y));
       show.render_autoIndent(graphics, list.get(0));

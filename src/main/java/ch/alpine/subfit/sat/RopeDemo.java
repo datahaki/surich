@@ -90,9 +90,9 @@ class MaximumComponent extends NetTrainComponentSupplier {
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
       //
       boolean bias = true;
-      // FIXME extract layer needs Query position, which is different for each attention data
       int kernelSize = 2;
-      int extractIndex = optTask.queryIndex() - kernelSize + 1; // adjust to length - 1 if Convolution1DLayer pads to preserve length
+      // adjust to length - 1 if Convolution1DLayer pads to preserve length
+      int extractIndex = optTask.queryIndex() - kernelSize + 1;
       Convolution1DLayer conv1D = Convolution1DLayer.of(bias, kernelSize, optTask.v, d_k);
       conv1D.netRegularization = L2Regularization.of(l2);
       RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(d_k, d_k, causal);

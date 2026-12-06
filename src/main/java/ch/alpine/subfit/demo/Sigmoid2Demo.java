@@ -22,10 +22,9 @@ import ch.alpine.subnet.mod.NetModels;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
@@ -77,7 +76,7 @@ class Sigmoid2Component extends NetTrainComponentSupplier {
       ScalarUnaryOperator lin = LinearInterpolation.of(Clips.positive(variability - 1));
       Tensor xdata = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples, 2);
       truth = xy -> interpolation.get(xy.maps(s -> lin.apply(DOMAIN.rescale(s))));
-      Tensor ydata = Slash.of(xdata, truth);
+      Tensor ydata = TensorMap.of(truth, xdata);
       trainingData = new TrainingData(xdata, ydata);
     }
 
@@ -108,7 +107,7 @@ class Sigmoid2Component extends NetTrainComponentSupplier {
       {
         Show show = new Show("error");
         ScalarBinaryOperator sbo = (x, y) -> {
-          Tensor p = Unprotect.using(List.of(x, y));
+          Tensor p = Tensor.wrap(List.of(x, y));
           return (Scalar) netLayer.forward(p).subtract(truth.apply(p));
         };
         show.add(DensityPlot.of(sbo, ext, cdg));

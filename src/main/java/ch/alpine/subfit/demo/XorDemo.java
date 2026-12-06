@@ -19,8 +19,8 @@ import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Partition;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.Tuples;
@@ -62,7 +62,7 @@ class XorComponent extends NetTrainComponentSupplier {
     public InnerComponent() {
       super(seed);
       Tensor X = Tuples.of(Range.of(0, 2), 2);
-      Tensor Y = Slash.of(X, XorComponent::xor);
+      Tensor Y = TensorMap.of(XorComponent::xor, X);
       trainingData = new TrainingData(X, Y);
     }
 
@@ -75,7 +75,7 @@ class XorComponent extends NetTrainComponentSupplier {
     @Override
     protected void paintComponent(Graphics graphics, NetModel copy) {
       NetLayer netLayer = copy.netLayer();
-      Tensor pred = Slash.of(trainingData.xdata(), netLayer::forward);
+      Tensor pred = TensorMap.of(netLayer::forward, trainingData.xdata());
       Tensor array = Partition.of(pred, 2);
       List<Rectangle> rectangles = rectangles(1);
       Show show = new Show();

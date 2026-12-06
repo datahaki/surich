@@ -220,7 +220,7 @@ enum AttentionTask {
 
     @Override
     int queryIndex(int length) {
-      return length - 1;
+      return length - 2;
     }
 
     @Override
@@ -350,8 +350,13 @@ enum AttentionTask {
 
   abstract TrainingEntry next(int length, int v, RandomGenerator randomGenerator);
 
+  /** @param length
+   * @return index of QUERY in xdata entry */
   abstract int queryIndex(int length);
 
+  /** @param length
+   * @param v
+   * @return number of possible prediction results {0,1,...,numClasses-1} */
   abstract int numClasses(Integer length, Integer v);
 
   public final TrainingData next(int length, int v, RandomGenerator randomGenerator, int samples) {
