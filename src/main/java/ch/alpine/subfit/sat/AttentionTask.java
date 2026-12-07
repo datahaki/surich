@@ -41,11 +41,11 @@ enum AttentionTask {
       Scalar QUERY = RealScalar.of(v - 1);
       Scalar INSERT = RealScalar.of(v - 2);
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 2);
-      Tensor rnd = RandomVariate.of(distribution, length - 2);
-      rnd.append(QUERY);
+      Tensor vector = RandomVariate.of(distribution, length - 2);
+      vector.append(QUERY);
       int index = randomGenerator.nextInt(length - 2);
-      rnd = Insert.of(rnd, INSERT, index);
-      return new TrainingEntry(rnd, rnd.Get(index + 1));
+      vector = Insert.of(vector, INSERT, index);
+      return new TrainingEntry(vector, vector.Get(index + 1));
     }
 
     @Override
@@ -56,6 +56,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },
   /** "Find the token immediately before QUERY"
@@ -65,17 +70,17 @@ enum AttentionTask {
    * 
    * This is a simple positional retrieval task.
    * 
-   * You can make it more interesting by inserting a random number of tokens between
-   * the target and QUERY. */
+   * You can make it more interesting by inserting a random number
+   * of tokens between the target and QUERY. */
   BEFORE {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
       Scalar QUERY = RealScalar.of(v - 1);
       // v-1 is reserved for "query"
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
-      Tensor rnd = RandomVariate.of(distribution, length - 1);
-      rnd.append(QUERY);
-      return new TrainingEntry(rnd, rnd.Get(length - 2));
+      Tensor vector = RandomVariate.of(distribution, length - 1);
+      vector.append(QUERY);
+      return new TrainingEntry(vector, vector.Get(length - 2));
     }
 
     @Override
@@ -86,6 +91,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },
   /** "Find the matching key-value pair"
@@ -108,27 +118,27 @@ enum AttentionTask {
       // v-1 is reserved for "query"
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
       do {
-        Tensor rnd = null;
+        Tensor vector = null;
         List<Tensor> list = List.of();
         do {
-          rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
-          Map<Tensor, Long> map = Tally.of(rnd.stream().limit(rnd.length() - 1));
+          vector = RandomVariate.of(distribution, randomGenerator, length - 2);
+          Map<Tensor, Long> map = Tally.of(vector.stream().limit(vector.length() - 1));
           list = map.entrySet().stream() //
               .filter(e -> e.getValue().equals(1L)) //
               .map(e -> e.getKey()) //
               .collect(Collectors.toList());
         } while (list.isEmpty());
         Tensor single = list.get(randomGenerator.nextInt(list.size()));
-        Tensor ulp = rnd;
-        int index = IntStream.range(0, rnd.length() - 1) //
+        Tensor ulp = vector;
+        int index = IntStream.range(0, vector.length() - 1) //
             .filter(i -> ulp.Get(i).equals(single)) //
             .findFirst() //
             .getAsInt();
-        Tensor uni = rnd.get(index);
-        if (!Last.of(rnd).equals(uni)) {
-          rnd.append(QUERY);
-          rnd.append(uni);
-          return new TrainingEntry(rnd, rnd.Get(index + 1));
+        Tensor uni = vector.get(index);
+        if (!Last.of(vector).equals(uni)) {
+          vector.append(QUERY);
+          vector.append(uni);
+          return new TrainingEntry(vector, vector.Get(index + 1));
         }
       } while (true);
     }
@@ -141,6 +151,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },
   /** "Count how many times a token appears"
@@ -163,13 +178,13 @@ enum AttentionTask {
       Scalar QUERY = RealScalar.of(v - 1);
       // v-1 is reserved for "query"
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
-      Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
-      Map<Tensor, Long> map = Tally.of(rnd);
+      Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 2);
+      Map<Tensor, Long> map = Tally.of(vector);
       Scalar uni = RealScalar.of(randomGenerator.nextInt(v - 1));
       long count = map.getOrDefault(uni, 0L);
-      rnd.append(QUERY);
-      rnd.append(uni);
-      return new TrainingEntry(rnd, RealScalar.of(count));
+      vector.append(QUERY);
+      vector.append(uni);
+      return new TrainingEntry(vector, RealScalar.of(count));
     }
 
     @Override
@@ -180,6 +195,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return length - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return false;
     }
   },
   /** "Find the first occurrence of a token"
@@ -201,18 +221,18 @@ enum AttentionTask {
       Scalar QUERY = RealScalar.of(v - 1);
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
       do {
-        Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
+        Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 2);
         // Select a random query token
-        Scalar query = rnd.Get(randomGenerator.nextInt(rnd.length()));
+        Scalar query = vector.Get(randomGenerator.nextInt(vector.length()));
         // Find its first occurrence
-        OptionalInt optionalInt = FirstPosition.of(rnd, query);
+        OptionalInt optionalInt = FirstPosition.of(vector, query);
         if (optionalInt.isPresent()) {
           int index = optionalInt.getAsInt();
           if (index < length - 3) {
-            Scalar target = rnd.Get(index + 1);
-            rnd.append(QUERY);
-            rnd.append(query);
-            return new TrainingEntry(rnd, target);
+            Scalar target = vector.Get(index + 1);
+            vector.append(QUERY);
+            vector.append(query);
+            return new TrainingEntry(vector, target);
           }
         }
       } while (true);
@@ -226,6 +246,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },
   /** "Find the maximum number"
@@ -243,10 +268,10 @@ enum AttentionTask {
       Scalar QUERY = RealScalar.of(v - 1);
       // v-1 is reserved for "query"
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
-      Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 1);
-      Scalar max = (Scalar) rnd.stream().reduce(Max::of).get();
-      rnd.append(QUERY);
-      return new TrainingEntry(rnd, max);
+      Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 1);
+      Scalar max = (Scalar) vector.stream().reduce(Max::of).get();
+      vector.append(QUERY);
+      return new TrainingEntry(vector, max);
     }
 
     @Override
@@ -257,6 +282,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },
   /** "Find the token associated with a transformation"
@@ -276,11 +306,11 @@ enum AttentionTask {
       Cycles cycles = RandomPermutation.cycles(v - 1, random);
       // v-1 is reserved for "query"
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
-      Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
+      Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 2);
       Scalar ori = RandomVariate.of(distribution, randomGenerator);
-      rnd.append(QUERY);
-      rnd.append(ori);
-      return new TrainingEntry(rnd, cycles.replace(ori));
+      vector.append(QUERY);
+      vector.append(ori);
+      return new TrainingEntry(vector, cycles.replace(ori));
     }
 
     @Override
@@ -291,6 +321,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },
   /** "Find the value associated with the most frequent token"
@@ -315,8 +350,8 @@ enum AttentionTask {
       do {
         // v-1 is reserved for "query"
         Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
-        Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 1);
-        Map<Scalar, Long> map = Tally.of(Flatten.scalars(rnd));
+        Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 1);
+        Map<Scalar, Long> map = Tally.of(Flatten.scalars(vector));
         Scalar maxKey = null;
         long maxValue = Long.MIN_VALUE;
         int count = 0;
@@ -331,8 +366,8 @@ enum AttentionTask {
           }
         }
         if (count == 1) {
-          rnd.append(QUERY);
-          return new TrainingEntry(rnd, cycles.replace(maxKey));
+          vector.append(QUERY);
+          return new TrainingEntry(vector, cycles.replace(maxKey));
         }
       } while (true);
     }
@@ -346,6 +381,11 @@ enum AttentionTask {
     int numClasses(Integer length, Integer v) {
       return v - 1;
     }
+
+    @Override
+    boolean isSameType() {
+      return true;
+    }
   },
   DUAL_VALUE_LOOKUP {
     @Override
@@ -355,14 +395,14 @@ enum AttentionTask {
       Scalar QUERY = RealScalar.of(v - 1);
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
       while (true) {
-        Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
-        int index = singleKeyIndexIn(rnd, rnd.length() - 2, randomGenerator);
+        Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 2);
+        int index = singleKeyIndexIn(vector, vector.length() - 2, randomGenerator);
         if (index >= 0) {
-          Tensor key = rnd.get(index);
-          Scalar target = rnd.Get(index + 2);
-          rnd.append(QUERY);
-          rnd.append(key);
-          return new TrainingEntry(rnd, target);
+          Tensor key = vector.get(index);
+          Scalar target = vector.Get(index + 2);
+          vector.append(QUERY);
+          vector.append(key);
+          return new TrainingEntry(vector, target);
         }
       }
     }
@@ -376,6 +416,11 @@ enum AttentionTask {
     int numClasses(Integer length, Integer v) {
       return v - 1;
     }
+
+    @Override
+    boolean isSameType() {
+      return false;
+    }
   },
   LENGTH_EXTRAPOLATION_RECALL {
     @Override
@@ -383,14 +428,14 @@ enum AttentionTask {
       Integers.requireLessThan(2, length);
       Scalar QUERY = RealScalar.of(v - 1);
       while (true) {
-        Tensor rnd = randomPrefix(length, v, randomGenerator, 2);
-        int index = singleKeyIndexIn(rnd, rnd.length() - 1, randomGenerator);
+        Tensor vector = randomPrefix(length, v, randomGenerator, 2);
+        int index = singleKeyIndexIn(vector, vector.length() - 1, randomGenerator);
         if (index >= 0) {
-          Tensor uni = rnd.get(index);
-          if (!Last.of(rnd).equals(uni)) {
-            rnd.append(QUERY);
-            rnd.append(uni);
-            return new TrainingEntry(rnd, rnd.Get(index + 1));
+          Tensor uni = vector.get(index);
+          if (!Last.of(vector).equals(uni)) {
+            vector.append(QUERY);
+            vector.append(uni);
+            return new TrainingEntry(vector, vector.Get(index + 1));
           }
         }
       }
@@ -405,6 +450,11 @@ enum AttentionTask {
     int numClasses(Integer length, Integer v) {
       return v - 1;
     }
+
+    @Override
+    boolean isSameType() {
+      return false;
+    }
   },
   COMPETING_QUERIES {
     @Override
@@ -415,19 +465,19 @@ enum AttentionTask {
       Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
       int validPrefixEnd = length - 4;
       while (true) {
-        Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
-        List<Tensor> candidates = Tally.of(rnd.stream().limit(validPrefixEnd + 1L)).entrySet().stream() //
+        Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 2);
+        List<Tensor> candidates = Tally.of(vector.stream().limit(validPrefixEnd + 1L)).entrySet().stream() //
             .filter(e -> e.getValue() >= 2L) //
             .map(Map.Entry::getKey) //
             .toList();
         if (!candidates.isEmpty()) {
           Tensor targetKey = candidates.get(randomGenerator.nextInt(candidates.size()));
           for (int i = validPrefixEnd; i >= 0; i--) {
-            if (rnd.get(i).equals(targetKey)) {
-              Scalar target = rnd.Get(i + 1);
-              rnd.append(QUERY);
-              rnd.append(targetKey);
-              return new TrainingEntry(rnd, target);
+            if (vector.get(i).equals(targetKey)) {
+              Scalar target = vector.Get(i + 1);
+              vector.append(QUERY);
+              vector.append(targetKey);
+              return new TrainingEntry(vector, target);
             }
           }
         }
@@ -442,6 +492,11 @@ enum AttentionTask {
     @Override
     int numClasses(Integer length, Integer v) {
       return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return false;
     }
   };
 
@@ -476,6 +531,8 @@ enum AttentionTask {
    * @param v
    * @return number of possible prediction results {0,1,...,numClasses-1} */
   abstract int numClasses(Integer length, Integer v);
+
+  abstract boolean isSameType();
 
   public final TrainingData next(int length, int v, RandomGenerator randomGenerator, int samples) {
     Tensor xdata = Tensors.reserve(samples);
