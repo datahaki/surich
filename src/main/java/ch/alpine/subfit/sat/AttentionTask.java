@@ -346,7 +346,125 @@ enum AttentionTask {
     int numClasses(Integer length, Integer v) {
       return v - 1;
     }
+  },
+  DUAL_VALUE_LOOKUP {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(3, length);
+      Integers.requireLessThan(2, v);
+      Scalar QUERY = RealScalar.of(v - 1);
+      Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
+      while (true) {
+        Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
+        int index = singleKeyIndexIn(rnd, rnd.length() - 2, randomGenerator);
+        if (index >= 0) {
+          Tensor key = rnd.get(index);
+          Scalar target = rnd.Get(index + 2);
+          rnd.append(QUERY);
+          rnd.append(key);
+          return new TrainingEntry(rnd, target);
+        }
+      }
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 2;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
+  },
+  LENGTH_EXTRAPOLATION_RECALL {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(2, length);
+      Scalar QUERY = RealScalar.of(v - 1);
+      while (true) {
+        Tensor rnd = randomPrefix(length, v, randomGenerator, 2);
+        int index = singleKeyIndexIn(rnd, rnd.length() - 1, randomGenerator);
+        if (index >= 0) {
+          Tensor uni = rnd.get(index);
+          if (!Last.of(rnd).equals(uni)) {
+            rnd.append(QUERY);
+            rnd.append(uni);
+            return new TrainingEntry(rnd, rnd.Get(index + 1));
+          }
+        }
+      }
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 2;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
+  },
+  COMPETING_QUERIES {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(4, length);
+      Integers.requireLessThan(1, v);
+      Scalar QUERY = RealScalar.of(v - 1);
+      Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
+      int validPrefixEnd = length - 4;
+      while (true) {
+        Tensor rnd = RandomVariate.of(distribution, randomGenerator, length - 2);
+        List<Tensor> candidates = Tally.of(rnd.stream().limit(validPrefixEnd + 1L)).entrySet().stream() //
+            .filter(e -> e.getValue() >= 2L) //
+            .map(Map.Entry::getKey) //
+            .toList();
+        if (!candidates.isEmpty()) {
+          Tensor targetKey = candidates.get(randomGenerator.nextInt(candidates.size()));
+          for (int i = validPrefixEnd; i >= 0; i--) {
+            if (rnd.get(i).equals(targetKey)) {
+              Scalar target = rnd.Get(i + 1);
+              rnd.append(QUERY);
+              rnd.append(targetKey);
+              return new TrainingEntry(rnd, target);
+            }
+          }
+        }
+      }
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 2;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
   };
+
+  private static Tensor randomPrefix(int length, int v, RandomGenerator randomGenerator, int reservedTail) {
+    Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
+    return RandomVariate.of(distribution, randomGenerator, length - reservedTail);
+  }
+
+  private static int singleKeyIndexIn(Tensor rnd, int searchLimit, RandomGenerator randomGenerator) {
+    Map<Tensor, Long> counts = Tally.of(rnd.stream().limit(searchLimit));
+    List<Tensor> singles = counts.entrySet().stream() //
+        .filter(e -> e.getValue() == 1L) //
+        .map(Map.Entry::getKey) //
+        .toList();
+    if (singles.isEmpty()) {
+      return -1;
+    }
+    Tensor chosen = singles.get(randomGenerator.nextInt(singles.size()));
+    return IntStream.range(0, searchLimit) //
+        .filter(i -> rnd.get(i).equals(chosen)) //
+        .findFirst() //
+        .orElse(-1);
+  }
 
   abstract TrainingEntry next(int length, int v, RandomGenerator randomGenerator);
 
