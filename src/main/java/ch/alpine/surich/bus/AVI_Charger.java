@@ -2,8 +2,8 @@
 package ch.alpine.surich.bus;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ImagePlot;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.val.DiscreteQsa;

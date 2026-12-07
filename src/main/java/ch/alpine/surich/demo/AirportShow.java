@@ -2,8 +2,9 @@
 package ch.alpine.surich.demo;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowWindow;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.analysis.DiscreteModelErrorAnalysis;
 import ch.alpine.subare.mc.MonteCarloExploringStarts;
@@ -30,9 +31,10 @@ import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Chop;
 
 /** uses TrueOnlineSarsa */
-enum AirportShow {
-  ;
-  static void main() {
+@ReflectionMarker
+class AirportShow extends ShowManipulate {
+  @Override
+  protected Show getShow() {
     Tensor XYmc = Tensors.empty();
     Tensor XYsarsa = Tensors.empty();
     Tensor XYtoSarsa = Tensors.empty();
@@ -91,11 +93,15 @@ enum AirportShow {
       show.add(ListLinePlot.of(XYmc)).setLabel("MonteCarlo");
       show.add(ListLinePlot.of(XYsarsa)).setLabel("Sarsa");
       show.add(ListLinePlot.of(XYtoSarsa)).setLabel("TrueOnlineSarsa");
-      ShowWindow.asDialog(show);
+      return show;
     }
     // DiscreteQsa toQsa = toSarsa.qsa();
     // System.out.println(toSarsa.getW());
     // toSarsa.printValues();
     // toSarsa.printPolicy();
+  }
+
+  static void main() {
+    new AirportShow().runStandalone();
   }
 }

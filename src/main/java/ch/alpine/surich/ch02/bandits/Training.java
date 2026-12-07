@@ -5,9 +5,9 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.surich.ch02.Agent;
 import ch.alpine.surich.ch02.EGreedyAgent;
 import ch.alpine.surich.ch02.GradientAgent;

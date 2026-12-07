@@ -2,9 +2,9 @@
 package ch.alpine.subfit;
 
 import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.sca.ElementwiseLayers;
