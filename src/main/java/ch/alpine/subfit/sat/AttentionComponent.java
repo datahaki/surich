@@ -24,10 +24,10 @@ import ch.alpine.tensor.sca.Round;
 public abstract class AttentionComponent extends NetTrainComponent {
   private static final int EXAMPLES_SIZE = 15;
   // ---
-  final TrainingData trainingData;
-  final TrainingData validateData;
+  public final TrainingData trainingData;
+  public final TrainingData validateData;
 
-  public AttentionComponent(int seed, OptTask optTask) {
+  public AttentionComponent(int seed, TrainingDataCreator optTask) {
     super(seed);
     trainingData = optTask.createTrainingData(randomGenerator);
     validateData = optTask.createTrainingData(randomGenerator);
@@ -42,9 +42,8 @@ public abstract class AttentionComponent extends NetTrainComponent {
       Tensor ydata = trainingData.ydata();
       List<String> text = new ArrayList<>();
       text.add("Training Data Examples:");
-      for (int c = 0; c < Math.min(EXAMPLES_SIZE, xdata.length()); ++c) {
+      for (int c = 0; c < Math.min(EXAMPLES_SIZE, xdata.length()); ++c)
         text.add(xdata.ref(c) + " \u2192 " + ydata.ref(c));
-      }
       VerticalTextDrawer.draw(graphics, text, list.get(0), 14);
     }
     {

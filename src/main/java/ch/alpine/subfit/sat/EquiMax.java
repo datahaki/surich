@@ -1,0 +1,16 @@
+package ch.alpine.subfit.sat;
+
+import java.util.stream.IntStream;
+
+import ch.alpine.tensor.Rational;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.api.ScalarUnaryOperator;
+import ch.alpine.tensor.sca.pow.Power;
+
+public class EquiMax {
+  public static Tensor prob(int L, int K) {
+    ScalarUnaryOperator suo = Power.withExponent(Rational.of(1, L));
+    return Tensor.of(IntStream.rangeClosed(0, K - 1) //
+        .mapToObj(k -> suo.apply(Rational.of(k + 1, K)).subtract(suo.apply(Rational.of(k, K)))));
+  }
+}

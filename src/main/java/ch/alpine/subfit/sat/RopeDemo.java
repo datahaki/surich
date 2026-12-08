@@ -22,7 +22,7 @@ import ch.alpine.tensor.Scalar;
 @ReflectionMarker
 class RopeDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new MaximumComponent();
+  public final NetTrainComponentSupplier supplier = new RopeComponent();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -35,7 +35,7 @@ class RopeDemo extends BaseNetDemo {
 }
 
 @ReflectionMarker
-class MaximumComponent extends NetTrainComponentSupplier {
+class RopeComponent extends NetTrainComponentSupplier {
   public final OptTask optTask = new OptTask();
   public Integer d_k = 24;
   public Boolean causal = false;

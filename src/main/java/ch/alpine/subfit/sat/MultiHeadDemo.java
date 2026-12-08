@@ -21,7 +21,7 @@ import ch.alpine.tensor.Scalar;
 @ReflectionMarker
 class MultiHeadDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new CountingComponent();
+  public final NetTrainComponentSupplier supplier = new MultiHeadComponent();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -34,7 +34,7 @@ class MultiHeadDemo extends BaseNetDemo {
 }
 
 @ReflectionMarker
-class CountingComponent extends NetTrainComponentSupplier {
+class MultiHeadComponent extends NetTrainComponentSupplier {
   public final OptTask optTask = new OptTask();
   // public Integer d_k = 16;
   public Boolean causal = false;

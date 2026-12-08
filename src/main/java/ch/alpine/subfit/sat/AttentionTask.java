@@ -23,6 +23,7 @@ import ch.alpine.tensor.num.Cycles;
 import ch.alpine.tensor.num.RandomPermutation;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
+import ch.alpine.tensor.pdf.d.CategoricalDistribution;
 import ch.alpine.tensor.pdf.d.DiscreteUniformDistribution;
 import ch.alpine.tensor.red.FirstPosition;
 import ch.alpine.tensor.red.Max;
@@ -267,7 +268,8 @@ enum AttentionTask {
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
       Scalar QUERY = RealScalar.of(v - 1);
       // v-1 is reserved for "query"
-      Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
+      Tensor pdf = EquiMax.prob(length - 1, v - 1);
+      Distribution distribution = CategoricalDistribution.fromUnscaledPDF(pdf);
       Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 1);
       Scalar max = (Scalar) vector.stream().reduce(Max::of).get();
       vector.append(QUERY);
@@ -498,7 +500,106 @@ enum AttentionTask {
     boolean isSameType() {
       return false;
     }
-  };
+  },
+  PARITY {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(1, length);
+      Integers.requireLessThan(1, v);
+      Tensor vector = prefixWithQuery(length, v, randomGenerator);
+      long count = countPrefixSymbol(vector, RealScalar.ZERO);
+      return new TrainingEntry(vector, RealScalar.of(count & 1L));
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 1;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return 2;
+    }
+
+    @Override
+    boolean isSameType() {
+      return false;
+    }
+  },
+  AFTER_MARKER {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(2, length);
+      Integers.requireLessThan(2, v);
+      Scalar query = RealScalar.of(v - 1);
+      Scalar marker = RealScalar.of(v - 2);
+      Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
+      while (true) {
+        Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 1);
+        for (int i = 0; i < length - 2; ++i) {
+          if (vector.Get(i).equals(marker)) {
+            Scalar target = vector.Get(i + 1);
+            vector.append(query);
+            return new TrainingEntry(vector, target);
+          }
+        }
+      }
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 1;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
+    }
+  },
+  AT_LEAST_K {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(1, length);
+      Integers.requireLessThan(1, v);
+      int threshold = Math.min(3, length - 1);
+      Tensor vector = prefixWithQuery(length, v, randomGenerator);
+      long count = countPrefixSymbol(vector, RealScalar.ZERO);
+      return new TrainingEntry(vector, RealScalar.of(count >= threshold ? 1 : 0));
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 1;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return 2;
+    }
+
+    @Override
+    boolean isSameType() {
+      return false;
+    }
+  },;
+
+  private static Tensor prefixWithQuery(int length, int v, RandomGenerator randomGenerator) {
+    Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
+    Tensor vector = RandomVariate.of(distribution, randomGenerator, length - 1);
+    vector.append(RealScalar.of(v - 1));
+    return vector;
+  }
+
+  private static long countPrefixSymbol(Tensor vectorWithQuery, Scalar symbol) {
+    return vectorWithQuery.stream() //
+        .limit(vectorWithQuery.length() - 1L) //
+        .filter(t -> t.equals(symbol)).count();
+  }
 
   private static Tensor randomPrefix(int length, int v, RandomGenerator randomGenerator, int reservedTail) {
     Distribution distribution = DiscreteUniformDistribution.forArray(v - 1);
