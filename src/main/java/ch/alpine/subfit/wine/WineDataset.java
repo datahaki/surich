@@ -5,7 +5,7 @@ import ch.alpine.subfit.DatasetBuilder;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.Import;
 
-public enum WineDataset {
+enum WineDataset {
   INSTANCE;
 
   public final DatasetBuilder builder;
@@ -13,8 +13,8 @@ public enum WineDataset {
   private WineDataset() {
     Tensor tensor = Import.of("ch/alpine/subfit/wine/wines.csv");
     builder = DatasetBuilder.of(tensor);
-    // Wine cultivar,Alcohol,Malic acid,Ash,Alcalinity of ash,Magnesium,Total phenols,Flavanoids,Nonflavanoid phenols,Proanthocyanins,Color
-    // intensity,Hue,OD280/OD315 of diluted wines,Proline
+    // Wine cultivar,Alcohol,Malic acid,Ash,Alcalinity of ash,Magnesium,Total phenols,
+    // Flavanoids,Nonflavanoid phenols,Proanthocyanins,Color intensity,Hue,OD280/OD315 of diluted wines,Proline
     builder.encode(0);
     for (int i = 1; i < builder.columns(); ++i)
       builder.rescale(i);
