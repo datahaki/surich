@@ -50,7 +50,7 @@ class DropoutComponent extends NetTrainComponentSupplier {
   public static final Clip DOMAIN = Clips.absoluteOne();
   public Integer variability = 5;
   public Integer samples = 30;
-  public ErrorType errorType = ErrorType._SquaredErrorLoss;
+  public ErrorType errorType = ErrorType.SQUARED;
   public final OptLinearChain optLinearChain = new OptLinearChain();
 
   @Override

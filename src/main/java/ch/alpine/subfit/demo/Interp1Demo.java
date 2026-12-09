@@ -53,7 +53,7 @@ class Interp1Component extends NetTrainComponentSupplier {
   public Integer variability = 5;
   public Integer samples = 30;
   public final OptLinearChain optLinearChain = new OptLinearChain();
-  public ErrorType errorType = ErrorType._SquaredErrorLoss;
+  public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
   public NetTrainComponent get() {

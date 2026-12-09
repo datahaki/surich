@@ -15,7 +15,7 @@ import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
-import ch.alpine.subnet.reg.L2Regularization;
+import ch.alpine.subnet.reg.NetRegularizations;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 
@@ -94,9 +94,9 @@ class RopeComponent extends NetTrainComponentSupplier {
       // adjust to length - 1 if Convolution1DLayer pads to preserve length
       int extractIndex = optTask.queryIndex() - kernelSize + 1;
       Convolution1DLayer conv1D = Convolution1DLayer.of(bias, kernelSize, optTask.v, d_k);
-      conv1D.netRegularization = L2Regularization.of(l2);
+      conv1D.netRegularization = NetRegularizations.l2(l2);
       RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(d_k, d_k, causal);
-      ropeAttentionLayer.netRegularization = L2Regularization.of(l2);
+      ropeAttentionLayer.netRegularization = NetRegularizations.l2(l2);
       NetLayer linearLayer = optLinearChain.create(d_k, optTask.numClasses());
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(optTask.v), //

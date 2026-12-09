@@ -19,7 +19,7 @@ import ch.alpine.subnet.lay.lin.SwiGLULayer;
 import ch.alpine.subnet.lay.str.SingletonLayer;
 import ch.alpine.subnet.los.SquaredErrorLoss;
 import ch.alpine.subnet.mod.NetModel;
-import ch.alpine.subnet.reg.L2Regularization;
+import ch.alpine.subnet.reg.NetRegularizations;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -124,7 +124,7 @@ class SwiGLUInterp1Component extends NetTrainComponentSupplier {
     @Override
     public NetModelData createNetModelDataBatch() {
       SwiGLULayer swiGLULayer = new SwiGLULayer(1, hidden, 1);
-      swiGLULayer.netRegularization = L2Regularization.of(l2);
+      swiGLULayer.netRegularization = NetRegularizations.l2(l2);
       NetModel netModel = new NetModel(NetChain.join( //
           SingletonLayer.ScalarToVector, //
           swiGLULayer, //

@@ -19,6 +19,7 @@ import ch.alpine.subnet.run.NetTrain;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.chq.DeterminateTensorQ;
+import ch.alpine.tensor.ext.Serialization;
 
 class BaseNetDemoTest {
   @TestFactory
@@ -66,6 +67,7 @@ class BaseNetDemoTest {
       NetTrain netTrain = new NetTrain(netModel, optParam.create());
       NetModels.toString(netModel);
       NetLayer netLayer = netModel.netLayer();
+      Serialization.copy(netLayer);
       LossFunction lossFunction = netModel.lossFunction();
       TrainingData trainingData = netTrainDataBatch.trainingData().get();
       for (int i = 0; i < trainingData.xdata().length(); ++i) {

@@ -19,7 +19,7 @@ import ch.alpine.subnet.lay.lin.LinearLayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
-import ch.alpine.subnet.reg.L2Regularization;
+import ch.alpine.subnet.reg.NetRegularizations;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -66,7 +66,7 @@ class GRUWordsComponent extends NetTrainComponentSupplier implements TrainingDat
     @Override
     public NetModelData createNetModelDataBatch() {
       LinearLayer linearLayer = new LinearLayer(d_hidden, v);
-      linearLayer.netRegularization = L2Regularization.of(l2);
+      linearLayer.netRegularization = NetRegularizations.l2(l2);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(v), //
           new GRULayer(v, d_hidden), //

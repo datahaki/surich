@@ -6,8 +6,8 @@ import ch.alpine.subnet.los.MeanAbsoluteError;
 import ch.alpine.subnet.los.SquaredErrorLoss;
 
 public enum ErrorType {
-  _SquaredErrorLoss(SquaredErrorLoss.INSTANCE),
-  _MeanAbsoluteError(MeanAbsoluteError.INSTANCE);
+  SQUARED(SquaredErrorLoss.INSTANCE),
+  MEAN_ABSOLUTE(MeanAbsoluteError.INSTANCE);
 
   public final LossFunction lossFunction;
 

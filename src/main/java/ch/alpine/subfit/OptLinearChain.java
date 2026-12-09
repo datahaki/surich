@@ -11,7 +11,7 @@ import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.lin.SwiGLULayer;
 import ch.alpine.subnet.lay.sca.ElementwiseLayers;
 import ch.alpine.subnet.lay.str.SingletonLayer;
-import ch.alpine.subnet.reg.L2Regularization;
+import ch.alpine.subnet.reg.NetRegularizations;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -32,7 +32,7 @@ public class OptLinearChain {
     for (int i = 0; i < depth; ++i)
       list.add(Scalars.intValueExact(lin_dims.Get(i)));
     list.add(d_out);
-    return NetChains.linearWith(list, between, L2Regularization.of(l2), dropout_p);
+    return NetChains.linearWithDropout(list, between, NetRegularizations.l2(l2), dropout_p);
   }
 
   public NetLayer swiGLU(int d_in, int d_out) {

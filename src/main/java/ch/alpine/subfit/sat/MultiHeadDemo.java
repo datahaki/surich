@@ -14,7 +14,7 @@ import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
-import ch.alpine.subnet.reg.L2Regularization;
+import ch.alpine.subnet.reg.NetRegularizations;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 
@@ -90,7 +90,7 @@ class MultiHeadComponent extends NetTrainComponentSupplier {
       int numClasses = optTask.numClasses();
       int extractIndex = optTask.queryIndex();
       MultiHeadSelfAttentionLayer attentionLayer = MultiHeadSelfAttentionLayer.of(optTask.v, numHeads, d_head, false);
-      attentionLayer.netRegularization = L2Regularization.of(l2);
+      attentionLayer.netRegularization = NetRegularizations.l2(l2);
       NetLayer linearLayer = optLinearChain.create(optTask.v, numClasses);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(optTask.v), //

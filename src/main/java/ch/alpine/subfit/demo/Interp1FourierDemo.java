@@ -57,7 +57,7 @@ class Interp1FourierComponent extends NetTrainComponentSupplier {
   public Integer samples = 30;
   public final OptFourier optFourier = new OptFourier();
   public final OptLinearChain optLinearChain = new OptLinearChain();
-  public ErrorType errorType = ErrorType._SquaredErrorLoss;
+  public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
   public NetTrainComponent get() {

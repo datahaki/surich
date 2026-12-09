@@ -20,7 +20,7 @@ import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.NetLayers;
 import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.mod.NetModel;
-import ch.alpine.subnet.reg.L2Regularization;
+import ch.alpine.subnet.reg.NetRegularizations;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -60,7 +60,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
   public Integer kernelSize = 3;
   public Boolean bias = false;
   public Scalar l2 = RealScalar.of(0.001);
-  public ErrorType errorType = ErrorType._SquaredErrorLoss;
+  public ErrorType errorType = ErrorType.SQUARED;
   public Boolean clip_xFF = false;
 
   @Override
@@ -90,7 +90,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
     @Override
     public NetModelData createNetModelDataBatch() {
       Convolution1DLayer convolutionLayer = Convolution1DLayer.scalar2scalar(bias, kernelSize);
-      convolutionLayer.netRegularization = L2Regularization.of(l2);
+      convolutionLayer.netRegularization = NetRegularizations.l2(l2);
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, () -> trainingData);
     }
