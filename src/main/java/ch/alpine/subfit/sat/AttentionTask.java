@@ -19,6 +19,7 @@ import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Insert;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.ext.Integers;
+import ch.alpine.tensor.num.Boole;
 import ch.alpine.tensor.num.Cycles;
 import ch.alpine.tensor.num.RandomPermutation;
 import ch.alpine.tensor.pdf.Distribution;
@@ -389,6 +390,9 @@ enum AttentionTask {
       return true;
     }
   },
+  /**
+   * 
+   */
   DUAL_VALUE_LOOKUP {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -501,6 +505,7 @@ enum AttentionTask {
       return false;
     }
   },
+  /** target is: count of zeros mod 2 */
   PARITY {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -526,6 +531,7 @@ enum AttentionTask {
       return false;
     }
   },
+  /** target: letter after prior unknown marker */
   AFTER_MARKER {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -561,6 +567,9 @@ enum AttentionTask {
       return true;
     }
   },
+  /**
+   * 
+   */
   AT_LEAST_K {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -569,7 +578,7 @@ enum AttentionTask {
       int threshold = Math.min(3, length - 1);
       Tensor vector = prefixWithQuery(length, v, randomGenerator);
       long count = countPrefixSymbol(vector, RealScalar.ZERO);
-      return new TrainingEntry(vector, RealScalar.of(count >= threshold ? 1 : 0));
+      return new TrainingEntry(vector, Boole.of(count >= threshold));
     }
 
     @Override
@@ -598,7 +607,8 @@ enum AttentionTask {
   private static long countPrefixSymbol(Tensor vectorWithQuery, Scalar symbol) {
     return vectorWithQuery.stream() //
         .limit(vectorWithQuery.length() - 1L) //
-        .filter(t -> t.equals(symbol)).count();
+        .filter(symbol::equals) //
+        .count();
   }
 
   private static Tensor randomPrefix(int length, int v, RandomGenerator randomGenerator, int reservedTail) {

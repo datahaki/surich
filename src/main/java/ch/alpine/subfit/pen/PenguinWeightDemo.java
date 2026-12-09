@@ -87,7 +87,7 @@ class PenguinWeightComponent extends NetTrainComponentSupplier {
           new Flatten1Layer(), //
           optLinearChain.create(vs + vi + 4, 1), //
           SingletonLayer.VectorToScalar), SquaredErrorLoss.INSTANCE);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

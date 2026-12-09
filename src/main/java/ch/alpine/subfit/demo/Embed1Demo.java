@@ -72,7 +72,7 @@ class Embed1Component extends NetTrainComponentSupplier {
           new EmbeddingLayer(max, D), //
           optLinearChain.create(D, 1), //
           SingletonLayer.VectorToScalar);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

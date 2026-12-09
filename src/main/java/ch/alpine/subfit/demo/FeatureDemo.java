@@ -4,6 +4,7 @@ package ch.alpine.subfit.demo;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.util.List;
+import java.util.function.Supplier;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
@@ -91,18 +92,23 @@ class FeatureComponent extends NetTrainComponentSupplier {
     return new InnerComponent();
   }
 
-  class InnerComponent extends NetTrainComponent {
-    final TrainingData trainingData;
+  class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
+    final TrainingData validateData;
 
     public InnerComponent() {
       super(seed);
+      validateData = get();
+    }
+
+    @Override
+    public TrainingData get() {
       Tensor X = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples, 1);
       Tensor I = RandomVariate.of(DiscreteUniformDistribution.forArray(V), randomGenerator, samples, 1);
       Tensor xdata = Join.of(1, X, I);
       Tensor ydata = TensorMap.of(xi -> featureFunc.create(xi.Get(1).number().intValue()).apply(xi.Get(0)), //
           xdata);
       // assignment of random labels to points
-      trainingData = new TrainingData(xdata, ydata);
+      return new TrainingData(xdata, ydata);
     }
 
     @Override
@@ -117,7 +123,7 @@ class FeatureComponent extends NetTrainComponentSupplier {
           optLinearChain.create(d_emb(), 1), //
           SingletonLayer.VectorToScalar);
       NetModel netModel = new NetModel(netLayer, SquaredErrorLoss.INSTANCE);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, this);
     }
 
     @Override
@@ -127,8 +133,8 @@ class FeatureComponent extends NetTrainComponentSupplier {
       Clip clip = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
       Show show = new Show("approximation");
       show.add(ListPlot.of( //
-          trainingData.xdata().get(Tensor.ALL, 0), //
-          trainingData.ydata())).setAlpha(64);
+          validateData.xdata().get(Tensor.ALL, 0), //
+          validateData.ydata())).setAlpha(64);
       for (int i = 0; i < V; ++i) {
         Scalar si = RealScalar.of(i);
         Showable showable = show.add(Plot.of(x -> (Scalar) netLayer.forward(Tensors.of(x, si)), clip));

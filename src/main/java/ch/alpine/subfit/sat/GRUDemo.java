@@ -61,7 +61,7 @@ class GRUComponent extends NetTrainComponentSupplier {
           DropoutLayer.of(dropout_p), //
           linearLayer);
       NetModel netModel = NetModels.softmax_argMax(netLayer);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, this);
     }
   }
 }

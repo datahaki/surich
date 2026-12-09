@@ -81,7 +81,7 @@ class ResidualSynthComponent extends NetTrainComponentSupplier {
     public NetModelData createNetModelDataBatch() {
       NetLayer netLayer = create();
       NetModel netModel = new NetModel(netLayer, SquaredErrorLoss.INSTANCE);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
   }
 }

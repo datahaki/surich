@@ -86,7 +86,7 @@ class PenguinSpxComponent extends NetTrainComponentSupplier {
       NetModel m1 = NetModels.softmax_argMax(IdentityLayer.INSTANCE);
       NetModel m2 = new NetModel(SingletonLayer.VectorToScalar, SquaredErrorLoss.INSTANCE);
       NetModel netModel = NetModels.output(netLayer, List.of(m1, m2));
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

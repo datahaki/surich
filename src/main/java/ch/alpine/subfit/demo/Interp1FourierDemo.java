@@ -4,6 +4,7 @@ package ch.alpine.subfit.demo;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.util.List;
+import java.util.function.Supplier;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListPlot;
@@ -63,20 +64,25 @@ class Interp1FourierComponent extends NetTrainComponentSupplier {
     return new InnerComponent();
   }
 
-  class InnerComponent extends NetTrainComponent {
+  class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
     final ScalarUnaryOperator truth;
-    final TrainingData trainingData;
+    final TrainingData validateData;
 
     public InnerComponent() {
       super(seed);
       Tensor disY = RandomVariate.of(NormalDistribution.standard(), randomGenerator, variability);
       ScalarTensorFunction stf = BSplineFunctionString.of(3, disY);
       ScalarUnaryOperator lin = LinearInterpolation.of(Clips.positive(variability - 1));
-      Tensor xdata = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples);
       truth = s -> (Scalar) stf.apply(lin.apply(DOMAIN.rescale(s)));
-      Tensor ydata = xdata.maps(truth);
-      trainingData = new TrainingData(xdata, ydata);
+      validateData = get();
     }
+
+    @Override
+    public TrainingData get() {
+      Tensor xdata = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples);
+      Tensor ydata = xdata.maps(truth);
+      return new TrainingData(xdata, ydata);
+    };
 
     @Override
     public NetModelData createNetModelDataBatch() {
@@ -86,7 +92,7 @@ class Interp1FourierComponent extends NetTrainComponentSupplier {
           optLinearChain.create(optFourier.d_out(), 1), //
           SingletonLayer.VectorToScalar);
       NetModel netModel = new NetModel(netLayer, errorType.lossFunction);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, this);
     }
 
     @Override
@@ -97,10 +103,10 @@ class Interp1FourierComponent extends NetTrainComponentSupplier {
       Show show = new Show("interpolation");
       show.add(Plot.of(truth, eval)).setLabel("truth");
       show.add(Plot.of(s -> (Scalar) netLayer.forward(s), eval)).setLabel("gelu");
-      Tensor xdata = trainingData.xdata();
-      Tensor ydata = trainingData.ydata();
+      Tensor xdata = validateData.xdata();
+      Tensor ydata = validateData.ydata();
       show.add(ListPlot.of(xdata, ydata));
       show.render_autoIndent(graphics, list.get(0));
-    };
+    }
   }
 }

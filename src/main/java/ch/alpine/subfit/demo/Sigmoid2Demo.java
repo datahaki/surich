@@ -85,7 +85,7 @@ class Sigmoid2Component extends NetTrainComponentSupplier {
       NetModel netModel = NetModels.sigmoid( //
           optLinearChain.create(2, 1), //
           SingletonLayer.VectorToScalar);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

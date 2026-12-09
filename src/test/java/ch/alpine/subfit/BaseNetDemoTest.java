@@ -67,7 +67,7 @@ class BaseNetDemoTest {
       NetModels.toString(netModel);
       NetLayer netLayer = netModel.netLayer();
       LossFunction lossFunction = netModel.lossFunction();
-      TrainingData trainingData = netTrainDataBatch.trainingData();
+      TrainingData trainingData = netTrainDataBatch.trainingData().get();
       for (int i = 0; i < trainingData.xdata().length(); ++i) {
         Tensor prediction = netLayer.forward(trainingData.xdata().get(i));
         DeterminateTensorQ.require(prediction);

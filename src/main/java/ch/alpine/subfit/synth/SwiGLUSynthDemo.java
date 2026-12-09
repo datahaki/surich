@@ -1,6 +1,8 @@
 // code by jph
 package ch.alpine.subfit.synth;
 
+import java.util.function.Supplier;
+
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
@@ -53,22 +55,26 @@ class SwiGLUSynthComponent extends NetTrainComponentSupplier {
     return n1;
   }
 
-  class InnerComponent extends NetTrainComponent {
-    final TrainingData trainingData;
+  class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
+    private final NetLayer createLayer;
 
     public InnerComponent() {
       super(seed);
-      NetLayer netLayer = create();
-      NetLayers.initialize(netLayer, randomGenerator);
+      createLayer = create();
+      NetLayers.initialize(createLayer, randomGenerator);
+    }
+
+    @Override
+    public TrainingData get() {
       Tensor xdata = RandomVariate.of(UniformDistribution.of(-1, 1), randomGenerator, samples, dim0);
-      Tensor ydata = netLayer.forwardBatch(xdata);
-      trainingData = new TrainingData(xdata, ydata);
+      Tensor ydata = createLayer.forwardBatch(xdata);
+      return new TrainingData(xdata, ydata);
     }
 
     @Override
     public NetModelData createNetModelDataBatch() {
       NetLayer netLayer = create();
-      return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), trainingData);
+      return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), this);
     }
   }
 }

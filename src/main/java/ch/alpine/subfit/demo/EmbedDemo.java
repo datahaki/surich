@@ -82,7 +82,7 @@ class EmbedComponent extends NetTrainComponentSupplier {
           new Flatten1Layer(), //
           NetChains.linear(between, S * D, 16, 8, 1), //
           SingletonLayer.VectorToScalar);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

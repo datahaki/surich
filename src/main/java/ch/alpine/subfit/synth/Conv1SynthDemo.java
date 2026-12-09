@@ -1,6 +1,8 @@
 // code by jph
 package ch.alpine.subfit.synth;
 
+import java.util.function.Supplier;
+
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
@@ -55,23 +57,27 @@ class Conv1SynthComponent extends NetTrainComponentSupplier {
     return convolutionLayer;
   }
 
-  class InnerComponent extends NetTrainComponent {
-    final TrainingData trainingData;
+  class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
+    final NetLayer creatorNet;
 
     public InnerComponent() {
       super(seed);
-      NetLayer netLayer = create();
-      NetLayers.initialize(netLayer, randomGenerator);
+      creatorNet = create();
+      NetLayers.initialize(creatorNet, randomGenerator);
+    }
+
+    @Override
+    public TrainingData get() {
       Tensor xdata = RandomVariate.of(NormalDistribution.standard(), randomGenerator, samples, length, d_in);
-      Tensor ydata = netLayer.forwardBatch(xdata);
-      trainingData = new TrainingData(xdata, ydata);
+      Tensor ydata = creatorNet.forwardBatch(xdata);
+      return new TrainingData(xdata, ydata);
     }
 
     @Override
     public NetModelData createNetModelDataBatch() {
       NetLayer netLayer = create();
       NetModel netModel = new NetModel(netLayer, SquaredErrorLoss.INSTANCE);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, this);
     }
   }
 }

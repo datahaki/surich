@@ -86,7 +86,7 @@ class MatrixSynthComponent extends NetTrainComponentSupplier {
     @Override
     public NetModelData createNetModelDataBatch() {
       NetLayer netLayer = create();
-      return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), trainingData);
+      return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), () -> trainingData);
     }
 
     @Override

@@ -5,6 +5,7 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import ch.alpine.bridge.awt.VerticalTextDrawer;
 import ch.alpine.bridge.fig.GraphicsGrid;
@@ -21,16 +22,21 @@ import ch.alpine.tensor.TensorSum;
 import ch.alpine.tensor.red.KroneckerDelta;
 import ch.alpine.tensor.sca.Round;
 
-public abstract class AttentionComponent extends NetTrainComponent {
+public abstract class AttentionComponent extends NetTrainComponent implements Supplier<TrainingData> {
   private static final int EXAMPLES_SIZE = 15;
   // ---
-  public final TrainingData trainingData;
+  final TrainingDataCreator trainingDataCreator;
   public final TrainingData validateData;
 
-  public AttentionComponent(int seed, TrainingDataCreator optTask) {
+  public AttentionComponent(int seed, TrainingDataCreator trainingDataCreator) {
     super(seed);
-    trainingData = optTask.createTrainingData(randomGenerator);
-    validateData = optTask.createTrainingData(randomGenerator);
+    this.trainingDataCreator = trainingDataCreator;
+    validateData = get();
+  }
+
+  @Override
+  public final TrainingData get() {
+    return trainingDataCreator.createTrainingData(randomGenerator);
   }
 
   @Override
@@ -38,8 +44,8 @@ public abstract class AttentionComponent extends NetTrainComponent {
     NetLayer netLayer = netModel.netLayer();
     List<Rectangle> list = GraphicsGrid.row(3, rectangles(1).get(0));
     {
-      Tensor xdata = trainingData.xdata();
-      Tensor ydata = trainingData.ydata();
+      Tensor xdata = validateData.xdata();
+      Tensor ydata = validateData.ydata();
       List<String> text = new ArrayList<>();
       text.add("Training Data Examples:");
       for (int c = 0; c < Math.min(EXAMPLES_SIZE, xdata.length()); ++c)
@@ -49,7 +55,7 @@ public abstract class AttentionComponent extends NetTrainComponent {
     {
       List<String> text = new ArrayList<>();
       text.add("Network Accuracy:");
-      text.add("training: " + eval(netLayer, trainingData));
+      // text.add("training: " + eval(netLayer, trainingData));
       text.add("validate: " + eval(netLayer, validateData));
       VerticalTextDrawer.draw(graphics, text, list.get(1), 14);
     }

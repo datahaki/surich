@@ -84,7 +84,7 @@ class BinaryComponent extends NetTrainComponentSupplier {
       NetModel netModel = NetModels.logits( //
           optLinearChain.create(2, 1), //
           SingletonLayer.VectorToScalar);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

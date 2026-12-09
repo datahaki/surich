@@ -89,7 +89,7 @@ class SwiGLUInterp2Component extends NetTrainComponentSupplier {
           swiGLULayer, //
           SingletonLayer.VectorToScalar), //
           SquaredErrorLoss.INSTANCE);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

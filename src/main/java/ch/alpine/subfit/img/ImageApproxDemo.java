@@ -107,7 +107,7 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
       NetLayer netLayer = NetChain.join( //
           enhanceLayer, //
           optLinearChain.create(optFourier.d_out(), 1), SingletonLayer.VectorToScalar);
-      return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), trainingData);
+      return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), () -> trainingData);
     }
 
     @Override

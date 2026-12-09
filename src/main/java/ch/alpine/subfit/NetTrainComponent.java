@@ -17,7 +17,6 @@ import javax.swing.JComponent;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.awt.VerticalTextDrawer;
 import ch.alpine.bridge.fig.GraphicsGrid;
-import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.wdog.SoftWatchdog;
 import ch.alpine.bridge.wdog.Watchdog;
@@ -28,8 +27,6 @@ import ch.alpine.subnet.run.NetParamDeltaTracker;
 import ch.alpine.subnet.run.NetParamStatTracker;
 import ch.alpine.subnet.run.NetTrain;
 import ch.alpine.subnet.run.NetTrainListener;
-import ch.alpine.subnet.run.TrainingData;
-import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.ext.Serialization;
@@ -56,13 +53,10 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     randomGenerator = RandomGeneratorFactory.of("L64X256MixRandom").create(seed);
   }
 
-  private TrainingData trainingData = null;
-
   public abstract NetModelData createNetModelDataBatch();
 
   public final void runAsBatches(OptParam optParam, int batch_size) {
     NetModelData netModelData = createNetModelDataBatch();
-    trainingData = netModelData.trainingData();
     NetModel netModel = netModelData.netModel();
     NetLayers.initialize(netModel.netLayer(), randomGenerator);
     netTrain = new NetTrain(netModel, optParam.create());
@@ -93,9 +87,10 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
           if (optional.isPresent()) {
             Scalar epochAvg = optional.orElseThrow();
             strings.add("epoch avg: " + epochAvg.maps(Round._3).toString());
-            Scalar xdataAvg = epochAvg.divide(RealScalar.of(trainingData.xdata().length()));
-            xdataAvg = SI.MILLISECONDS.unitConvert(xdataAvg);
-            strings.add("sample avg: " + xdataAvg.maps(Round._3).toString());
+            // TODO !
+            // Scalar xdataAvg = epochAvg.divide(RealScalar.of(trainingData.xdata().length()));
+            // xdataAvg = SI.MILLISECONDS.unitConvert(xdataAvg);
+            // strings.add("sample avg: " + xdataAvg.maps(Round._3).toString());
           }
         }
         {

@@ -86,7 +86,7 @@ class RmsSynthComponent extends NetTrainComponentSupplier {
     public NetModelData createNetModelDataBatch() {
       RMSLinear rmsLinear = RMSLinear.create();
       NetModel netModel = rmsLinear.consolidate();
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

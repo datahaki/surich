@@ -105,7 +105,7 @@ class RopeComponent extends NetTrainComponentSupplier {
           new ExtractLayer(extractIndex), //
           linearLayer);
       NetModel netModel = NetModels.softmax_argMax(netLayer);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, this);
     }
   }
 }

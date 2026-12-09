@@ -76,7 +76,7 @@ class DropoutComponent extends NetTrainComponentSupplier {
     @Override
     public NetModelData createNetModelDataBatch() {
       NetModel netModel = new NetModel(optLinearChain.asSUO(), errorType.lossFunction);
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

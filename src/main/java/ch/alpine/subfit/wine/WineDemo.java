@@ -70,7 +70,7 @@ class WineComponent extends NetTrainComponentSupplier {
       int d_out = datasetBuilder.distinctCount(0);
       NetModel netModel = //
           NetModels.softmax_argMax(optLinearChain.create(d_in, d_out));
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override

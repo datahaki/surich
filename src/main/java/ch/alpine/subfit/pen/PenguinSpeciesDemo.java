@@ -83,7 +83,7 @@ class PenguinSpeciesComponent extends NetTrainComponentSupplier {
           SlicedLayer.of(fi, fn), //
           new Flatten1Layer(), //
           optLinearChain.create(vi + 4, 3));
-      return new NetModelData(netModel, trainingData);
+      return new NetModelData(netModel, () -> trainingData);
     }
 
     @Override
