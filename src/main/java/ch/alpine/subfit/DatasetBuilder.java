@@ -13,12 +13,18 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Rescale;
+import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.io.MatrixForm;
 import ch.alpine.tensor.io.StringTensor;
 import ch.alpine.tensor.mat.MatrixQ;
+import ch.alpine.tensor.pdf.CDF;
+import ch.alpine.tensor.pdf.Distribution;
+import ch.alpine.tensor.pdf.c.HistogramDistribution;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Unit;
+import ch.alpine.tensor.red.Quantile;
+import ch.alpine.tensor.sca.Clips;
 
 public class DatasetBuilder {
   public static DatasetBuilder of(Tensor matrix) {
@@ -76,6 +82,19 @@ public class DatasetBuilder {
     Rescale rescale = new Rescale(matrix.get(Tensor.ALL, col));
     matrix.set(rescale.result(), Tensor.ALL, col);
     return rescale;
+  }
+
+  public void clipQuantile(int col, double p) {
+    ScalarUnaryOperator suo = Quantile.of(matrix.get(Tensor.ALL, col));
+    Scalar min = suo.apply(RealScalar.of(p));
+    Scalar max = suo.apply(RealScalar.of(1 - p));
+    matrix.set(Clips.interval(min, max), Tensor.ALL, col);
+  }
+  
+  public void normalizeHistogram(int col) {
+    Distribution distribution = HistogramDistribution.of(matrix.get(Tensor.ALL, col));
+    CDF cdf = CDF.of(distribution);
+    matrix.set(cdf::p_lessThan, Tensor.ALL, col);
   }
 
   @SafeVarargs

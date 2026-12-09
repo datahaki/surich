@@ -2,7 +2,11 @@
 package ch.alpine.subfit.red;
 
 import java.awt.Graphics;
+import java.awt.Rectangle;
+import java.util.List;
 
+import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.DatasetBuilder;
@@ -17,6 +21,10 @@ import ch.alpine.subnet.mod.NetModels;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.Range;
+import ch.alpine.tensor.red.Mean;
+import ch.alpine.tensor.sca.Abs;
 
 /** purpose of demo:
  * from all columns
@@ -49,15 +57,20 @@ class RedWineComponent extends NetTrainComponentSupplier {
 
   class InnerComponent extends NetTrainComponent {
     final TrainingData trainingData;
+    final TrainingData validateData;
 
     public InnerComponent() {
       super(seed);
       int d_out = RedDataset.QUALITY_NUMEL;
       GaussianKernel gaussianKernel = new GaussianKernel(d_out, sigma);
       // assignment of random labels to points
-      trainingData = new TrainingData( //
+      TrainingData allData = new TrainingData( //
           datasetBuilder.extractRange(0, RedDataset.QUALITY_INDEX), //
-          datasetBuilder.single(RedDataset.QUALITY_INDEX).maps(gaussianKernel)); // quality 0,1,...10
+          datasetBuilder.single(RedDataset.QUALITY_INDEX).maps(gaussianKernel)) // quality 0,1,...10
+          .permute(randomGenerator); // 
+      TrainingData[] split = allData.split(0.8);
+      trainingData = split[0];
+      validateData = split[1];
     }
 
     @Override
@@ -71,16 +84,15 @@ class RedWineComponent extends NetTrainComponentSupplier {
     @Override
     protected void paintComponent(Graphics graphics, NetModel netModel) {
       NetLayer netLayer = netModel.netLayer();
-      // List<Rectangle> list = rectangles(1);
-      // Tensor xdata = trainingData.xdata();
-      // Tensor ydata = trainingData.ydata();
-      // Tensor ypred = netLayer.forwardBatch(xdata);
-      // Tensor x = Range.of(0, xdata.length());
-      // Tensor y = Entrywise.neq().apply(ypred, ydata);
-      // Tensor eperc = SI.PERCENT.unitConvert(Mean.ofVector(y)).maps(Round._1);
-      // Show show = new Show("error " + eperc);
-      // show.add(ListDiscretePlot.of(x, y));
-      // show.render_autoIndent(graphics, list.get(0));
+      Tensor eT = netLayer.forwardBatch(trainingData.xdata()).subtract(trainingData.ydata());
+      Tensor eV = netLayer.forwardBatch(validateData.xdata()).subtract(validateData.ydata());
+      Tensor mT = Mean.of(eT.maps(Abs.FUNCTION));
+      Tensor mV = Mean.of(eV.maps(Abs.FUNCTION));
+      List<Rectangle> list = rectangles(1);
+      Show show = new Show("Mean [ |prediction-target| ]");
+      show.add(ListLinePlot.of(Range.of(0, mT.length()), mT)).setLabel("training data");
+      show.add(ListLinePlot.of(Range.of(0, mV.length()), mV)).setLabel("validation data");
+      show.render_autoIndent(graphics, list.get(0));
     };
   }
 }
