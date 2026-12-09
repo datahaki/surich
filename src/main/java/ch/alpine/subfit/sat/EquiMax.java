@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.subfit.sat;
 
 import java.util.stream.IntStream;

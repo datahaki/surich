@@ -24,7 +24,7 @@ public enum PenguinDataset {
   public final DatasetBuilder builder;
 
   private PenguinDataset() {
-    Tensor tensor = Import.of("ch/alpine/surich/net/pen/penguins.csv");
+    Tensor tensor = Import.of("ch/alpine/subfit/pen/penguins.csv");
     builder = DatasetBuilder.of(tensor);
     builder.encode(Column.species);
     builder.encode(Column.island);
