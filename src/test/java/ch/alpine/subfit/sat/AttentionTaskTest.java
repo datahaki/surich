@@ -4,6 +4,7 @@ package ch.alpine.subfit.sat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +41,9 @@ class AttentionTaskTest {
       break;
     }
     default:
-      assertEquals(numClasses, v - 1);
     }
+    assumeTrue(attentionTask.isSameType());
+    assertEquals(numClasses, v - 1);
   }
 
   @Test

@@ -20,7 +20,7 @@ enum RedDataset {
     for (int i = 0; i < last; ++i) {
       // builder.clipQuantile(i, 0.02);
       // builder.rescale(i);
-      builder.equalizeHistogram(i);
+      builder.histoEq(i);
     }
   }
 }

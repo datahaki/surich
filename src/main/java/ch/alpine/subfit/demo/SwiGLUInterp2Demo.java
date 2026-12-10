@@ -112,7 +112,7 @@ class SwiGLUInterp2Component extends NetTrainComponentSupplier {
         Show show = new Show("squared residual");
         ScalarBinaryOperator sbo = (x, y) -> {
           Tensor p = Tensor.wrap(List.of(x, y));
-          return (Scalar) netLayer.forward(p).subtract(truth(p)).maps(AbsSquared.FUNCTION);
+          return AbsSquared.between((Scalar) netLayer.forward(p), truth(p));
         };
         show.add(DensityPlot.of(sbo, ext, cdg));
         // show.add(PolygonPlot.of(cbb));

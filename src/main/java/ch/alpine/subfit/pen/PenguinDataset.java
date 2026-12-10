@@ -29,14 +29,14 @@ enum PenguinDataset {
     builder.encode(Column.species);
     builder.encode(Column.island);
     builder.setUnit(Column.bill_length, Unit.of("mm"));
-    builder.equHist(Column.bill_length);
+    builder.histoEq(Column.bill_length);
     builder.setUnit(Column.bill_depth, Unit.of("mm"));
-    builder.equHist(Column.bill_depth); // bill_depth_mm
+    builder.histoEq(Column.bill_depth); // bill_depth_mm
     builder.setUnit(Column.flipper_length, Unit.of("mm"));
-    builder.equHist(Column.flipper_length); // flipper_length_mm
+    builder.histoEq(Column.flipper_length); // flipper_length_mm
     builder.setUnit(Column.body_mass, Unit.of("g"));
-    builder.equHist(Column.body_mass); // body_mass_g
+    builder.histoEq(Column.body_mass); // body_mass_g
     builder.encode(Column.sex); // sex
-    builder.equHist(Column.year); // year
+    builder.histoEq(Column.year); // year
   }
 }

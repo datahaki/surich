@@ -20,7 +20,7 @@ import ch.alpine.tensor.io.StringTensor;
 import ch.alpine.tensor.mat.MatrixQ;
 import ch.alpine.tensor.pdf.CDF;
 import ch.alpine.tensor.pdf.Distribution;
-import ch.alpine.tensor.pdf.c.HistogramDistribution;
+import ch.alpine.tensor.pdf.c.EmpiricalDistribution;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Unit;
 import ch.alpine.tensor.red.Quantile;
@@ -74,13 +74,12 @@ public class DatasetBuilder {
     return (int) matrix.get(Tensor.ALL, col).stream().distinct().count();
   }
 
-  public void equHist(Enum<? extends ColumnMarker> e) {
-    equalizeHistogram(e.ordinal());
+  public void histoEq(Enum<? extends ColumnMarker> e) {
+    histoEq(e.ordinal());
   }
 
-  // TODO API what is std name?
-  public void equalizeHistogram(int col) {
-    Distribution distribution = HistogramDistribution.of(matrix.get(Tensor.ALL, col));
+  public void histoEq(int col) {
+    Distribution distribution = EmpiricalDistribution.of(matrix.get(Tensor.ALL, col));
     CDF cdf = CDF.of(distribution);
     matrix.set(cdf::p_lessThan, Tensor.ALL, col);
   }

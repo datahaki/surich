@@ -19,7 +19,7 @@ enum WineDataset {
     builder.encode(CULTIVAR_INDEX);
     for (int i = CULTIVAR_INDEX + 1; i < builder.columns(); ++i) {
 //      builder.rescale(i);
-       builder.equalizeHistogram(i); // basically does not make a difference
+       builder.histoEq(i); // basically does not make a difference
     }
   }
 }

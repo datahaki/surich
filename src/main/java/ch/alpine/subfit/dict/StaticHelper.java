@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import ch.alpine.bridge.dict.Dict;
-import ch.alpine.bridge.dict.DictDiscovery;
+import ch.alpine.bridge.dict.DictCollection;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.ext.Integers;
@@ -28,7 +28,7 @@ enum StaticHelper {
     Integers.requirePositive(n);
     Pattern pattern = Pattern.compile("[" + PRIORITY.substring(0, n) + "]+");
     Predicate<String> predicate = pattern.asMatchPredicate();
-    return DictDiscovery.of(ROOT) //
+    return DictCollection.of(ROOT) //
         .filter(filter) //
         .flatMap(Dict::keySet_stream) //
         .distinct() //
