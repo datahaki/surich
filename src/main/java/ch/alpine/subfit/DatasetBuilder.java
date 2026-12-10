@@ -74,6 +74,17 @@ public class DatasetBuilder {
     return (int) matrix.get(Tensor.ALL, col).stream().distinct().count();
   }
 
+  public void equHist(Enum<? extends ColumnMarker> e) {
+    equalizeHistogram(e.ordinal());
+  }
+
+  // TODO API what is std name?
+  public void equalizeHistogram(int col) {
+    Distribution distribution = HistogramDistribution.of(matrix.get(Tensor.ALL, col));
+    CDF cdf = CDF.of(distribution);
+    matrix.set(cdf::p_lessThan, Tensor.ALL, col);
+  }
+
   public Rescale rescale(Enum<? extends ColumnMarker> e) {
     return rescale(e.ordinal());
   }
@@ -89,12 +100,6 @@ public class DatasetBuilder {
     Scalar min = suo.apply(RealScalar.of(p));
     Scalar max = suo.apply(RealScalar.of(1 - p));
     matrix.set(Clips.interval(min, max), Tensor.ALL, col);
-  }
-  
-  public void normalizeHistogram(int col) {
-    Distribution distribution = HistogramDistribution.of(matrix.get(Tensor.ALL, col));
-    CDF cdf = CDF.of(distribution);
-    matrix.set(cdf::p_lessThan, Tensor.ALL, col);
   }
 
   @SafeVarargs

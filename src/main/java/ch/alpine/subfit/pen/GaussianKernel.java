@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.subfit.pen;
 
 import java.util.Objects;
@@ -13,14 +14,16 @@ import ch.alpine.tensor.pdf.PDF;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 
 public record GaussianKernel(int n, Scalar sigma) implements ScalarTensorFunction {
+  @Override
+  public Tensor apply(Scalar k) {
+    return at(Scalars.intValueExact(k));
+  }
+
+  /** @param k between 0 (inclusive) and n (exclusive)
+   * @return vector of length + 1 */
   public Tensor at(int k) {
     Objects.checkIndex(k, n);
     PDF pdf = PDF.of(NormalDistribution.of(RealScalar.of(k), sigma));
     return NormalizeTotal.FUNCTION.apply(Range.of(0, n).maps(pdf::at));
-  }
-
-  @Override
-  public Tensor apply(Scalar k) {
-    return at(Scalars.intValueExact(k));
   }
 }

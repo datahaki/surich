@@ -7,7 +7,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.qty.Unit;
 
-public enum PenguinDataset {
+enum PenguinDataset {
   INSTANCE;
 
   public enum Column implements ColumnMarker {
@@ -29,20 +29,14 @@ public enum PenguinDataset {
     builder.encode(Column.species);
     builder.encode(Column.island);
     builder.setUnit(Column.bill_length, Unit.of("mm"));
-    builder.rescale(Column.bill_length);
+    builder.equHist(Column.bill_length);
     builder.setUnit(Column.bill_depth, Unit.of("mm"));
-    builder.rescale(Column.bill_depth); // bill_depth_mm
+    builder.equHist(Column.bill_depth); // bill_depth_mm
     builder.setUnit(Column.flipper_length, Unit.of("mm"));
-    builder.rescale(Column.flipper_length); // flipper_length_mm
+    builder.equHist(Column.flipper_length); // flipper_length_mm
     builder.setUnit(Column.body_mass, Unit.of("g"));
-    builder.rescale(Column.body_mass); // body_mass_g
+    builder.equHist(Column.body_mass); // body_mass_g
     builder.encode(Column.sex); // sex
-    builder.rescale(Column.year); // year
-  }
-
-  static void main() {
-    IO.println(INSTANCE.builder.columns() + " " + Column.values().length);
-    // IO.println(INSTANCE.builder);
-    // IO.println(MatrixForm.of(INSTANCE.builder.extract(2, 3, 4, 5)));
+    builder.equHist(Column.year); // year
   }
 }

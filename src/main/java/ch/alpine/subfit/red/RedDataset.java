@@ -18,9 +18,9 @@ enum RedDataset {
     builder = DatasetBuilder.of(tensor);
     int last = Integers.requireEquals(builder.columns() - 1, QUALITY_INDEX);
     for (int i = 0; i < last; ++i) {
-//      builder.clipQuantile(i, 0.02);
-//      builder.rescale(i);
-      builder.normalizeHistogram(i);
+      // builder.clipQuantile(i, 0.02);
+      // builder.rescale(i);
+      builder.equalizeHistogram(i);
     }
   }
 }

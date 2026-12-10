@@ -61,7 +61,7 @@ class WineComponent extends NetTrainComponentSupplier {
       // assignment of random labels to points
       trainingData = new TrainingData( //
           datasetBuilder.extractRange(1, datasetBuilder.columns()), //
-          datasetBuilder.single(0)); // cultivar 0,1,2
+          datasetBuilder.single(WineDataset.CULTIVAR_INDEX)); // cultivar 0,1,2
     }
 
     @Override
