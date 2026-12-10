@@ -18,8 +18,10 @@ import ch.alpine.subnet.opt.NetOptimizers;
 import ch.alpine.subnet.run.NetTrain;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.chq.DeterminateTensorQ;
 import ch.alpine.tensor.ext.Serialization;
+import ch.alpine.tensor.mat.Tolerance;
 
 class BaseNetDemoTest {
   @TestFactory
@@ -91,5 +93,30 @@ class BaseNetDemoTest {
       }
       NetLayers.parametersAsMatrix(netLayer);
     }
+  }
+
+  @TestFactory
+  Stream<DynamicTest> forwardConsistency() throws Exception {
+    return InstanceDiscovery.of(getClass().getPackageName(), BaseNetDemo.class).stream() //
+        .map(instanceRecord -> DynamicTest.dynamicTest(instanceRecord.toString(), //
+            () -> acceptForwardConsistency(instanceRecord)));
+  }
+
+  private static void acceptForwardConsistency(InstanceRecord<BaseNetDemo> instanceRecord) {
+    BaseNetDemo baseNetDemo = instanceRecord.supplier().get();
+    NetTrainComponentSupplier netTrainComponentSupplier = baseNetDemo.supplier();
+    NetTrainComponent netTrainComponent = netTrainComponentSupplier.get();
+    netTrainComponent.setSize(200, 200);
+    NetModelData netTrainDataBatch = netTrainComponent.createNetModelDataBatch();
+    NetModel netModel = netTrainDataBatch.netModel();
+    NetModels.toString(netModel);
+    netTrainDataBatch.init(netTrainComponent.randomGenerator);
+    NetModels.toString(netModel);
+    NetLayer netLayer = netModel.netLayer();
+    Serialization.copy(netLayer);
+    TrainingData trainingData = netTrainDataBatch.trainingData().get();
+    Tensor YB = netLayer.forwardBatch(trainingData.xdata());
+    Tensor YE = TensorMap.of(netLayer::forward, trainingData.xdata());
+    Tolerance.CHOP.requireClose(YB, YE);
   }
 }
