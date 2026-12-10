@@ -1,26 +1,24 @@
 // code by jph
-package ch.alpine.subfit.red;
+package ch.alpine.subfit.wq;
 
 import ch.alpine.subfit.DatasetBuilder;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.Import;
 
-enum RedDataset {
-  INSTANCE;
+enum WineQualityDataset {
+  RED,
+  WHITE;
 
   public final DatasetBuilder builder;
   public static final int QUALITY_INDEX = 11;
   public static final int QUALITY_NUMEL = 11;
 
-  private RedDataset() {
-    Tensor tensor = Import.of("ch/alpine/subfit/red/winequality-red.csv");
+  private WineQualityDataset() {
+    Tensor tensor = Import.of("ch/alpine/subfit/wq/winequality-" + name().toLowerCase() + ".csv");
     builder = DatasetBuilder.of(tensor);
     int last = Integers.requireEquals(builder.columns() - 1, QUALITY_INDEX);
-    for (int i = 0; i < last; ++i) {
-      // builder.clipQuantile(i, 0.02);
-      // builder.rescale(i);
+    for (int i = 0; i < last; ++i)
       builder.histoEq(i);
-    }
   }
 }

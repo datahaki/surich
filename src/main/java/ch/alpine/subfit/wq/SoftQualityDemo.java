@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.subfit.red;
+package ch.alpine.subfit.wq;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;
@@ -30,9 +30,9 @@ import ch.alpine.tensor.sca.Abs;
  * from all columns
  * to predict cultivar (category 0, 1, or 2) */
 @ReflectionMarker
-class RedWineDemo extends BaseNetDemo {
+class SoftQualityDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new RedWineComponent();
+  public final NetTrainComponentSupplier supplier = new SoftQualityComponent();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -40,13 +40,13 @@ class RedWineDemo extends BaseNetDemo {
   }
 
   static void main() {
-    new RedWineDemo().runStandalone();
+    new SoftQualityDemo().runStandalone();
   }
 }
 
 @ReflectionMarker
-class RedWineComponent extends NetTrainComponentSupplier {
-  private final DatasetBuilder datasetBuilder = RedDataset.INSTANCE.builder;
+class SoftQualityComponent extends NetTrainComponentSupplier {
+  public WineQualityDataset wineQualityDataset = WineQualityDataset.RED;
   public final OptLinearChain optLinearChain = new OptLinearChain();
   public Scalar sigma = RealScalar.ONE;
 
@@ -61,13 +61,14 @@ class RedWineComponent extends NetTrainComponentSupplier {
 
     public InnerComponent() {
       super(seed);
-      int d_out = RedDataset.QUALITY_NUMEL;
+      int d_out = WineQualityDataset.QUALITY_NUMEL;
       GaussianKernel gaussianKernel = new GaussianKernel(d_out, sigma);
       // assignment of random labels to points
+      DatasetBuilder datasetBuilder = wineQualityDataset.builder;
       TrainingData allData = new TrainingData( //
-          datasetBuilder.extractRange(0, RedDataset.QUALITY_INDEX), //
-          datasetBuilder.single(RedDataset.QUALITY_INDEX).maps(gaussianKernel)) // quality 0,1,...10
-          .permute(randomGenerator); // 
+          datasetBuilder.extractRange(0, WineQualityDataset.QUALITY_INDEX), //
+          datasetBuilder.single(WineQualityDataset.QUALITY_INDEX).maps(gaussianKernel)) // quality 0,1,...10
+              .permute(randomGenerator); //
       TrainingData[] split = allData.split(0.8);
       trainingData = split[0];
       validateData = split[1];
@@ -75,8 +76,9 @@ class RedWineComponent extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelDataBatch() {
+      DatasetBuilder datasetBuilder = wineQualityDataset.builder;
       int d_in = datasetBuilder.columns() - 1;
-      int d_out = RedDataset.QUALITY_NUMEL;
+      int d_out = WineQualityDataset.QUALITY_NUMEL;
       NetModel netModel = NetModels.softTarget(optLinearChain.create(d_in, d_out));
       return new NetModelData(netModel, () -> trainingData);
     }

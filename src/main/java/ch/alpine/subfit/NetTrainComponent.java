@@ -132,6 +132,10 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     return running;
   }
 
+  protected int getTotalEpochs() {
+    return Objects.isNull(netTrain) ? 0 : netTrain.getTotalEpochs();
+  }
+
   public final List<Rectangle> rectangles(int n) {
     Dimension dimension = getSize();
     dimension.height /= 2;

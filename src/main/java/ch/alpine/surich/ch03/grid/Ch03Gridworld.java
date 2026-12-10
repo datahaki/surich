@@ -14,7 +14,8 @@ import ch.alpine.tensor.sca.Clips;
 
 /** Example 3.8 p.64: Gridworld
  * 
- * continuous task */
+ * infinite task on 4x4 grid
+ * expected reward only bounded because of discount factor gamma */
 public class Ch03Gridworld extends DeterministicStandardModel implements MonteCarloInterface {
   private static final Tensor WARP1_ANTE = Tensors.vector(0, 1); // A
   private static final Tensor WARP1_POST = Tensors.vector(4, 1); // A'
