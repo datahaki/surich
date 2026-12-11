@@ -10,6 +10,7 @@ import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.TrainableNetLayer;
+import ch.alpine.subnet.lay.att.MultiHeadSelfAttentionLayer;
 import ch.alpine.subnet.lay.att.SelfAttentionLayer;
 import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
@@ -21,7 +22,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 
 @ReflectionMarker
-class RopeDemo extends BaseNetDemo {
+class SelfAttentionDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
   public final NetTrainComponentSupplier supplier = new RopeComponent();
 
@@ -31,7 +32,7 @@ class RopeDemo extends BaseNetDemo {
   }
 
   static void main() {
-    new RopeDemo().runStandalone();
+    new SelfAttentionDemo().runStandalone();
   }
 }
 
@@ -41,10 +42,13 @@ class RopeComponent extends NetTrainComponentSupplier {
     SelfAttention,
     _2x_SelfAttention,
     Conv_SelfAttention,
+    MultiHead,
   }
 
   public final OptTask optTask = new OptTask();
   public Integer d_k = 24;
+  public Integer numHeads = 2;
+  public Integer d_head = 8;
   public Mode mode = Mode.Conv_SelfAttention;
   public Boolean convBias = true;
   public Boolean rope = true;
@@ -105,6 +109,19 @@ class RopeComponent extends NetTrainComponentSupplier {
             new UnitVectorLayer(optTask.v), //
             conv1D, //
             trainableNetLayer, //
+            new ExtractLayer(extractIndex), //
+            linearLayer);
+        break;
+      }
+      case MultiHead: {
+        int numClasses = optTask.numClasses();
+        int extractIndex = optTask.queryIndex();
+        TrainableNetLayer attentionLayer = MultiHeadSelfAttentionLayer.of(optTask.v, numHeads, d_head, causal, rope);
+        attentionLayer.setRegularization(NetRegularizations.l2(l2));
+        NetLayer linearLayer = optLinearChain.create(optTask.v, numClasses);
+        netLayer = NetChain.join( //
+            new UnitVectorLayer(optTask.v), //
+            attentionLayer, //
             new ExtractLayer(extractIndex), //
             linearLayer);
         break;
