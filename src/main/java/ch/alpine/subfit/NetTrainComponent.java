@@ -105,6 +105,7 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
           NetShows.loss(netTrain.tloss).render_autoIndent(graphics, list.get(1));
         } catch (Exception e) {
           IO.println(netTrain.tloss.getTable());
+          e.printStackTrace();
         }
         NetShows.delta(netParamDeltaTracker).render_autoIndent(graphics, list.get(2));
         NetShows.param(netParamStatTracker).render_autoIndent(graphics, list.get(3));

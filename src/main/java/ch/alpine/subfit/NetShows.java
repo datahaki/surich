@@ -21,7 +21,7 @@ import ch.alpine.tensor.sca.Sign;
 public enum NetShows {
   ;
   public static Show loss(TableBuilder tloss) {
-    Show show = new Show("losses");
+    Show show = new Show("loss");
     Tensor[] tensors = tloss.oneToMany();
     for (int i = 0; i < tensors.length; ++i) {
       Tensor XY = Tensor.of(tensors[i].stream().filter(xy -> Sign.isPositive(xy.Get(1))));
