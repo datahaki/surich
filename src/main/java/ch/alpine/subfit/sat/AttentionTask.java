@@ -1,4 +1,4 @@
-// code by jph
+// code by gemini, jph
 package ch.alpine.subfit.sat;
 
 import java.util.List;
@@ -390,9 +390,12 @@ enum AttentionTask {
       return true;
     }
   },
-  /**
-   * 
-   */
+  /** Looks up the value two positions after a uniquely occurring key in the prefix.
+   *
+   * <p>Generates a random sequence of {@code length - 2} tokens from {@code [0, v - 2]}, picks a
+   * key occurring once within the first {@code vector.length() - 2} positions, and appends a
+   * delimiter token {@code v - 1} followed by that key. The target label is the element at
+   * {@code index + 2}, requiring the model to jump two steps past the matched key. */
   DUAL_VALUE_LOOKUP {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -428,6 +431,13 @@ enum AttentionTask {
       return false;
     }
   },
+  /** Tests associative recall across varying sequence lengths by matching a unique key followed by a
+   * distinct token.
+   *
+   * <p>Builds a prefix of {@code length - 2} tokens using {@code randomPrefix(..., 2)}, selects an
+   * index with a unique key within {@code vector.length() - 1} that does not match the final prefix
+   * element, and appends {@code v - 1} plus the key. The target label is the element immediately
+   * after the matched key ({@code index + 1}). */
   LENGTH_EXTRAPOLATION_RECALL {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -462,6 +472,14 @@ enum AttentionTask {
       return false;
     }
   },
+  /** Forces disambiguation among repeated keys when querying the most recent occurrence in the valid
+   * prefix.
+   *
+   * <p>Generates {@code length - 2} tokens from {@code [0, v - 2]}, finds keys appearing at least
+   * twice within indices {@code [0, length - 4]}, randomly picks one candidate key, and scans
+   * backward from {@code length - 4} to find its latest occurrence. Appends {@code v - 1} and the
+   * chosen key, with the element immediately following that latest occurrence ({@code i + 1}) as the
+   * target. */
   COMPETING_QUERIES {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -567,9 +585,13 @@ enum AttentionTask {
       return true;
     }
   },
-  /**
-   * 
-   */
+  /** Tests whether symbol {@code 0} occurs at least {@code min(3, length - 1)} times in the
+   * prefix.
+   *
+   * <p>Constructs an input sequence of {@code length} elements with a query suffix via
+   * {@code prefixWithQuery(length, v, randomGenerator)}, counts occurrences of {@code RealScalar.ZERO}
+   * in the prefix, and produces a binary target ({@code Boole.of(count >= threshold)}) across two
+   * output classes. */
   AT_LEAST_K {
     @Override
     TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
@@ -643,6 +665,10 @@ enum AttentionTask {
    * @return number of possible prediction results {0,1,...,numClasses-1} */
   abstract int numClasses(Integer length, Integer v);
 
+  /** Indicates whether all generated {@link TrainingEntry} instances for this task share a single
+   * target or sequence type across calls.
+   *
+   * @return {@code true} if instances have the same type, {@code false} otherwise */
   abstract boolean isSameType();
 
   public final TrainingData next(int length, int v, RandomGenerator randomGenerator, int samples) {

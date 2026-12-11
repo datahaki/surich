@@ -101,12 +101,12 @@ class WineQualityComponent extends NetTrainComponentSupplier {
       NetLayer netLayer = netModel.netLayer();
       List<Rectangle> list = rectangles(2);
       {
-        Show show = new Show("Misses Training");
+        Show show = new Show("Misses Training [%]");
         show.add(MatrixPlot.of(score(netLayer, trainingData), false));
         show.render_autoIndent(graphics, list.get(0));
       }
       {
-        Show show = new Show("Misses Validation");
+        Show show = new Show("Misses Validation [%]");
         show.add(MatrixPlot.of(score(netLayer, validateData), false));
         show.render_autoIndent(graphics, list.get(1));
       }
