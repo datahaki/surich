@@ -39,11 +39,16 @@ class BaseNetDemoTest {
       netTrainComponent.setSize(200, 200);
       OptParam optParam = baseNetDemo.optParam;
       optParam.netOptimizers = netOptimizers;
-      NetModelData netTrainDataBatch = netTrainComponent.createNetModelDataBatch();
-      NetTrain netTrain = new NetTrain(netTrainDataBatch.netModel(), optParam.create());
+      NetModelData netModelData = netTrainComponent.createNetModelDataBatch();
+      NetTrain netTrain = new NetTrain(netModelData.netModel(), optParam.create());
       netTrain.setMaxEpochs(3);
-      netTrainDataBatch.init(netTrainComponent.randomGenerator);
-      netTrain.runAsBatches(netTrainDataBatch.trainingData(), baseNetDemo.batch_size);
+      netModelData.init(netTrainComponent.randomGenerator);
+      netTrain.runAsBatches(netModelData.trainingData(), baseNetDemo.batch_size);
+      NetLayer netLayer = netModelData.netModel().netLayer();
+      Tensor X = netModelData.trainingData().get().xdata();
+      Tensor Y1 = netLayer.forwardBatch(X);
+      Tensor Y2 = TensorMap.of(netLayer::forward, X);
+      Tolerance.CHOP.requireClose(Y1, Y2);
     }
   }
 
