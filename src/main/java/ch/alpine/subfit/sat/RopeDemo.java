@@ -40,6 +40,7 @@ class RopeDemo extends BaseNetDemo {
 class RopeComponent extends NetTrainComponentSupplier {
   public final OptTask optTask = new OptTask();
   public Integer d_k = 24;
+  public Boolean convBias = true;
   public Boolean rope = true;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
@@ -92,11 +93,10 @@ class RopeComponent extends NetTrainComponentSupplier {
       // linearLayer);
       // NetModel netModel = NetModels.softmax_argMax(netLayer);
       //
-      boolean bias = true;
       int kernelSize = 2;
       // adjust to length - 1 if Convolution1DLayer pads to preserve length
       int extractIndex = optTask.queryIndex() - kernelSize + 1;
-      Convolution1DLayer conv1D = Convolution1DLayer.of(bias, kernelSize, optTask.v, d_k);
+      Convolution1DLayer conv1D = Convolution1DLayer.of(convBias, kernelSize, optTask.v, d_k);
       conv1D.setRegularization(NetRegularizations.l2(l2));
       TrainableNetLayer trainableNetLayer = rope //
           ? RopeSelfAttentionLayer.of(d_k, d_k, causal)
