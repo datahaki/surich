@@ -90,7 +90,7 @@ class MultiHeadComponent extends NetTrainComponentSupplier {
       int numClasses = optTask.numClasses();
       int extractIndex = optTask.queryIndex();
       MultiHeadSelfAttentionLayer attentionLayer = MultiHeadSelfAttentionLayer.of(optTask.v, numHeads, d_head, false);
-      attentionLayer.netRegularization = NetRegularizations.l2(l2);
+      attentionLayer.setRegularization(NetRegularizations.l2(l2));
       NetLayer linearLayer = optLinearChain.create(optTask.v, numClasses);
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(optTask.v), //

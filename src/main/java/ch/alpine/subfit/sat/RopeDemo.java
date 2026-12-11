@@ -9,7 +9,9 @@ import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
+import ch.alpine.subnet.lay.TrainableNetLayer;
 import ch.alpine.subnet.lay.att.RopeSelfAttentionLayer;
+import ch.alpine.subnet.lay.att.SelfAttentionLayer;
 import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
@@ -38,6 +40,7 @@ class RopeDemo extends BaseNetDemo {
 class RopeComponent extends NetTrainComponentSupplier {
   public final OptTask optTask = new OptTask();
   public Integer d_k = 24;
+  public Boolean rope = true;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
   public final OptLinearChain optLinearChain = new OptLinearChain();
@@ -94,14 +97,16 @@ class RopeComponent extends NetTrainComponentSupplier {
       // adjust to length - 1 if Convolution1DLayer pads to preserve length
       int extractIndex = optTask.queryIndex() - kernelSize + 1;
       Convolution1DLayer conv1D = Convolution1DLayer.of(bias, kernelSize, optTask.v, d_k);
-      conv1D.netRegularization = NetRegularizations.l2(l2);
-      RopeSelfAttentionLayer ropeAttentionLayer = RopeSelfAttentionLayer.of(d_k, d_k, causal);
-      ropeAttentionLayer.netRegularization = NetRegularizations.l2(l2);
+      conv1D.setRegularization(NetRegularizations.l2(l2));
+      TrainableNetLayer trainableNetLayer = rope //
+          ? RopeSelfAttentionLayer.of(d_k, d_k, causal)
+          : SelfAttentionLayer.of(d_k, d_k, causal);
+      trainableNetLayer.setRegularization(NetRegularizations.l2(l2));
       NetLayer linearLayer = optLinearChain.create(d_k, optTask.numClasses());
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(optTask.v), //
           conv1D, //
-          ropeAttentionLayer, //
+          trainableNetLayer, //
           new ExtractLayer(extractIndex), //
           linearLayer);
       NetModel netModel = NetModels.softmax_argMax(netLayer);

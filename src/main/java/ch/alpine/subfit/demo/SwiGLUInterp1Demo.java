@@ -124,7 +124,7 @@ class SwiGLUInterp1Component extends NetTrainComponentSupplier {
     @Override
     public NetModelData createNetModelDataBatch() {
       SwiGLULayer swiGLULayer = new SwiGLULayer(1, hidden, 1);
-      swiGLULayer.netRegularization = NetRegularizations.l2(l2);
+      swiGLULayer.setRegularization(NetRegularizations.l2(l2));
       NetModel netModel = new NetModel(NetChain.join( //
           SingletonLayer.ScalarToVector, //
           swiGLULayer, //

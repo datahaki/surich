@@ -51,7 +51,7 @@ class SwiGLUSynthComponent extends NetTrainComponentSupplier {
 
   private NetLayer create() {
     SwiGLULayer n1 = new SwiGLULayer(dim0, dim1, dim2);
-    n1.netRegularization = NoRegularization.INSTANCE;
+    n1.setRegularization(NoRegularization.INSTANCE);
     return n1;
   }
 

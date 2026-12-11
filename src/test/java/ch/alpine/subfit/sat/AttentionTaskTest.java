@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.SplittableRandom;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
@@ -26,6 +27,7 @@ class AttentionTaskTest {
   @ParameterizedTest
   @EnumSource
   void test(AttentionTask attentionTask) {
+    attentionTask.next(10, 8, new Random(3), 100);
     int samples = 123;
     int length = 8;
     int v = 6;

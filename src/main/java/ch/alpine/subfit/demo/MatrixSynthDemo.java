@@ -62,11 +62,11 @@ class MatrixSynthComponent extends NetTrainComponentSupplier {
 
   private NetLayer create() {
     MatrixLayer n1 = new MatrixLayer(dim0, dim1);
-    n1.netRegularization = NoRegularization.INSTANCE;
+    n1.setRegularization(NoRegularization.INSTANCE);
     MatrixLayer n2 = new MatrixLayer(dim1, dim2);
-    n2.netRegularization = NoRegularization.INSTANCE;
+    n2.setRegularization(NoRegularization.INSTANCE);
     MatrixLayer n3 = new MatrixLayer(dim2, 1);
-    n3.netRegularization = NoRegularization.INSTANCE;
+    n3.setRegularization(NoRegularization.INSTANCE);
     return NetChain.join(n1, n2, n3);
   }
 

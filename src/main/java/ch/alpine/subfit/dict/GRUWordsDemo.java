@@ -66,7 +66,7 @@ class GRUWordsComponent extends NetTrainComponentSupplier implements TrainingDat
     @Override
     public NetModelData createNetModelDataBatch() {
       LinearLayer linearLayer = new LinearLayer(d_hidden, v);
-      linearLayer.netRegularization = NetRegularizations.l2(l2);
+      linearLayer.setRegularization(NetRegularizations.l2(l2));
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(v), //
           new GRULayer(v, d_hidden), //

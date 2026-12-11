@@ -90,7 +90,7 @@ class ImageConv1Component extends NetTrainComponentSupplier {
     @Override
     public NetModelData createNetModelDataBatch() {
       Convolution1DLayer convolutionLayer = Convolution1DLayer.scalar2scalar(bias, kernelSize);
-      convolutionLayer.netRegularization = NetRegularizations.l2(l2);
+      convolutionLayer.setRegularization(NetRegularizations.l2(l2));
       NetModel netModel = new NetModel(convolutionLayer, errorType.lossFunction);
       return new NetModelData(netModel, () -> trainingData);
     }

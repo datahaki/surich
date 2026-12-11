@@ -60,7 +60,7 @@ class RmsSynthComponent extends NetTrainComponentSupplier {
     }
 
     NetModel consolidate() {
-      linearLayer.netRegularization = NoRegularization.INSTANCE;
+      linearLayer.setRegularization(NoRegularization.INSTANCE);
       return NetModels.sigmoid( //
           rmsLayer, //
           linearLayer, //
