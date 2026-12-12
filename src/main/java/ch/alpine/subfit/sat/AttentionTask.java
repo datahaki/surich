@@ -1,6 +1,8 @@
 // code by gemini, jph
 package ch.alpine.subfit.sat;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -616,6 +618,148 @@ enum AttentionTask {
     @Override
     boolean isSameType() {
       return false;
+    }
+  },
+  /** Finds the uniquely most frequent token {@code m} in the prefix, appends {@code QUERY} and
+   * {@code m}, and predicts the token immediately following the last occurrence of {@code m} inside
+   * the prefix. */
+  MAJORITY_NEXT {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(3, length);
+      Integers.requireLessThan(2, v);
+      int prefixLen = length - 2;
+      int vocab = v - 1;
+      Scalar QUERY = RealScalar.of(v - 1);
+      Distribution distribution = DiscreteUniformDistribution.forArray(vocab);
+      Scalar mode = RealScalar.of(randomGenerator.nextInt(vocab));
+      int maxOtherCount = Math.max(0, (prefixLen - 2) / Math.max(1, vocab - 1));
+      int modeCount = Math.min(prefixLen, Math.max(2, maxOtherCount + 1));
+      List<Scalar> slots = new ArrayList<>(Collections.nCopies(prefixLen, null));
+      int anchor = randomGenerator.nextInt(prefixLen - 1);
+      slots.set(anchor, mode);
+      int remainingMode = modeCount - 1;
+      for (int i = 0; i < prefixLen && remainingMode > 0; ++i)
+        if (slots.get(i) == null && i != anchor + 1) {
+          slots.set(i, mode);
+          --remainingMode;
+        }
+      int[] otherCounts = new int[vocab];
+      for (int i = 0; i < prefixLen; ++i)
+        if (slots.get(i) == null)
+          while (true) {
+            Scalar candidate = RandomVariate.of(distribution, randomGenerator);
+            int idx = candidate.number().intValue();
+            if (!candidate.equals(mode) && otherCounts[idx] < modeCount - 1) {
+              slots.set(i, candidate);
+              ++otherCounts[idx];
+              break;
+            }
+          }
+      Tensor vector = Tensor.of(slots.stream());
+      Scalar target = vector.Get(anchor + 1);
+      vector.append(QUERY);
+      vector.append(mode);
+      return new TrainingEntry(vector, target);
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 2;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
+    }
+  },
+  /** Adds the first two prefix tokens modulo {@code v - 1} after appending {@code QUERY}. */
+  PAIR_SUM_MOD {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      Integers.requireLessThan(3, length);
+      Integers.requireLessThan(2, v);
+      int mod = v - 1;
+      Tensor vector = prefixWithQuery(length, v, randomGenerator);
+      int a = vector.Get(0).number().intValue();
+      int b = vector.Get(1).number().intValue();
+      int sumMod = Math.floorMod(a + b, mod);
+      return new TrainingEntry(vector, RealScalar.of(sumMod));
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 1;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return false;
+    }
+  },
+  CHAMELEON_ASSOC {
+    @Override
+    TrainingEntry next(int length, int v, RandomGenerator randomGenerator) {
+      int keyCount = Math.max(2, Math.min(4, (v - 2) / 3));
+      int valBase = keyCount;
+      int valCount = Math.max(2, (v - 1) - valBase);
+      Scalar queryToken = RealScalar.of(v - 1);
+      Tensor vector = RandomVariate.of(DiscreteUniformDistribution.forArray(v - 1), randomGenerator, length);
+      int poolSize = Math.max(2, length - 2);
+      java.util.List<Integer> slots = new java.util.ArrayList<>(poolSize);
+      for (int i = 0; i < poolSize; i++)
+        slots.add(i);
+      java.util.Collections.shuffle(slots, new java.util.Random(randomGenerator.nextLong()));
+      int targetKeyIdx = randomGenerator.nextInt(keyCount);
+      int decoyKeyIdx = (targetKeyIdx + 1) % keyCount;
+      Scalar targetKey = RealScalar.of(targetKeyIdx);
+      Scalar decoyKey = RealScalar.of(decoyKeyIdx);
+      // Pair 0: earlier binding for targetKey; Pair 1: decoy; Pair 2: latest overwrite for targetKey
+      int p0 = slots.get(0);
+      int p1 = slots.get(1);
+      int p2 = slots.get(2);
+      if (p0 > p2) {
+        int tmp = p0;
+        p0 = p2;
+        p2 = tmp;
+      }
+      Scalar oldVal = RealScalar.of(valBase + randomGenerator.nextInt(valCount));
+      Scalar decoyVal = RealScalar.of(valBase + randomGenerator.nextInt(valCount));
+      Scalar winningVal = RealScalar.of(valBase + randomGenerator.nextInt(valCount));
+      vector.set(targetKey, p0);
+      vector.set(oldVal, (p0 + 1) % poolSize);
+      vector.set(decoyKey, p1);
+      vector.set(decoyVal, (p1 + 1) % poolSize);
+      vector.set(targetKey, p2);
+      vector.set(winningVal, (p2 + 1) % poolSize);
+      vector.set(queryToken, length - 2);
+      vector.set(targetKey, length - 1);
+      return new TrainingEntry(vector, winningVal);
+    }
+
+    @Override
+    int queryIndex(int length) {
+      return length - 1;
+    }
+
+    @Override
+    int numClasses(Integer length, Integer v) {
+      return v - 1;
+    }
+
+    @Override
+    boolean isSameType() {
+      return true;
     }
   },;
 

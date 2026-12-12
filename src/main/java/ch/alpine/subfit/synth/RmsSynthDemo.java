@@ -14,7 +14,7 @@ import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.NetLayers;
-import ch.alpine.subnet.lay.RMSLayer;
+import ch.alpine.subnet.lay.RMS2Layer;
 import ch.alpine.subnet.lay.lin.LinearLayer;
 import ch.alpine.subnet.lay.str.SingletonLayer;
 import ch.alpine.subnet.mod.NetModel;
@@ -54,9 +54,9 @@ class RmsSynthComponent extends NetTrainComponentSupplier {
     return new InnerComponent();
   }
 
-  record RMSLinear(RMSLayer rmsLayer, LinearLayer linearLayer) {
+  record RMSLinear(RMS2Layer rmsLayer, LinearLayer linearLayer) {
     static RMSLinear create() {
-      return new RMSLinear(new RMSLayer(), new LinearLayer(3, 1));
+      return new RMSLinear(new RMS2Layer(), new LinearLayer(3, 1));
     }
 
     NetModel consolidate() {
