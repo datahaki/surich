@@ -82,7 +82,7 @@ class SwiGLUInterp2Component extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       SwiGLULayer swiGLULayer = new SwiGLULayer(2, hidden, 1);
       swiGLULayer.setRegularization(NetRegularizations.l2(l2));
       NetModel netModel = new NetModel(NetChain.join( //

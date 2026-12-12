@@ -112,7 +112,7 @@ class FeatureComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetLayer netLayer = NetChain.join( //
           SlicedLayer.of( //
               SingletonLayer.ScalarToVector, //

@@ -80,7 +80,7 @@ class BinaryComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetModel netModel = NetModels.logits( //
           optLinearChain.create(2, 1), //
           SingletonLayer.VectorToScalar);

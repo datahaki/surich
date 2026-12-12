@@ -102,7 +102,7 @@ class ImageApproxComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetLayer enhanceLayer = optFourier.create(2);
       NetLayer netLayer = NetChain.join( //
           enhanceLayer, //

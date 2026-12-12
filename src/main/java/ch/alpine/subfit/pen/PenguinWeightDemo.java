@@ -74,7 +74,7 @@ class PenguinWeightComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       // using binary encoding, i.e. 0 or 1 for male/female
       int vs = datasetBuilder.distinctCount(Column.species);
       int vi = datasetBuilder.distinctCount(Column.island);

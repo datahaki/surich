@@ -99,7 +99,7 @@ class RopeComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       final NetLayer netLayer;
       switch (mode) {
       case SelfAttention: {

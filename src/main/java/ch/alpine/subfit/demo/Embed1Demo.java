@@ -67,7 +67,7 @@ class Embed1Component extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetModel netModel = NetModels.logits( //
           new EmbeddingLayer(max, D), //
           optLinearChain.create(D, 1), //

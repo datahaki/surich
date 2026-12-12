@@ -81,7 +81,7 @@ class Sigmoid2Component extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetModel netModel = NetModels.sigmoid( //
           optLinearChain.create(2, 1), //
           SingletonLayer.VectorToScalar);

@@ -90,7 +90,7 @@ class SwiGLUClassifyComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetModel netModel = new NetModel(optLinear.swiGLU(2, 2), SquaredErrorLoss.INSTANCE);
       return new NetModelData(netModel, () -> trainingData);
     }

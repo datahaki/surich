@@ -39,13 +39,13 @@ class BaseNetDemoTest {
       netTrainComponent.setSize(200, 200);
       OptParam optParam = baseNetDemo.optParam;
       optParam.netOptimizers = netOptimizers;
-      NetModelData netModelData = netTrainComponent.createNetModelDataBatch();
+      NetModelData netModelData = netTrainComponent.createNetModelData();
       NetTrain netTrain = new NetTrain(netModelData.netModel(), optParam.create());
       netTrain.setMaxEpochs(3);
       netModelData.init(netTrainComponent.randomGenerator);
-      netTrain.runAsBatches(netModelData.trainingData(), baseNetDemo.batch_size);
+      netTrain.runAsBatches(netModelData.supplier_trainingData(), baseNetDemo.batch_size);
       NetLayer netLayer = netModelData.netModel().netLayer();
-      Tensor X = netModelData.trainingData().get().xdata();
+      Tensor X = netModelData.supplier_trainingData().get().xdata();
       Tensor Y1 = netLayer.forwardBatch(X);
       Tensor Y2 = TensorMap.of(netLayer::forward, X);
       Tolerance.CHOP.requireClose(Y1, Y2);
@@ -67,7 +67,7 @@ class BaseNetDemoTest {
       netTrainComponent.setSize(200, 200);
       OptParam optParam = baseNetDemo.optParam;
       optParam.netOptimizers = netOptimizers;
-      NetModelData netTrainDataBatch = netTrainComponent.createNetModelDataBatch();
+      NetModelData netTrainDataBatch = netTrainComponent.createNetModelData();
       NetModel netModel = netTrainDataBatch.netModel();
       NetModels.toString(netModel);
       netTrainDataBatch.init(netTrainComponent.randomGenerator);
@@ -76,7 +76,7 @@ class BaseNetDemoTest {
       NetLayer netLayer = netModel.netLayer();
       Serialization.copy(netLayer);
       LossFunction lossFunction = netModel.lossFunction();
-      TrainingData trainingData = netTrainDataBatch.trainingData().get();
+      TrainingData trainingData = netTrainDataBatch.supplier_trainingData().get();
       for (int i = 0; i < trainingData.xdata().length(); ++i) {
         Tensor prediction = netLayer.forward(trainingData.xdata().get(i));
         DeterminateTensorQ.require(prediction);
@@ -112,14 +112,14 @@ class BaseNetDemoTest {
     NetTrainComponentSupplier netTrainComponentSupplier = baseNetDemo.supplier();
     NetTrainComponent netTrainComponent = netTrainComponentSupplier.get();
     netTrainComponent.setSize(200, 200);
-    NetModelData netTrainDataBatch = netTrainComponent.createNetModelDataBatch();
+    NetModelData netTrainDataBatch = netTrainComponent.createNetModelData();
     NetModel netModel = netTrainDataBatch.netModel();
     NetModels.toString(netModel);
     netTrainDataBatch.init(netTrainComponent.randomGenerator);
     NetModels.toString(netModel);
     NetLayer netLayer = netModel.netLayer();
     Serialization.copy(netLayer);
-    TrainingData trainingData = netTrainDataBatch.trainingData().get();
+    TrainingData trainingData = netTrainDataBatch.supplier_trainingData().get();
     Tensor YB = netLayer.forwardBatch(trainingData.xdata());
     Tensor YE = TensorMap.of(netLayer::forward, trainingData.xdata());
     Tolerance.CHOP.requireClose(YB, YE);

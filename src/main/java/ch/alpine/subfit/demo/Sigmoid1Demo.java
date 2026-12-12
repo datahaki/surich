@@ -74,7 +74,7 @@ class SigmoidComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetLayer netLayer = optLinearChain.create(2, 1);
       NetModel netModel = NetModels.sigmoid( //
           netLayer, //

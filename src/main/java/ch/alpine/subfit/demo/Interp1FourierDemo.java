@@ -85,7 +85,7 @@ class Interp1FourierComponent extends NetTrainComponentSupplier {
     };
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetLayer netLayer = NetChain.join( //
           SingletonLayer.ScalarToVector, //
           optFourier.create(1), //

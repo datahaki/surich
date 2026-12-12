@@ -11,7 +11,7 @@ class FeatureComponentTest {
   void test() {
     FeatureComponent featureComponent = new FeatureComponent();
     NetTrainComponent netTrainComponent = featureComponent.get();
-    NetModelData netTrainDataBatch = netTrainComponent.createNetModelDataBatch();
+    NetModelData netTrainDataBatch = netTrainComponent.createNetModelData();
     // NetTrain netTrain = netTrainDataBatch.netTrain();
     // NetLayers.parametersAsMatrix(netTrain.netLayer());
   }

@@ -74,7 +74,7 @@ class PenguinSexComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       int vs = datasetBuilder.distinctCount(Column.species);
       int vi = datasetBuilder.distinctCount(Column.island);
       NetLayer fs = NetChain.join(SingletonLayer.VectorToScalar, new UnitVectorLayer(vs));

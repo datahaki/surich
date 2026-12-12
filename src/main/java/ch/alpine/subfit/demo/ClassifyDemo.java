@@ -76,7 +76,7 @@ class ClassifyComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetModel netModel = NetModels.softmax_argMax(optLinearChain.create(2, labels));
       return new NetModelData(netModel, () -> trainingData);
     }

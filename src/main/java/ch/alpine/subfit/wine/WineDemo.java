@@ -65,7 +65,7 @@ class WineComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       int d_in = datasetBuilder.columns() - 1;
       int d_out = datasetBuilder.distinctCount(0);
       NetModel netModel = //

@@ -74,7 +74,7 @@ class Conv1SynthComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetLayer netLayer = create();
       NetModel netModel = new NetModel(netLayer, SquaredErrorLoss.INSTANCE);
       return new NetModelData(netModel, this);

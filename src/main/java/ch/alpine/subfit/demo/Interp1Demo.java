@@ -81,7 +81,7 @@ class Interp1Component extends NetTrainComponentSupplier {
     };
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       NetModel netModel = new NetModel(optLinearChain.asSUO(), errorType.lossFunction);
       return new NetModelData(netModel, this);
     }

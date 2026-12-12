@@ -71,7 +71,7 @@ class WineQualityComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       DatasetBuilder datasetBuilder = wineQualityDataset.builder;
       int d_in = datasetBuilder.columns() - 1;
       int d_out = WineQualityDataset.QUALITY_NUMEL;

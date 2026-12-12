@@ -74,7 +74,7 @@ class PenguinSpeciesComponent extends NetTrainComponentSupplier {
     }
 
     @Override
-    public NetModelData createNetModelDataBatch() {
+    public NetModelData createNetModelData() {
       int vi = datasetBuilder.distinctCount(Column.island); // island
       NetLayer fi = NetChain.join(SingletonLayer.VectorToScalar, new UnitVectorLayer(vi));
       NetLayer fn = IdentityLayer.INSTANCE;

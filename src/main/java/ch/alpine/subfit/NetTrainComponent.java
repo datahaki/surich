@@ -53,10 +53,10 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     randomGenerator = RandomGeneratorFactory.of("L64X256MixRandom").create(seed);
   }
 
-  public abstract NetModelData createNetModelDataBatch();
+  public abstract NetModelData createNetModelData();
 
   public final void runAsBatches(OptParam optParam, int batch_size) {
-    NetModelData netModelData = createNetModelDataBatch();
+    NetModelData netModelData = createNetModelData();
     NetModel netModel = netModelData.netModel();
     NetLayers.initialize(netModel.netLayer(), randomGenerator);
     netTrain = new NetTrain(netModel, optParam.create());
@@ -64,7 +64,7 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     netTrain.addListener(netParamDeltaTracker);
     netTrain.addListener(this);
     netTrain.setMaxEpochs(MAX_EPOCHS);
-    netTrain.runAsBatches(netModelData.trainingData(), batch_size);
+    netTrain.runAsBatches(netModelData.supplier_trainingData(), batch_size);
   }
 
   protected void paintComponent(Graphics graphics, NetModel copy) {
