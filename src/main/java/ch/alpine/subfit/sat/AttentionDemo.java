@@ -27,7 +27,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 
 @ReflectionMarker
-class SelfAttentionDemo extends BaseNetDemo {
+class AttentionDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
   public final NetTrainComponentSupplier supplier = new RopeComponent();
 
@@ -37,7 +37,7 @@ class SelfAttentionDemo extends BaseNetDemo {
   }
 
   static void main() {
-    new SelfAttentionDemo().runStandalone();
+    new AttentionDemo().runStandalone();
   }
 }
 

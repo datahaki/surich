@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.subfit.sat;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -19,12 +20,12 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.red.Entrywise;
 import ch.alpine.tensor.red.Mean;
 
-class SelfAttentionDemoTest {
+class AttentionDemoTest {
   @ParameterizedTest
   @EnumSource
   void test(Mode mode) {
-    SelfAttentionDemo selfAttentionDemo = new SelfAttentionDemo();
-    RopeComponent ropeComponent = (RopeComponent) selfAttentionDemo.supplier();
+    AttentionDemo attentionDemo = new AttentionDemo();
+    RopeComponent ropeComponent = (RopeComponent) attentionDemo.supplier();
     ropeComponent.mode = mode;
     ropeComponent.optTask.attentionTask = AttentionTask.MAXIMUM;
     ropeComponent.optTask.samples = 1000;
@@ -32,7 +33,7 @@ class SelfAttentionDemoTest {
     ropeComponent.optTask.v = 4;
     NetTrainComponent netTrainComponent = ropeComponent.get();
     NetModelData netModelData = netTrainComponent.createNetModelData();
-    OptParam optParam = selfAttentionDemo.optParam;
+    OptParam optParam = attentionDemo.optParam;
     NetTrain netTrain = new NetTrain(netModelData.netModel(), optParam.create());
     netTrain.setMaxEpochs(10);
     netModelData.init();
@@ -43,6 +44,7 @@ class SelfAttentionDemoTest {
     Tensor Y = trainingData.ydata();
     Tensor P = netLayer.forwardBatch(X);
     Scalar score = Mean.ofVector(Entrywise.eq().apply(P, Y));
+    IO.println(score);
     assertTrue(Scalars.lessThan(Rational.HALF, score));
   }
 }
