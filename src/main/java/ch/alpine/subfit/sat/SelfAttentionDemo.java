@@ -7,6 +7,7 @@ import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
+import ch.alpine.subnet.lay.DropoutLayer;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.TrainableNetLayer;
@@ -15,7 +16,10 @@ import ch.alpine.subnet.lay.att.MultiHeadSelfAttentionLayer;
 import ch.alpine.subnet.lay.att.SelfAttentionLayer;
 import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
+import ch.alpine.subnet.lay.lin.GRULayer;
 import ch.alpine.subnet.lay.red.ExtractLayer;
+import ch.alpine.subnet.lay.red.MaxPoolingLayer;
+import ch.alpine.subnet.lay.red.MeanPoolingLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
 import ch.alpine.subnet.reg.NetRegularizations;
@@ -45,19 +49,44 @@ class RopeComponent extends NetTrainComponentSupplier {
     Conv_SelfAttention,
     MultiHead,
     GroupedQuery,
+    Gru,
   }
 
-  public final OptTask optTask = new OptTask();
+  public enum Pool {
+    Extract {
+      @Override
+      NetLayer layer(int queryIndex) {
+        return new ExtractLayer(queryIndex);
+      }
+    },
+    Mean {
+      @Override
+      NetLayer layer(int queryIndex) {
+        return new MeanPoolingLayer();
+      }
+    },
+    Max {
+      @Override
+      NetLayer layer(int queryIndex) {
+        return new MaxPoolingLayer();
+      }
+    };
+
+    abstract NetLayer layer(int queryIndex);
+  }
+
   public Integer d_k = 24;
   public Integer numHeads = 2;
   public Integer numKvHeads = 1;
   public Integer d_head = 8;
   public Mode mode = Mode.Conv_SelfAttention;
+  public Pool pool = Pool.Extract;
   public Boolean convBias = true;
   public Boolean rope = true;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
   public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptTask optTask = new OptTask();
 
   @Override
   public NetTrainComponent get() {
@@ -80,7 +109,7 @@ class RopeComponent extends NetTrainComponentSupplier {
         netLayer = NetChain.join( //
             new UnitVectorLayer(optTask.v), //
             ropeAttentionLayer, //
-            new ExtractLayer(optTask.queryIndex()), //
+            pool.layer(optTask.queryIndex()), //
             linearLayer);
         break;
       }
@@ -95,7 +124,7 @@ class RopeComponent extends NetTrainComponentSupplier {
             new UnitVectorLayer(optTask.v), //
             attn1, //
             attn2, //
-            new ExtractLayer(optTask.queryIndex()), //
+            pool.layer(optTask.queryIndex()), //
             linearLayer);
         break;
       }
@@ -112,14 +141,13 @@ class RopeComponent extends NetTrainComponentSupplier {
             new UnitVectorLayer(optTask.v), //
             conv1D, //
             trainableNetLayer, //
-            new ExtractLayer(extractIndex), //
+            pool.layer(extractIndex), //
             linearLayer);
         break;
       }
       case MultiHead:
       case GroupedQuery: {
         int numClasses = optTask.numClasses();
-        int extractIndex = optTask.queryIndex();
         TrainableNetLayer trainableNetLayer = mode == Mode.MultiHead
             ? MultiHeadSelfAttentionLayer.of(optTask.v, numHeads, d_head, causal, rope)
             : GroupedQueryAttentionLayer.of(optTask.v, numHeads, numKvHeads, d_head, causal, rope);
@@ -128,8 +156,17 @@ class RopeComponent extends NetTrainComponentSupplier {
         netLayer = NetChain.join( //
             new UnitVectorLayer(optTask.v), //
             trainableNetLayer, //
-            new ExtractLayer(extractIndex), //
+            pool.layer(optTask.queryIndex()), //
             linearLayer);
+        break;
+      }
+      case Gru: {
+        netLayer = NetChain.join( //
+            new UnitVectorLayer(optTask.v), //
+            new GRULayer(optTask.v, d_k), //
+            new ExtractLayer(optTask.length - 1), //
+            DropoutLayer.of(optLinearChain.dropout_p), //
+            optLinearChain.create(d_k, optTask.v));
         break;
       }
       default:

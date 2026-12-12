@@ -20,7 +20,7 @@ import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.io.StringScalar;
 
 @ReflectionMarker
-class AttentionTaskDemo implements ManipulateProvider {
+class AttentionTaskShow implements ManipulateProvider {
   public Integer seed = 0;
   public Font font = new Font(Font.MONOSPACED, Font.PLAIN, 20);
   public AttentionTask attentionTask = AttentionTask.ASSOCIATION;
@@ -31,7 +31,7 @@ class AttentionTaskDemo implements ManipulateProvider {
   private JTextArea jTextArea = new JTextArea();
   private JScrollPane jScrollPane = new JScrollPane(jTextArea);
 
-  public AttentionTaskDemo() {
+  public AttentionTaskShow() {
     jTextArea.setEditable(false);
   }
 
@@ -59,6 +59,6 @@ class AttentionTaskDemo implements ManipulateProvider {
   }
 
   static void main() {
-    new AttentionTaskDemo().runStandalone();
+    new AttentionTaskShow().runStandalone();
   }
 }
