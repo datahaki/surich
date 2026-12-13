@@ -1,8 +1,6 @@
 // code by jph
 package ch.alpine.subfit.sat;
 
-import javax.swing.JTree;
-
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
@@ -13,9 +11,10 @@ import ch.alpine.subnet.lay.DropoutLayer;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.TrainableNetLayer;
+import ch.alpine.subnet.lay.att.CutSelfAttentionLayer;
 import ch.alpine.subnet.lay.att.GroupedQueryAttentionLayer;
 import ch.alpine.subnet.lay.att.MultiHeadSelfAttentionLayer;
-import ch.alpine.subnet.lay.att.CutSelfAttentionLayer;
+import ch.alpine.subnet.lay.att.SelfAttentionLayer;
 import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.lin.GRULayer;
@@ -105,9 +104,9 @@ class RopeComponent extends NetTrainComponentSupplier {
       final NetLayer netLayer;
       switch (mode) {
       case SelfAttention: {
-        TrainableNetLayer ropeAttentionLayer = CutSelfAttentionLayer.of(optTask.v, d_k, causal, rope);
+        TrainableNetLayer ropeAttentionLayer = SelfAttentionLayer.of(optTask.v, d_k, causal, rope);
         ropeAttentionLayer.setRegularization(NetRegularizations.l2(l2));
-        NetLayer linearLayer = optLinearChain.create(d_k, optTask.numClasses());
+        NetLayer linearLayer = optLinearChain.create(optTask.v, optTask.numClasses());
         netLayer = NetChain.join( //
             new UnitVectorLayer(optTask.v), //
             ropeAttentionLayer, //
@@ -119,7 +118,7 @@ class RopeComponent extends NetTrainComponentSupplier {
         int dHidden = d_k;
         TrainableNetLayer attn1 = CutSelfAttentionLayer.of(optTask.v, dHidden, causal, rope);
         attn1.setRegularization(NetRegularizations.l2(l2));
-        TrainableNetLayer attn2 = CutSelfAttentionLayer.of(dHidden, dHidden, causal, rope);
+        TrainableNetLayer attn2 = SelfAttentionLayer.of(dHidden, dHidden, causal, rope);
         attn2.setRegularization(NetRegularizations.l2(l2));
         NetLayer linearLayer = optLinearChain.create(dHidden, optTask.numClasses());
         netLayer = NetChain.join( //
@@ -136,7 +135,7 @@ class RopeComponent extends NetTrainComponentSupplier {
         int extractIndex = optTask.queryIndex() - kernelSize + 1;
         Convolution1DLayer conv1D = Convolution1DLayer.of(convBias, kernelSize, optTask.v, d_k);
         conv1D.setRegularization(NetRegularizations.l2(l2));
-        TrainableNetLayer trainableNetLayer = CutSelfAttentionLayer.of(d_k, d_k, causal, rope);
+        TrainableNetLayer trainableNetLayer = SelfAttentionLayer.of(d_k, d_k, causal, rope);
         trainableNetLayer.setRegularization(NetRegularizations.l2(l2));
         NetLayer linearLayer = optLinearChain.create(d_k, optTask.numClasses());
         netLayer = NetChain.join( //
