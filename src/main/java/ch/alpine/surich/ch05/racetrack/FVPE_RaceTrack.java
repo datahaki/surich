@@ -7,8 +7,8 @@ import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.ExploringStarts;
 import ch.alpine.subare.val.DiscreteVs;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.io.Import;
-import ch.alpine.tensor.sca.Round;
 
 enum FVPE_RaceTrack {
   ;
@@ -20,6 +20,6 @@ enum FVPE_RaceTrack {
     for (int count = 0; count < 10; ++count)
       ExploringStarts.batch(racetrack, policy, fvpe);
     DiscreteVs vs = fvpe.vs();
-    DiscreteUtils.print(vs, Round._1);
+    DiscreteUtils.print(vs, DecimalForm._1);
   }
 }

@@ -30,6 +30,7 @@ import ch.alpine.subnet.run.NetTrainListener;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.ext.Serialization;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.red.MeanSummaryStatistics;
@@ -86,7 +87,7 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
           Optional<Scalar> optional = netTrain.getEpochAverage();
           if (optional.isPresent()) {
             Scalar epochAvg = optional.orElseThrow();
-            strings.add("epoch avg: " + epochAvg.maps(Round._3).toString());
+            strings.add("epoch avg: " + epochAvg.maps(DecimalForm._3).toString());
             // TODO !
             // Scalar xdataAvg = epochAvg.divide(RealScalar.of(trainingData.xdata().length()));
             // xdataAvg = SI.MILLISECONDS.unitConvert(xdataAvg);

@@ -9,9 +9,9 @@ import ch.alpine.subare.pol.EquiprobablePolicy;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.sca.Chop;
-import ch.alpine.tensor.sca.Round;
 
 enum IPE_RaceTrack {
   ;
@@ -21,6 +21,6 @@ enum IPE_RaceTrack {
     Policy policy = EquiprobablePolicy.create(racetrack);
     IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(racetrack, policy);
     ipe.until(Chop._01);
-    DiscreteUtils.print(ipe.vs(), Round._1);
+    DiscreteUtils.print(ipe.vs(), DecimalForm._1);
   }
 }

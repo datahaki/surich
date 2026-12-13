@@ -8,7 +8,7 @@ import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.ExploringStarts;
 import ch.alpine.subare.val.DiscreteVs;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 /** first visit policy evaluation determines state values v(s)
  * 
@@ -31,7 +31,7 @@ class FVPE_Randomwalk implements VoidProvider {
     for (int count = 0; count < 100; ++count)
       ExploringStarts.batch(randomwalk, policy, fvpe);
     DiscreteVs vs = fvpe.vs();
-    DiscreteUtils.print(vs, Round._2);
+    DiscreteUtils.print(vs, DecimalForm._2);
     return null;
   }
 

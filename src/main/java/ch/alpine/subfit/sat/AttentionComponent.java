@@ -9,7 +9,6 @@ import java.util.function.Supplier;
 
 import ch.alpine.bridge.awt.VerticalTextDrawer;
 import ch.alpine.bridge.fig.GraphicsGrid;
-import ch.alpine.bridge.lang.UnicodeString;
 import ch.alpine.bridge.math.SI;
 import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subnet.lay.NetLayer;
@@ -19,8 +18,8 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorSum;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.red.KroneckerDelta;
-import ch.alpine.tensor.sca.Round;
 
 public abstract class AttentionComponent extends NetTrainComponent implements Supplier<TrainingData> {
   private static final int EXAMPLES_SIZE = 15;
@@ -65,6 +64,6 @@ public abstract class AttentionComponent extends NetTrainComponent implements Su
     Tensor xdata = trainingData.xdata();
     Tensor ydata = trainingData.ydata();
     Scalar sum2 = (Scalar) TensorSum.sum(KroneckerDelta::of, netLayer.forwardBatch(xdata), ydata);
-    return UnicodeString.of(Round._1.apply(SI.PERCENT.unitConvert(sum2.divide(RealScalar.of(ydata.length())))));
+    return DecimalForm._1.apply(SI.PERCENT.unitConvert(sum2.divide(RealScalar.of(ydata.length())))).toString();
   }
 }

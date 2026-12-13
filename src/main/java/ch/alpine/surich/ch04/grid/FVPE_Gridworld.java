@@ -7,7 +7,7 @@ import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.ExploringStarts;
 import ch.alpine.subare.val.DiscreteVs;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 /** Example 4.1, p.82
  * Figure 4.1, p.83
@@ -37,6 +37,6 @@ enum FVPE_Gridworld {
     Policy policy = EquiprobablePolicy.create(gridworld);
     ExploringStarts.batch(gridworld, policy, fvpe);
     DiscreteVs vs = fvpe.vs();
-    DiscreteUtils.print(vs, Round._1);
+    DiscreteUtils.print(vs, DecimalForm._1);
   }
 }

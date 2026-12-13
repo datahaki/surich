@@ -13,8 +13,8 @@ import ch.alpine.subare.util.LinearApproximationVs;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.subare.val.VsInterface;
 import ch.alpine.tensor.alg.Array;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 
 /** tabular temporal difference (0) to learn value of states
  * 
@@ -35,7 +35,7 @@ enum TTD0_Randomwalk {
     Policy policy = EquiprobablePolicy.create(randomwalk);
     for (int count = 0; count < 1000; ++count)
       ExploringStarts.batch(randomwalk, policy, ttd0);
-    DiscreteUtils.print(randomwalk, vs, Round._2);
+    DiscreteUtils.print(randomwalk, vs, DecimalForm._2);
   }
 
   static void main() {

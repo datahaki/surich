@@ -16,7 +16,7 @@ import ch.alpine.subare.util.Infoline;
 import ch.alpine.subare.util.LinearExplorationRate;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.DiscreteVs;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 enum Sarsa_Maxbias {
   ;
@@ -39,7 +39,7 @@ enum Sarsa_Maxbias {
       ExploringStarts.batch(maxbias, policy, nstep, sarsa, avs);
     }
     DiscreteVs vs = DiscreteUtils.createVs(maxbias, qsa);
-    DiscreteUtils.print(vs, Round._3);
+    DiscreteUtils.print(vs, DecimalForm._3);
   }
 
   static void main() {

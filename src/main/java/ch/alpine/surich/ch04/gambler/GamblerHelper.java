@@ -12,8 +12,8 @@ import ch.alpine.subare.util.EpisodeKickoff;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.sca.Chop;
-import ch.alpine.tensor.sca.Round;
 
 enum GamblerHelper {
   ;
@@ -33,7 +33,7 @@ enum GamblerHelper {
   }
 
   public static void play(GamblerModel gamblerModel, DiscreteQsa qsa) {
-    DiscreteUtils.print(qsa, Round._2);
+    DiscreteUtils.print(qsa, DecimalForm._2);
     System.out.println("---");
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, qsa, null);
     EpisodeInterface mce = EpisodeKickoff.single(gamblerModel, policy, //

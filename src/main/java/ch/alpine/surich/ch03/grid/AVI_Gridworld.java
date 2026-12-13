@@ -9,8 +9,8 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.val.DiscreteVs;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.sca.Chop;
-import ch.alpine.tensor.sca.Round;
 
 /** solving grid world using action value iteration
  * 
@@ -48,9 +48,9 @@ class AVI_Gridworld extends ShowManipulate {
     Ch03Gridworld gridworld = new Ch03Gridworld();
     ActionValueIteration avi = ActionValueIteration.of(gridworld);
     avi.untilBelow(Chop._04);
-    DiscreteUtils.print(avi.qsa(), Round._1);
+    DiscreteUtils.print(avi.qsa(), DecimalForm._1);
     DiscreteVs dvs = DiscreteUtils.createVs(gridworld, avi.qsa());
-    DiscreteUtils.print(dvs, Round._1);
+    DiscreteUtils.print(dvs, DecimalForm._1);
     Show show = new Show();
     show.add(ListLinePlot.of(avi.tableBuilder().getTable()));
     return show;

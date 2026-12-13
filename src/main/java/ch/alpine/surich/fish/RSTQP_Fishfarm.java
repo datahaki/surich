@@ -16,7 +16,7 @@ import ch.alpine.subare.util.TabularSteps;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.surich.util.gfx.StateRasters;
 import ch.alpine.tensor.DoubleScalar;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 @ReflectionMarker
 class RSTQP_Fishfarm implements ManipulateProvider {
@@ -40,7 +40,7 @@ class RSTQP_Fishfarm implements ManipulateProvider {
       if (infoline.isLossfree())
         break;
     }
-    DiscreteUtils.print(qsa, Round._2);
+    DiscreteUtils.print(qsa, DecimalForm._2);
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }
 

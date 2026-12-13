@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 
 import ch.alpine.surich.ch02.Agent;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 enum Listing {
   ;
@@ -20,9 +20,9 @@ enum Listing {
         Agent a2 = list.get(i2).get();
         System.out.println("---");
         System.out.printf("%s\t%s%n", //
-            a1, matrix.Get(i1, i2).maps(Round._3));
+            a1, matrix.Get(i1, i2).maps(DecimalForm._3));
         System.out.printf("%s\t%s%n", //
-            a2, matrix.Get(i2, i1).maps(Round._3));
+            a2, matrix.Get(i2, i1).maps(DecimalForm._3));
       }
     }
     System.out.println("done.");

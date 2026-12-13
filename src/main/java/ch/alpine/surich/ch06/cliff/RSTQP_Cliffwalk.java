@@ -13,7 +13,7 @@ import ch.alpine.subare.util.TabularSteps;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.surich.util.gfx.StateActionRasters;
 import ch.alpine.tensor.DoubleScalar;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 enum RSTQP_Cliffwalk {
   ;
@@ -33,7 +33,7 @@ enum RSTQP_Cliffwalk {
       if (infoline.isLossfree())
         break;
     }
-    DiscreteUtils.print(qsa, Round._2);
+    DiscreteUtils.print(qsa, DecimalForm._2);
     AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }
 }

@@ -17,7 +17,7 @@ import ch.alpine.subare.util.LinearExplorationRate;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 // TODO this demo throws an exception
 enum Sarsa_Blackjack {
@@ -35,7 +35,7 @@ enum Sarsa_Blackjack {
     Sarsa sarsa = sarsaType.sarsa(blackjack, DefaultLearningRate.of(2, 0.6), qsa, sac, policy);
     for (int index = 0; index < batches; ++index) {
       // Scalar error = DiscreteQsas.distance(qsa, ref);
-      System.out.println(index + " " + epsilon.Get(index).maps(Round._2));
+      System.out.println(index + " " + epsilon.Get(index).maps(DecimalForm._2));
       // sarsa.supplyPolicy(() -> policy);
       for (int count = 0; count < 10; ++count)
         ExploringStarts.batch(blackjack, policy, sarsa);

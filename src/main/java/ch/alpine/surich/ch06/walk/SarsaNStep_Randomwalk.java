@@ -15,7 +15,7 @@ import ch.alpine.subare.util.DiscreteStateActionCounter;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.ExploringStarts;
 import ch.alpine.subare.val.DiscreteQsa;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 /** Example 7.1
  * 
@@ -58,7 +58,7 @@ enum SarsaNStep_Randomwalk {
     Policy policyEqui = EquiprobablePolicy.create(randomwalk);
     for (int count = 0; count < 1000; ++count)
       ExploringStarts.batch(randomwalk, policyEqui, nstep, sarsa);
-    DiscreteUtils.print(qsa, Round._2);
+    DiscreteUtils.print(qsa, DecimalForm._2);
   }
 
   static void main() {

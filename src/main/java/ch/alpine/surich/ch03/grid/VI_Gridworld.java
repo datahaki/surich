@@ -11,8 +11,8 @@ import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.util.DiscreteUtils;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.sca.Chop;
-import ch.alpine.tensor.sca.Round;
 
 /** solving grid world
  * 
@@ -50,7 +50,7 @@ class VI_Gridworld extends ShowManipulate {
     Ch03Gridworld gridworld = new Ch03Gridworld();
     ValueIteration vi = new ValueIteration(gridworld);
     vi.untilBelow(Chop._04);
-    DiscreteUtils.print(vi.vs(), Round._1);
+    DiscreteUtils.print(vi.vs(), DecimalForm._1);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gridworld, vi.vs(), null);
     Policies.print(policy, gridworld.states());
     Show show = new Show();

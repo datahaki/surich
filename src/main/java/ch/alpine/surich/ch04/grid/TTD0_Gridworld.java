@@ -17,9 +17,9 @@ import ch.alpine.subare.val.DiscreteValueFunctions;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.io.TableBuilder;
 import ch.alpine.tensor.sca.Chop;
-import ch.alpine.tensor.sca.Round;
 
 /** Example 4.1, p.82
  * 
@@ -56,7 +56,7 @@ class TTD0_Gridworld extends ShowManipulate {
       Scalar diff = DiscreteValueFunctions.distance(sol, vs);
       tableBuilder.appendRow(RealScalar.of(count), diff);
     }
-    DiscreteUtils.print(vs, Round._2);
+    DiscreteUtils.print(vs, DecimalForm._2);
     Show show = new Show();
     show.add(ListLinePlot.of(tableBuilder.getColumns(0, 1)));
     return show;

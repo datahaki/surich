@@ -18,7 +18,7 @@ import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 /** Sarsa applied to bandits */
 class BanditsTrain {
@@ -74,16 +74,16 @@ class BanditsTrain {
     for (int index = 0; index < batches; ++index) {
       Scalar error = Loss.accumulation(banditsModel, ref, qsa1);
       if (batches - 10 < index)
-        System.out.println(index + " " + epsilon.Get(index).maps(Round._2) + " " + error.maps(Round._3));
+        System.out.println(index + " " + epsilon.Get(index).maps(DecimalForm._2) + " " + error.maps(DecimalForm._3));
       policy.setQsa(doubleSarsa.qsa());
       policy.setSac(doubleSarsa.sac());
       ExploringStarts.batch(banditsModel, policy, n, doubleSarsa);
     }
     System.out.println("---");
     System.out.println("true state values:");
-    DiscreteUtils.print(DiscreteUtils.createVs(banditsModel, ref), Round._3);
+    DiscreteUtils.print(DiscreteUtils.createVs(banditsModel, ref), DecimalForm._3);
     System.out.println("estimated state values:");
-    DiscreteUtils.print(DiscreteUtils.createVs(banditsModel, qsa1), Round._3);
+    DiscreteUtils.print(DiscreteUtils.createVs(banditsModel, qsa1), DecimalForm._3);
     return qsa1;
   }
 }

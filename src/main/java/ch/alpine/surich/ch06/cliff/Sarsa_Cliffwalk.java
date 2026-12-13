@@ -20,7 +20,7 @@ import ch.alpine.subare.util.LinearExplorationRate;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.surich.util.gfx.StateActionRasters;
 import ch.alpine.tensor.DoubleScalar;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 /** StepDigest qsa methods applied to cliff walk */
 enum Sarsa_Cliffwalk {
@@ -44,7 +44,7 @@ enum Sarsa_Cliffwalk {
       if (infoline.isLossfree())
         break;
     }
-    DiscreteUtils.print(qsa, Round._2);
+    DiscreteUtils.print(qsa, DecimalForm._2);
     // System.out.println("---");
     // Policy policy = GreedyPolicy.bestEquiprobable(cliffwalk, qsa);
     // EpisodeInterface mce = EpisodeKickoff.single(cliffwalk, policy);

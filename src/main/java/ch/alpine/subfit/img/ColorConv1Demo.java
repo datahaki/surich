@@ -33,10 +33,10 @@ import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.fft.ListCorrelate;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.nrm.NormalizeTotal;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 import ch.alpine.tensor.sca.win.WindowFunctions;
 
 @ReflectionMarker
@@ -101,7 +101,7 @@ class ColorConv1Component extends NetTrainComponentSupplier {
       NetLayer netLayer = netModel.netLayer();
       List<Rectangle> list = rectangles(4);
       {
-        Tensor allP = NetLayers.parameters(netLayer).findFirst().orElseThrow().maps(Round._3);
+        Tensor allP = NetLayers.parameters(netLayer).findFirst().orElseThrow().maps(DecimalForm._3);
         List<String> list2 = allP //
             .stream() //
             .map(Object::toString) //

@@ -9,8 +9,8 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.IterativePolicyEvaluation;
 import ch.alpine.subare.pol.EquiprobablePolicy;
 import ch.alpine.subare.util.DiscreteUtils;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.sca.Chop;
-import ch.alpine.tensor.sca.Round;
 
 /** determines value function for equiprobable "random" policy
  * 
@@ -41,7 +41,7 @@ class IPE_Gridworld extends ShowManipulate {
     IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(gridworld, EquiprobablePolicy.create(gridworld));
     ipe.until(Chop._04);
     IO.println(ipe.iterations());
-    DiscreteUtils.print(ipe.vs(), Round._1);
+    DiscreteUtils.print(ipe.vs(), DecimalForm._1);
     Show show = new Show();
     show.add(ListLinePlot.of(ipe.tableBuilder().getColumns(0, 1)));
     return show;

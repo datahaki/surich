@@ -30,9 +30,9 @@ import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Range;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Abs;
-import ch.alpine.tensor.sca.Round;
 
 /** purpose of demo:
  * from mixed type data (species, island, ..., sex)
@@ -99,7 +99,7 @@ class PenguinWeightComponent extends NetTrainComponentSupplier {
       Tensor ypred = TensorMap.of(netLayer::forward, xdata);
       Tensor x = Range.of(0, xdata.length());
       Tensor y = ypred.subtract(ydata);
-      Tensor eperc = SI.PERCENT.unitConvert(Mean.ofVector(y.maps(Abs.FUNCTION))).maps(Round._1);
+      Tensor eperc = SI.PERCENT.unitConvert(Mean.ofVector(y.maps(Abs.FUNCTION))).maps(DecimalForm._1);
       Show show = new Show("error " + eperc);
       show.add(ListDiscretePlot.of(x, y));
       show.render_autoIndent(graphics, list.get(0));

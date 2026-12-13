@@ -11,7 +11,7 @@ import ch.alpine.subare.util.DiscreteStateActionCounter;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.ExploringStarts;
 import ch.alpine.subare.val.DiscreteQsa;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 /** <pre>
  * {0, 0} 0
@@ -39,6 +39,6 @@ enum MCES_Randomwalk {
       ExploringStarts.batch(randomwalk, policy, mces);
     }
     DiscreteQsa qsa = mces.qsa();
-    DiscreteUtils.print(qsa, Round._2);
+    DiscreteUtils.print(qsa, DecimalForm._2);
   }
 }

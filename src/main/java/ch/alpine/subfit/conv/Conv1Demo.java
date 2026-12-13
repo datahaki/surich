@@ -35,10 +35,10 @@ import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorDataLists;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.sca.Clips;
-import ch.alpine.tensor.sca.Round;
 import ch.alpine.tensor.sca.ply.Polynomial;
 
 @ReflectionMarker
@@ -110,7 +110,7 @@ class Conv1Component extends NetTrainComponentSupplier {
       NetLayer netLayer = netModel.netLayer();
       List<Rectangle> list = rectangles(3);
       {
-        Tensor allP = NetLayers.parameters(netLayer).findFirst().orElseThrow().maps(Round._3);
+        Tensor allP = NetLayers.parameters(netLayer).findFirst().orElseThrow().maps(DecimalForm._3);
         List<String> list2 = allP //
             .stream() //
             .map(Object::toString) //

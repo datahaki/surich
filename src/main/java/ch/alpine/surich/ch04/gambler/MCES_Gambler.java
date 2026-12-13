@@ -20,7 +20,7 @@ import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.surich.util.gfx.StateActionRasters;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.sca.Round;
+import ch.alpine.tensor.io.DecimalForm;
 
 @ReflectionMarker
 class MCES_Gambler implements ManipulateProvider {
@@ -42,7 +42,7 @@ class MCES_Gambler implements ManipulateProvider {
       imageIconRecorder.write(tensor);
     }
     DiscreteVs discreteVs = DiscreteUtils.createVs(gambler, mces.qsa());
-    DiscreteUtils.print(discreteVs, Round._2);
+    DiscreteUtils.print(discreteVs, DecimalForm._2);
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }
 
