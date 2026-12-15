@@ -35,7 +35,7 @@ class PS_Dynamaze implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    Dynamaze dynamaze = DynamazeHelper.create5(3);
+    Dynamaze dynamaze = maze.dynamaze;
     DynamazeRaster dynamazeRaster = new DynamazeRaster(dynamaze);
     final DiscreteQsa ref = DynamazeHelper.getOptimalQsa(dynamaze);
     DiscreteQsa qsa = DiscreteQsa.build(dynamaze);

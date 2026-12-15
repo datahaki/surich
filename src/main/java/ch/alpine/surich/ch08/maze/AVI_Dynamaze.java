@@ -2,10 +2,13 @@
 // inspired by Shangtong Zhang
 package ch.alpine.surich.ch08.maze;
 
+import java.awt.Container;
 import java.time.Duration;
 
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.io.ani.ImageIconRecorder;
+import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
@@ -17,11 +20,13 @@ import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.surich.util.gfx.StateRasters;
 
 /** action value iteration for cliff walk */
-enum AVI_Dynamaze {
-  ;
-  static void main() throws Exception {
-    String name = "maze5";
-    Dynamaze dynamaze = DynamazeHelper.create5(3);
+@ReflectionMarker
+class AVI_Dynamaze implements ManipulateProvider {
+  public AVH_Dynamazes maze = AVH_Dynamazes.START_0;
+
+  @Override
+  public Container getContainer() {
+    Dynamaze dynamaze = maze.dynamaze;
     DynamazeRaster dynamazeRaster = new DynamazeRaster(dynamaze);
     DiscreteQsa ref = DynamazeHelper.getOptimalQsa(dynamaze);
     // Export.of(UserHome.Pictures("dynamaze_qsa_avi.png"), //
@@ -41,6 +46,10 @@ enum AVI_Dynamaze {
     DiscreteUtils.print(vs);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(dynamaze, ref, null);
     Policies.print(policy, dynamaze.states());
-    AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
+    return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
+  }
+
+  static void main() {
+    new AVI_Dynamaze().runStandalone();
   }
 }

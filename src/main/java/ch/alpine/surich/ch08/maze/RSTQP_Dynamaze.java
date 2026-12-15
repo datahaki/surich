@@ -16,7 +16,6 @@ import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.surich.util.gfx.StateRasters;
 import ch.alpine.tensor.RealScalar;
 
-/**  */
 @ReflectionMarker
 class RSTQP_Dynamaze implements ManipulateProvider {
   public AVH_Dynamazes maze = AVH_Dynamazes.START_0;
