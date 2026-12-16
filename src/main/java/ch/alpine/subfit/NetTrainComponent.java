@@ -34,7 +34,6 @@ import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.red.MeanSummaryStatistics;
-import ch.alpine.tensor.sca.Round;
 
 @ReflectionMarker
 public abstract class NetTrainComponent extends JComponent implements NetTrainListener {
@@ -63,6 +62,19 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     netTrain = new NetTrain(netModel, optParam.create());
     netTrain.addListener(netParamStatTracker);
     netTrain.addListener(netParamDeltaTracker);
+    NetTrainListener netTrainListener = new NetTrainListener() {
+      @Override
+      public final boolean epoch(NetTrain netTrain) {
+        // dont draw more often than per epoch
+        if (watchdog.isBarking()) {
+          watchdog.notifyWatchdog();
+          ferry = Serialization.copy(netTrain.netModel());
+          repaint();
+        }
+        return running;
+      }
+    };
+    netTrain.addListener(netTrainListener);
     netTrain.addListener(this);
     netTrain.setMaxEpochs(MAX_EPOCHS);
     netTrain.runAsBatches(netModelData.supplier_trainingData(), batch_size);
@@ -97,7 +109,7 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
         {
           Optional<Tensor> optional = mss.getMean();
           if (optional.isPresent())
-            strings.add("draw time: " + optional.orElseThrow().maps(Round._3).toString());
+            strings.add("draw time: " + optional.orElseThrow().maps(DecimalForm._3));
         }
         VerticalTextDrawer.draw(graphics, strings, list.get(0), 14f);
       }
@@ -123,15 +135,10 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
     }
   }
 
+  // implementing classes should override this
   @Override
-  public final boolean epoch(NetTrain netTrain) {
-    // dont draw more often than per epoch
-    if (watchdog.isBarking()) {
-      watchdog.notifyWatchdog();
-      ferry = Serialization.copy(netTrain.netModel());
-      repaint();
-    }
-    return running;
+  public boolean epoch(NetTrain netTrain) {
+    return true;
   }
 
   protected int getTotalEpochs() {

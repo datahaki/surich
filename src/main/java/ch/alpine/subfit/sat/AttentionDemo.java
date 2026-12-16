@@ -30,7 +30,7 @@ import ch.alpine.tensor.Scalar;
 @ReflectionMarker
 class AttentionDemo extends BaseNetDemo {
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new RopeComponent();
+  public final NetTrainComponentSupplier supplier = new AttentionComponent();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -43,7 +43,7 @@ class AttentionDemo extends BaseNetDemo {
 }
 
 @ReflectionMarker
-class RopeComponent extends NetTrainComponentSupplier {
+class AttentionComponent extends NetTrainComponentSupplier {
   public enum Mode {
     SelfAttention,
     _2x_SelfAttention,
@@ -94,7 +94,7 @@ class RopeComponent extends NetTrainComponentSupplier {
     return new InnerComponent();
   }
 
-  class InnerComponent extends AttentionComponent {
+  class InnerComponent extends AttentionTrainComponent {
     public InnerComponent() {
       super(seed, optTask);
     }
@@ -162,10 +162,13 @@ class RopeComponent extends NetTrainComponentSupplier {
         break;
       }
       case Gru: {
+        GRULayer gruLayer = new GRULayer(optTask.v, d_k);
+        gruLayer.setRegularization(NetRegularizations.l2(l2));
         netLayer = NetChain.join( //
             new UnitVectorLayer(optTask.v), //
-            new GRULayer(optTask.v, d_k), //
-            new ExtractLayer(optTask.length - 1), //
+            gruLayer, //
+            // extraction in last element is intentional, as GRU has most deduction power in final output
+            pool.layer(optTask.length - 1), //
             DropoutLayer.of(optLinearChain.dropout_p), //
             optLinearChain.create(d_k, optTask.v));
         break;

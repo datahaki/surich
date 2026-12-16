@@ -10,6 +10,7 @@ import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
 import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.ref.ann.FieldInitCollapsed;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
 
@@ -19,6 +20,7 @@ public abstract class BaseNetDemo implements ManipulateProvider {
   // ---
   public transient Fuse retrain = Fuse.init();
   public Integer batch_size = 20;
+  @FieldInitCollapsed
   public final OptParam optParam = new OptParam();
   private NetTrainComponent netTrainComponent;
 

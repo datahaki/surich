@@ -8,7 +8,7 @@ import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.NetTrainComponentSupplier;
-import ch.alpine.subfit.sat.AttentionComponent;
+import ch.alpine.subfit.sat.AttentionTrainComponent;
 import ch.alpine.subfit.sat.TrainingDataCreator;
 import ch.alpine.subnet.lay.DropoutLayer;
 import ch.alpine.subnet.lay.NetChain;
@@ -58,7 +58,7 @@ class GRUWordsComponent extends NetTrainComponentSupplier implements TrainingDat
     return TextTrainingData.create(samples, randomGenerator, length, v);
   };
 
-  class InnerComponent extends AttentionComponent {
+  class InnerComponent extends AttentionTrainComponent {
     public InnerComponent(TrainingDataCreator tdc) {
       super(seed, tdc);
     }

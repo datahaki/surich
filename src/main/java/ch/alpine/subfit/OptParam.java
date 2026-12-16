@@ -10,9 +10,9 @@ import ch.alpine.tensor.Scalar;
 @ReflectionMarker
 public class OptParam {
   public NetOptimizers netOptimizers = NetOptimizers.ADAM_W;
-  public Scalar eta = RealScalar.of(0.003);
+  public Scalar eta = RealScalar.of(0.002);
   public Scalar beta1 = RealScalar.of(0.9);
-  public Scalar beta2 = RealScalar.of(0.99);
+  public Scalar beta2 = RealScalar.of(0.999);
 
   public NetOptimizerFactory create() {
     return netOptimizers.with(eta, beta1, beta2);

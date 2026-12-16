@@ -9,7 +9,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.OptParam;
-import ch.alpine.subfit.sat.RopeComponent.Mode;
+import ch.alpine.subfit.sat.AttentionComponent.Mode;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.run.NetTrain;
 import ch.alpine.subnet.run.TrainingData;
@@ -25,7 +25,7 @@ class AttentionDemoTest {
   @EnumSource
   void test(Mode mode) {
     AttentionDemo attentionDemo = new AttentionDemo();
-    RopeComponent ropeComponent = (RopeComponent) attentionDemo.supplier();
+    AttentionComponent ropeComponent = (AttentionComponent) attentionDemo.supplier();
     ropeComponent.mode = mode;
     ropeComponent.optTask.attentionTask = AttentionTask.MAXIMUM;
     ropeComponent.optTask.samples = 1000;
