@@ -15,11 +15,13 @@ import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.ErrorType;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
+import ch.alpine.subfit.OptConv1DChain;
 import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.MaskedLayer;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.str.Flatten1Layer;
+import ch.alpine.subnet.lay.str.TransposeLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
@@ -39,15 +41,24 @@ import ch.alpine.tensor.red.Times;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
+// TODO build demo that uses image
 @ReflectionMarker
 class Interp1MaskedDemo extends BaseNetDemo {
   public static final Clip DOMAIN = Clips.absoluteOne();
+
+  private enum Mode {
+    FFN,
+    CNV;
+  }
+
   public Integer variability = 5;
   public Integer n = 20;
   public Integer samples = 200;
   public Scalar p_remove = RealScalar.of(0.10);
   public Integer showIndex = 0;
+  public Mode mode = Mode.FFN;
   public final OptLinearChain optLinearChain = new OptLinearChain(40);
+  public final OptConv1DChain optConv1DChain = new OptConv1DChain(16);
   public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
@@ -84,11 +95,17 @@ class Interp1MaskedDemo extends BaseNetDemo {
       return new TrainingData(xdata, ydata);
     };
 
+    private NetLayer create() {
+      return switch (mode) {
+      case FFN -> NetChain.join(new Flatten1Layer(), optLinearChain.create(n + n, n));
+      case CNV -> NetChain.join(TransposeLayer.INSTANCE, optConv1DChain.toScalar(2));
+      default -> null;
+      };
+    }
+
     @Override
     public NetModelData createNetModelData() {
-      NetLayer ffn = optLinearChain.create(n + n, n);
-      NetLayer netLayer = NetChain.join(new Flatten1Layer(), ffn);
-      MaskedLayer maskedLayer = new MaskedLayer(netLayer, errorType.lossFunction);
+      MaskedLayer maskedLayer = new MaskedLayer(create(), errorType.lossFunction);
       NetModel netModel = new NetModel(maskedLayer, maskedLayer.lossFunction());
       return new NetModelData(netModel, this);
     }

@@ -20,27 +20,27 @@ import ch.alpine.tensor.Tensors;
 
 @ReflectionMarker
 public class OptLinearChain {
-  public Tensor lin_dims = Tensors.empty();
+  public Tensor hidden = Tensors.empty();
   public Scalar l2 = RealScalar.of(1e-3);
   public ElementwiseLayers between = ElementwiseLayers.RELU;
   public Scalar dropout_p = RealScalar.ZERO;
 
   public OptLinearChain(int... dims) {
-    lin_dims = Tensors.vectorInt(dims);
+    hidden = Tensors.vectorInt(dims);
   }
 
   public NetLayer create(int d_in, int d_out) {
     List<Integer> list = new ArrayList<>();
     list.add(d_in);
-    int depth = lin_dims.length();
+    int depth = hidden.length();
     for (int i = 0; i < depth; ++i)
-      list.add(Scalars.intValueExact(lin_dims.Get(i)));
+      list.add(Scalars.intValueExact(hidden.Get(i)));
     list.add(d_out);
     return NetChains.linearWithDropout(list, between, NetRegularizations.l2(l2), dropout_p);
   }
 
   public NetLayer swiGLU(int d_in, int d_out) {
-    int depth = lin_dims.Get(0).number().intValue();
+    int depth = hidden.Get(0).number().intValue();
     return new SwiGLULayer(d_in, depth, d_out);
   }
 
