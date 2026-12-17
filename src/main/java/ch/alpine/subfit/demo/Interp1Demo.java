@@ -14,7 +14,6 @@ import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.ErrorType;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.mod.NetModel;
@@ -34,67 +33,56 @@ import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class Interp1Demo extends BaseNetDemo {
-  @ReflectionMarker
-  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
-    public static final Clip DOMAIN = Clips.absoluteOne();
-    public Integer variability = 5;
-    public Integer samples = 30;
-    public final OptLinearChain optLinearChain = new OptLinearChain();
-    public ErrorType errorType = ErrorType.SQUARED;
-
-    @Override
-    public NetTrainComponent get() {
-      return new InnerComponent();
-    }
-
-    class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
-      final ScalarUnaryOperator truth;
-      final TrainingData validateData;
-
-      public InnerComponent() {
-        super(seed);
-        Tensor disY = RandomVariate.of(NormalDistribution.standard(), randomGenerator, variability);
-        ScalarTensorFunction stf = BSplineFunctionString.of(3, disY);
-        ScalarUnaryOperator lin = LinearInterpolation.of(Clips.positive(variability - 1));
-        truth = s -> (Scalar) stf.apply(lin.apply(DOMAIN.rescale(s)));
-        validateData = get();
-      }
-
-      @Override
-      public TrainingData get() {
-        Tensor xdata = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples);
-        Tensor ydata = xdata.maps(truth);
-        return new TrainingData(xdata, ydata);
-      };
-
-      @Override
-      public NetModelData createNetModelData() {
-        NetModel netModel = new NetModel(optLinearChain.asSUO(), errorType.lossFunction);
-        return new NetModelData(netModel, this);
-      }
-
-      @Override
-      protected void paintComponent(Graphics graphics, NetModel netModel) {
-        NetLayer netLayer = netModel.netLayer();
-        List<Rectangle> list = rectangles(1);
-        Clip eval = Clips.operator(RealScalar.of(1.1)::multiply).apply(DOMAIN);
-        Show show = new Show("interpolation");
-        show.add(Plot.of(truth, eval));
-        show.add(Plot.of(s -> (Scalar) netLayer.forward(s), eval)).setLabel("gelu");
-        Tensor xdata = validateData.xdata();
-        Tensor ydata = validateData.ydata();
-        show.add(ListPlot.of(xdata, ydata));
-        show.render_autoIndent(graphics, list.get(0));
-      }
-    }
-  }
-
-  // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
+  public static final Clip DOMAIN = Clips.absoluteOne();
+  public Integer variability = 5;
+  public Integer samples = 30;
+  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
-  protected NetTrainComponentSupplier supplier() {
-    return supplier;
+  public NetTrainComponent supplier_get() {
+    return new InnerComponent();
+  }
+
+  class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
+    final ScalarUnaryOperator truth;
+    final TrainingData validateData;
+
+    public InnerComponent() {
+      super(seed);
+      Tensor disY = RandomVariate.of(NormalDistribution.standard(), randomGenerator, variability);
+      ScalarTensorFunction stf = BSplineFunctionString.of(3, disY);
+      ScalarUnaryOperator lin = LinearInterpolation.of(Clips.positive(variability - 1));
+      truth = s -> (Scalar) stf.apply(lin.apply(DOMAIN.rescale(s)));
+      validateData = get();
+    }
+
+    @Override
+    public TrainingData get() {
+      Tensor xdata = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples);
+      Tensor ydata = xdata.maps(truth);
+      return new TrainingData(xdata, ydata);
+    };
+
+    @Override
+    public NetModelData createNetModelData() {
+      NetModel netModel = new NetModel(optLinearChain.asSUO(), errorType.lossFunction);
+      return new NetModelData(netModel, this);
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics, NetModel netModel) {
+      NetLayer netLayer = netModel.netLayer();
+      List<Rectangle> list = rectangles(1);
+      Clip eval = Clips.operator(RealScalar.of(1.1)::multiply).apply(DOMAIN);
+      Show show = new Show("interpolation");
+      show.add(Plot.of(truth, eval));
+      show.add(Plot.of(s -> (Scalar) netLayer.forward(s), eval)).setLabel("gelu");
+      Tensor xdata = validateData.xdata();
+      Tensor ydata = validateData.ydata();
+      show.add(ListPlot.of(xdata, ydata));
+      show.render_autoIndent(graphics, list.get(0));
+    }
   }
 
   static void main() {

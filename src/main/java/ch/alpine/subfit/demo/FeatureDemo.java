@@ -14,7 +14,6 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
@@ -60,84 +59,73 @@ class FeatureDemo extends BaseNetDemo {
     abstract ScalarUnaryOperator create(int i);
   }
 
-  @ReflectionMarker
-  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
-    public static final Clip DOMAIN = Clips.absoluteOne();
-    public Integer samples = 500;
-    public FeatureFunc featureFunc = FeatureFunc.Chebyshev_T;
-    public Integer V = 4;
-    public Integer D = 3;
-    public Boolean oneHot = false;
-    public final OptLinearChain optLinearChain = new OptLinearChain();
+  public static final Clip DOMAIN = Clips.absoluteOne();
+  public Integer samples = 500;
+  public FeatureFunc featureFunc = FeatureFunc.Chebyshev_T;
+  public Integer V = 4;
+  public Integer D = 3;
+  public Boolean oneHot = false;
+  public final OptLinearChain optLinearChain = new OptLinearChain();
 
-    private int d_emb() {
-      return 1 + (oneHot ? V : D);
+  private int d_emb() {
+    return 1 + (oneHot ? V : D);
+  }
+
+  @Override
+  public NetTrainComponent supplier_get() {
+    return new InnerComponent();
+  }
+
+  class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
+    final TrainingData validateData;
+
+    public InnerComponent() {
+      super(seed);
+      validateData = get();
     }
 
     @Override
-    public NetTrainComponent get() {
-      return new InnerComponent();
+    public TrainingData get() {
+      Tensor X = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples, 1);
+      Tensor I = RandomVariate.of(DiscreteUniformDistribution.forArray(V), randomGenerator, samples, 1);
+      Tensor xdata = Join.of(1, X, I);
+      Tensor ydata = TensorMap.of(xi -> featureFunc.create(xi.Get(1).number().intValue()).apply(xi.Get(0)), //
+          xdata);
+      // assignment of random labels to points
+      return new TrainingData(xdata, ydata);
     }
 
-    class InnerComponent extends NetTrainComponent implements Supplier<TrainingData> {
-      final TrainingData validateData;
-
-      public InnerComponent() {
-        super(seed);
-        validateData = get();
-      }
-
-      @Override
-      public TrainingData get() {
-        Tensor X = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples, 1);
-        Tensor I = RandomVariate.of(DiscreteUniformDistribution.forArray(V), randomGenerator, samples, 1);
-        Tensor xdata = Join.of(1, X, I);
-        Tensor ydata = TensorMap.of(xi -> featureFunc.create(xi.Get(1).number().intValue()).apply(xi.Get(0)), //
-            xdata);
-        // assignment of random labels to points
-        return new TrainingData(xdata, ydata);
-      }
-
-      @Override
-      public NetModelData createNetModelData() {
-        NetLayer netLayer = NetChain.join( //
-            SlicedLayer.of( //
-                SingletonLayer.ScalarToVector, //
-                oneHot //
-                    ? new UnitVectorLayer(V)
-                    : new EmbeddingLayer(V, D)), //
-            new Flatten1Layer(), //
-            optLinearChain.create(d_emb(), 1), //
-            SingletonLayer.VectorToScalar);
-        NetModel netModel = new NetModel(netLayer, SquaredErrorLoss.INSTANCE);
-        return new NetModelData(netModel, this);
-      }
-
-      @Override
-      protected void paintComponent(Graphics graphics, NetModel netModel) {
-        NetLayer netLayer = netModel.netLayer();
-        List<Rectangle> list = rectangles(1);
-        Clip clip = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
-        Show show = new Show("approximation");
-        show.add(ListPlot.of( //
-            validateData.xdata().get(Tensor.ALL, 0), //
-            validateData.ydata())).setAlpha(64);
-        for (int i = 0; i < V; ++i) {
-          Scalar si = RealScalar.of(i);
-          Showable showable = show.add(Plot.of(x -> (Scalar) netLayer.forward(Tensors.of(x, si)), clip));
-          showable.setLabel(featureFunc + "_" + i);
-        }
-        show.render_autoIndent(graphics, list.get(0));
-      }
+    @Override
+    public NetModelData createNetModelData() {
+      NetLayer netLayer = NetChain.join( //
+          SlicedLayer.of( //
+              SingletonLayer.ScalarToVector, //
+              oneHot //
+                  ? new UnitVectorLayer(V)
+                  : new EmbeddingLayer(V, D)), //
+          new Flatten1Layer(), //
+          optLinearChain.create(d_emb(), 1), //
+          SingletonLayer.VectorToScalar);
+      NetModel netModel = new NetModel(netLayer, SquaredErrorLoss.INSTANCE);
+      return new NetModelData(netModel, this);
     }
-  }
 
-  // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
-
-  @Override
-  protected NetTrainComponentSupplier supplier() {
-    return supplier;
+    @Override
+    protected void paintComponent(Graphics graphics, NetModel netModel) {
+      NetLayer netLayer = netModel.netLayer();
+      List<Rectangle> list = rectangles(1);
+      Clip clip = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
+      Show show = new Show("approximation");
+      show.add(ListPlot.of( //
+          validateData.xdata().get(Tensor.ALL, 0), //
+          validateData.ydata())).setAlpha(64);
+      for (int i = 0; i < V; ++i) {
+        Scalar si = RealScalar.of(i);
+        Showable showable = show.add(Plot.of(x -> (Scalar) netLayer.forward(Tensors.of(x, si)), clip));
+        showable.setLabel(featureFunc + "_" + i);
+      }
+      show.render_autoIndent(graphics, list.get(0));
+    }
   }
 
   static void main() {

@@ -13,7 +13,6 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.str.SingletonLayer;
@@ -37,64 +36,53 @@ import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class Sigmoid1Demo extends BaseNetDemo {
-  @ReflectionMarker
-  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
-    public static final Clip DOMAIN = Clips.absoluteOne();
-    public Integer samples = 30;
-    public final OptLinearChain optLinearChain = new OptLinearChain();
-
-    @Override
-    public NetTrainComponent get() {
-      return new InnerComponent();
-    }
-
-    class InnerComponent extends NetTrainComponent {
-      final CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
-      final TrainingData trainingData;
-
-      public InnerComponent() {
-        super(seed);
-        // assignment of random labels to points
-        trainingData = new TrainingData( //
-            RandomSample.of(new BoxRandomSample(cbb), randomGenerator, samples), //
-            RandomVariate.of(BernoulliDistribution.of(0.5), randomGenerator, samples));
-      }
-
-      @Override
-      public NetModelData createNetModelData() {
-        NetLayer netLayer = optLinearChain.create(2, 1);
-        NetModel netModel = NetModels.sigmoid( //
-            netLayer, //
-            SingletonLayer.VectorToScalar);
-        return new NetModelData(netModel, () -> trainingData);
-      }
-
-      @Override
-      protected void paintComponent(Graphics graphics, NetModel netModel) {
-        NetLayer netLayer = netModel.netLayer();
-        List<Rectangle> list = rectangles(1);
-        Show show = new Show();
-        ScalarBinaryOperator sbo = (x, y) -> (Scalar) netLayer.forward(Tensors.of(x, y));
-        Clip clip = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
-        CoordinateBoundingBox cbb = CoordinateBoundingBox.of(clip, clip);
-        show.add(DensityPlot.of(sbo, cbb, ColorDataGradients.COPPER));
-        Tensor xdata = trainingData.xdata();
-        Tensor ydata = trainingData.ydata();
-        Tensor p0 = Tensor.of(IntStream.range(0, xdata.length()).filter(i -> Scalars.isZero(ydata.Get(i))).mapToObj(xdata::get));
-        Tensor p1 = Tensor.of(IntStream.range(0, xdata.length()).filter(i -> !Scalars.isZero(ydata.Get(i))).mapToObj(xdata::get));
-        show.add(ListPlot.of(p0));
-        show.add(ListPlot.of(p1));
-        show.render_autoIndent(graphics, list.get(0));
-      };
-    }
-  }
-
-  // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
+  public static final Clip DOMAIN = Clips.absoluteOne();
+  public Integer samples = 30;
+  public final OptLinearChain optLinearChain = new OptLinearChain();
 
   @Override
-  protected NetTrainComponentSupplier supplier() {
-    return supplier;
+  public NetTrainComponent supplier_get() {
+    return new InnerComponent();
+  }
+
+  class InnerComponent extends NetTrainComponent {
+    final CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
+    final TrainingData trainingData;
+
+    public InnerComponent() {
+      super(seed);
+      // assignment of random labels to points
+      trainingData = new TrainingData( //
+          RandomSample.of(new BoxRandomSample(cbb), randomGenerator, samples), //
+          RandomVariate.of(BernoulliDistribution.of(0.5), randomGenerator, samples));
+    }
+
+    @Override
+    public NetModelData createNetModelData() {
+      NetLayer netLayer = optLinearChain.create(2, 1);
+      NetModel netModel = NetModels.sigmoid( //
+          netLayer, //
+          SingletonLayer.VectorToScalar);
+      return new NetModelData(netModel, () -> trainingData);
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics, NetModel netModel) {
+      NetLayer netLayer = netModel.netLayer();
+      List<Rectangle> list = rectangles(1);
+      Show show = new Show();
+      ScalarBinaryOperator sbo = (x, y) -> (Scalar) netLayer.forward(Tensors.of(x, y));
+      Clip clip = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
+      CoordinateBoundingBox cbb = CoordinateBoundingBox.of(clip, clip);
+      show.add(DensityPlot.of(sbo, cbb, ColorDataGradients.COPPER));
+      Tensor xdata = trainingData.xdata();
+      Tensor ydata = trainingData.ydata();
+      Tensor p0 = Tensor.of(IntStream.range(0, xdata.length()).filter(i -> Scalars.isZero(ydata.Get(i))).mapToObj(xdata::get));
+      Tensor p1 = Tensor.of(IntStream.range(0, xdata.length()).filter(i -> !Scalars.isZero(ydata.Get(i))).mapToObj(xdata::get));
+      show.add(ListPlot.of(p0));
+      show.add(ListPlot.of(p1));
+      show.render_autoIndent(graphics, list.get(0));
+    };
   }
 
   static void main() {

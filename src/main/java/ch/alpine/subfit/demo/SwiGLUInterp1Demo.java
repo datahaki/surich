@@ -12,7 +12,6 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.lin.SwiGLULayer;
@@ -83,64 +82,53 @@ class SwiGLUInterp1Demo extends BaseNetDemo {
     },
   }
 
-  @ReflectionMarker
-  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
-    public Scalar domain = RealScalar.ONE;
-    public Integer samples = 100;
-    public Integer hidden = 10;
-    public Scalar l2 = RealScalar.ZERO;
-    public SwiGluFunc swiGluFunc = SwiGluFunc.X2_COS;
-
-    @Override
-    public NetTrainComponent get() {
-      return new InnerComponent();
-    }
-
-    class InnerComponent extends NetTrainComponent {
-      final TrainingData trainingData;
-
-      public InnerComponent() {
-        super(seed);
-        Clip clip = Clips.absolute(domain);
-        Distribution dist = UniformDistribution.of(clip);
-        Tensor X = RandomVariate.of(dist, randomGenerator, samples);
-        Tensor Y = X.maps(swiGluFunc);
-        trainingData = new TrainingData(X, Y);
-      }
-
-      @Override
-      public NetModelData createNetModelData() {
-        SwiGLULayer swiGLULayer = new SwiGLULayer(1, hidden, 1);
-        swiGLULayer.setRegularization(NetRegularizations.l2(l2));
-        NetModel netModel = new NetModel(NetChain.join( //
-            SingletonLayer.ScalarToVector, //
-            swiGLULayer, //
-            SingletonLayer.VectorToScalar), //
-            SquaredErrorLoss.INSTANCE);
-        return new NetModelData(netModel, () -> trainingData);
-      }
-
-      @Override
-      protected void paintComponent(Graphics graphics, NetModel netModel) {
-        Clip clip = Clips.absolute(domain);
-        Clip ext = Clips.operator(RealScalar.of(1.2)::multiply).apply(clip);
-        NetLayer netLayer = netModel.netLayer();
-        List<Rectangle> list = rectangles(1);
-        Show show = new Show("function");
-        show.add(Plot.of(swiGluFunc, ext)).setLabel("truth");
-        show.add(Plot.of(x -> (Scalar) netLayer.forward(x), ext)).setLabel("net.forward");
-        show.add(ListPlot.of(trainingData.xdata(), trainingData.ydata())).setLabel("training data");
-        show.render_autoIndent(graphics, list.get(0));
-      };
-    }
-  }
-
-  // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
+  public Scalar domain = RealScalar.ONE;
+  public Integer samples = 100;
+  public Integer hidden = 10;
+  public Scalar l2 = RealScalar.ZERO;
+  public SwiGluFunc swiGluFunc = SwiGluFunc.X2_COS;
 
   @Override
-  protected NetTrainComponentSupplier supplier() {
-    return supplier;
+  public NetTrainComponent supplier_get() {
+    return new InnerComponent();
+  }
+
+  class InnerComponent extends NetTrainComponent {
+    final TrainingData trainingData;
+
+    public InnerComponent() {
+      super(seed);
+      Clip clip = Clips.absolute(domain);
+      Distribution dist = UniformDistribution.of(clip);
+      Tensor X = RandomVariate.of(dist, randomGenerator, samples);
+      Tensor Y = X.maps(swiGluFunc);
+      trainingData = new TrainingData(X, Y);
+    }
+
+    @Override
+    public NetModelData createNetModelData() {
+      SwiGLULayer swiGLULayer = new SwiGLULayer(1, hidden, 1);
+      swiGLULayer.setRegularization(NetRegularizations.l2(l2));
+      NetModel netModel = new NetModel(NetChain.join( //
+          SingletonLayer.ScalarToVector, //
+          swiGLULayer, //
+          SingletonLayer.VectorToScalar), //
+          SquaredErrorLoss.INSTANCE);
+      return new NetModelData(netModel, () -> trainingData);
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics, NetModel netModel) {
+      Clip clip = Clips.absolute(domain);
+      Clip ext = Clips.operator(RealScalar.of(1.2)::multiply).apply(clip);
+      NetLayer netLayer = netModel.netLayer();
+      List<Rectangle> list = rectangles(1);
+      Show show = new Show("function");
+      show.add(Plot.of(swiGluFunc, ext)).setLabel("truth");
+      show.add(Plot.of(x -> (Scalar) netLayer.forward(x), ext)).setLabel("net.forward");
+      show.add(ListPlot.of(trainingData.xdata(), trainingData.ydata())).setLabel("training data");
+      show.render_autoIndent(graphics, list.get(0));
+    };
   }
 
   static void main() {

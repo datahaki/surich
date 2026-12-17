@@ -7,7 +7,6 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.sat.AttentionTrainComponent;
 import ch.alpine.subfit.sat.TrainingDataCreator;
 import ch.alpine.subnet.lay.DropoutLayer;
@@ -25,53 +24,42 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 
 @ReflectionMarker
-class GRUWordsDemo extends BaseNetDemo {
-  @ReflectionMarker
-  private static class InnerComponentSupplier extends NetTrainComponentSupplier implements TrainingDataCreator {
-    public Integer samples = 200;
-    public Integer length = 10;
-    public Integer v = 8;
-    public Integer d_hidden = 16;
-    public Scalar dropout_p = RealScalar.of(0.03);
-    public Scalar l2 = RealScalar.of(0.03);
-
-    @Override
-    public NetTrainComponent get() {
-      return new InnerComponent(this);
-    }
-
-    @Override
-    public TrainingData createTrainingData(RandomGenerator randomGenerator) {
-      return TextTrainingData.create(samples, randomGenerator, length, v);
-    };
-
-    class InnerComponent extends AttentionTrainComponent {
-      public InnerComponent(TrainingDataCreator tdc) {
-        super(seed, tdc);
-      }
-
-      @Override
-      public NetModelData createNetModelData() {
-        LinearLayer linearLayer = new LinearLayer(d_hidden, v);
-        linearLayer.setRegularization(NetRegularizations.l2(l2));
-        NetLayer netLayer = NetChain.join( //
-            new UnitVectorLayer(v), //
-            new GRULayer(v, d_hidden), //
-            new ExtractLayer(length - 1), //
-            DropoutLayer.of(dropout_p), //
-            linearLayer);
-        NetModel netModel = NetModels.softmax_argMax(netLayer);
-        return new NetModelData(netModel, this);
-      }
-    }
-  }
-
-  // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
+class GRUWordsDemo extends BaseNetDemo implements TrainingDataCreator {
+  public Integer samples = 200;
+  public Integer length = 10;
+  public Integer v = 8;
+  public Integer d_hidden = 16;
+  public Scalar dropout_p = RealScalar.of(0.03);
+  public Scalar l2 = RealScalar.of(0.03);
 
   @Override
-  protected NetTrainComponentSupplier supplier() {
-    return supplier;
+  public NetTrainComponent supplier_get() {
+    return new InnerComponent(this);
+  }
+
+  @Override
+  public TrainingData createTrainingData(RandomGenerator randomGenerator) {
+    return TextTrainingData.create(samples, randomGenerator, length, v);
+  };
+
+  class InnerComponent extends AttentionTrainComponent {
+    public InnerComponent(TrainingDataCreator tdc) {
+      super(seed, tdc);
+    }
+
+    @Override
+    public NetModelData createNetModelData() {
+      LinearLayer linearLayer = new LinearLayer(d_hidden, v);
+      linearLayer.setRegularization(NetRegularizations.l2(l2));
+      NetLayer netLayer = NetChain.join( //
+          new UnitVectorLayer(v), //
+          new GRULayer(v, d_hidden), //
+          new ExtractLayer(length - 1), //
+          DropoutLayer.of(dropout_p), //
+          linearLayer);
+      NetModel netModel = NetModels.softmax_argMax(netLayer);
+      return new NetModelData(netModel, this);
+    }
   }
 
   static void main() {

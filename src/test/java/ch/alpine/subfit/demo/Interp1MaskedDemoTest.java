@@ -12,7 +12,7 @@ import ch.alpine.tensor.Tensor;
 class Interp1MaskedDemoTest {
   @Test
   void test() {
-    NetTrainComponent netTrainComponent = new Interp1MaskedDemo().supplier.get();
+    NetTrainComponent netTrainComponent = new Interp1MaskedDemo().supplier_get();
     NetModelData netModelData = netTrainComponent.createNetModelData();
     Supplier<TrainingData> supplier = netModelData.supplier_trainingData();
     TrainingData trainingData = supplier.get();

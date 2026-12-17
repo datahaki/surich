@@ -12,7 +12,6 @@ import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.DatasetBuilder;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subfit.pen.PenguinDataset.Column;
 import ch.alpine.subnet.lay.NetChain;
@@ -37,67 +36,56 @@ import ch.alpine.tensor.nrm.Vector2Norm;
  * to predict both: penguin species (category 0, 1, or 2) and weight */
 @ReflectionMarker
 class PenguinSpxDemo extends BaseNetDemo {
-  @ReflectionMarker
-  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
-    private final DatasetBuilder datasetBuilder = PenguinDataset.INSTANCE.builder;
-    public final OptLinearChain optLinearChain = new OptLinearChain();
-
-    @Override
-    public NetTrainComponent get() {
-      return new InnerComponent();
-    }
-
-    class InnerComponent extends NetTrainComponent {
-      final TrainingData trainingData;
-
-      public InnerComponent() {
-        super(seed);
-        // assignment of random labels to points
-        trainingData = new TrainingData( //
-            datasetBuilder.extract(1, 2, 3, 4, 6), //
-            datasetBuilder.extract(Column.species, Column.body_mass)); // species and mass
-      }
-
-      @Override
-      public NetModelData createNetModelData() {
-        int vi = datasetBuilder.distinctCount(Column.island); // island
-        NetLayer fi = NetChain.join(SingletonLayer.VectorToScalar, new UnitVectorLayer(vi));
-        NetLayer fn = IdentityLayer.INSTANCE;
-        NetLayer netLayer = NetChain.join( //
-            new TakeListLayer(1, 4), //
-            SlicedLayer.of(fi, fn), //
-            new Flatten1Layer(), //
-            optLinearChain.create(vi + 4, 4), //
-            new TakeListLayer(3, 1));
-        // TODO bad API design
-        NetModel m1 = NetModels.softmax_argMax(IdentityLayer.INSTANCE);
-        NetModel m2 = new NetModel(SingletonLayer.VectorToScalar, SquaredErrorLoss.INSTANCE);
-        NetModel netModel = NetModels.output(netLayer, List.of(m1, m2));
-        return new NetModelData(netModel, () -> trainingData);
-      }
-
-      @Override
-      protected void paintComponent(Graphics graphics, NetModel netModel) {
-        NetLayer netLayer = netModel.netLayer();
-        List<Rectangle> list = rectangles(1);
-        Tensor xdata = trainingData.xdata();
-        Tensor ydata = trainingData.ydata();
-        Tensor ypred = TensorMap.of(netLayer::forward, xdata);
-        Tensor x = Range.of(0, xdata.length());
-        Tensor y = TensorMap.of(Vector2Norm::of, ypred.subtract(ydata));
-        Show show = new Show("error");
-        show.add(ListDiscretePlot.of(x, y));
-        show.render_autoIndent(graphics, list.get(0));
-      };
-    }
-  }
-
-  // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
+  private final DatasetBuilder datasetBuilder = PenguinDataset.INSTANCE.builder;
+  public final OptLinearChain optLinearChain = new OptLinearChain();
 
   @Override
-  protected NetTrainComponentSupplier supplier() {
-    return supplier;
+  public NetTrainComponent supplier_get() {
+    return new InnerComponent();
+  }
+
+  class InnerComponent extends NetTrainComponent {
+    final TrainingData trainingData;
+
+    public InnerComponent() {
+      super(seed);
+      // assignment of random labels to points
+      trainingData = new TrainingData( //
+          datasetBuilder.extract(1, 2, 3, 4, 6), //
+          datasetBuilder.extract(Column.species, Column.body_mass)); // species and mass
+    }
+
+    @Override
+    public NetModelData createNetModelData() {
+      int vi = datasetBuilder.distinctCount(Column.island); // island
+      NetLayer fi = NetChain.join(SingletonLayer.VectorToScalar, new UnitVectorLayer(vi));
+      NetLayer fn = IdentityLayer.INSTANCE;
+      NetLayer netLayer = NetChain.join( //
+          new TakeListLayer(1, 4), //
+          SlicedLayer.of(fi, fn), //
+          new Flatten1Layer(), //
+          optLinearChain.create(vi + 4, 4), //
+          new TakeListLayer(3, 1));
+      // TODO bad API design
+      NetModel m1 = NetModels.softmax_argMax(IdentityLayer.INSTANCE);
+      NetModel m2 = new NetModel(SingletonLayer.VectorToScalar, SquaredErrorLoss.INSTANCE);
+      NetModel netModel = NetModels.output(netLayer, List.of(m1, m2));
+      return new NetModelData(netModel, () -> trainingData);
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics, NetModel netModel) {
+      NetLayer netLayer = netModel.netLayer();
+      List<Rectangle> list = rectangles(1);
+      Tensor xdata = trainingData.xdata();
+      Tensor ydata = trainingData.ydata();
+      Tensor ypred = TensorMap.of(netLayer::forward, xdata);
+      Tensor x = Range.of(0, xdata.length());
+      Tensor y = TensorMap.of(Vector2Norm::of, ypred.subtract(ydata));
+      Show show = new Show("error");
+      show.add(ListDiscretePlot.of(x, y));
+      show.render_autoIndent(graphics, list.get(0));
+    };
   }
 
   static void main() {

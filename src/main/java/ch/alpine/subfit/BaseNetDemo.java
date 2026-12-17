@@ -22,16 +22,16 @@ public abstract class BaseNetDemo implements ManipulateProvider {
   public Integer batch_size = 20;
   @FieldInitCollapsed
   public final OptParam optParam = new OptParam();
+  public Integer seed = 0;
   private NetTrainComponent netTrainComponent;
 
-  protected abstract NetTrainComponentSupplier supplier();
+  protected abstract NetTrainComponent supplier_get();
 
   @Override
-  public Container getContainer() {
+  public final Container getContainer() {
     if (retrain.getAndClear()) {
       if (Objects.isNull(netTrainComponent) || !netTrainComponent.isRunning()) {
-        NetTrainComponentSupplier netTrainComponentSupplier = supplier();
-        netTrainComponent = netTrainComponentSupplier.get();
+        netTrainComponent = supplier_get();
         executorService.submit(() -> {
           try {
             netTrainComponent.runAsBatches(optParam, batch_size);

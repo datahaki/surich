@@ -11,7 +11,6 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.str.SingletonLayer;
@@ -30,54 +29,43 @@ import ch.alpine.tensor.sca.Mod;
 /** the smallest network is 2->Linear[2,1]->Tanh/Sigmoid->1 */
 @ReflectionMarker
 class XorDemo extends BaseNetDemo {
-  @ReflectionMarker
-  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
-    public final OptLinearChain optLinearChain = new OptLinearChain();
-
-    @Override
-    public NetTrainComponent get() {
-      return new InnerComponent();
-    }
-
-    public static Scalar xor(Tensor xy) {
-      return Mod.function(2).apply(Total.ofVector(xy));
-    }
-
-    class InnerComponent extends NetTrainComponent {
-      final TrainingData trainingData;
-
-      public InnerComponent() {
-        super(seed);
-        Tensor X = Tuples.of(Range.of(0, 2), 2);
-        Tensor Y = TensorMap.of(InnerComponentSupplier::xor, X);
-        trainingData = new TrainingData(X, Y);
-      }
-
-      @Override
-      public NetModelData createNetModelData() {
-        NetModel netModel = NetModels.logits(optLinearChain.create(2, 1), SingletonLayer.VectorToScalar);
-        return new NetModelData(netModel, () -> trainingData);
-      }
-
-      @Override
-      protected void paintComponent(Graphics graphics, NetModel copy) {
-        NetLayer netLayer = copy.netLayer();
-        Tensor pred = TensorMap.of(netLayer::forward, trainingData.xdata());
-        Tensor array = Partition.of(pred, 2);
-        List<Rectangle> rectangles = rectangles(1);
-        Show show = new Show();
-        show.add(ArrayPlot.of(array));
-        show.render_autoIndent(graphics, rectangles.get(0));
-      }
-    }
-  }
-
-  // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
+  public final OptLinearChain optLinearChain = new OptLinearChain();
 
   @Override
-  protected NetTrainComponentSupplier supplier() {
-    return supplier;
+  public NetTrainComponent supplier_get() {
+    return new InnerComponent();
+  }
+
+  public static Scalar xor(Tensor xy) {
+    return Mod.function(2).apply(Total.ofVector(xy));
+  }
+
+  class InnerComponent extends NetTrainComponent {
+    final TrainingData trainingData;
+
+    public InnerComponent() {
+      super(seed);
+      Tensor X = Tuples.of(Range.of(0, 2), 2);
+      Tensor Y = TensorMap.of(XorDemo::xor, X);
+      trainingData = new TrainingData(X, Y);
+    }
+
+    @Override
+    public NetModelData createNetModelData() {
+      NetModel netModel = NetModels.logits(optLinearChain.create(2, 1), SingletonLayer.VectorToScalar);
+      return new NetModelData(netModel, () -> trainingData);
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics, NetModel copy) {
+      NetLayer netLayer = copy.netLayer();
+      Tensor pred = TensorMap.of(netLayer::forward, trainingData.xdata());
+      Tensor array = Partition.of(pred, 2);
+      List<Rectangle> rectangles = rectangles(1);
+      Show show = new Show();
+      show.add(ArrayPlot.of(array));
+      show.render_autoIndent(graphics, rectangles.get(0));
+    }
   }
 
   static void main() {
