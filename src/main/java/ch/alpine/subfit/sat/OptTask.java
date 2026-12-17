@@ -14,16 +14,16 @@ class OptTask implements TrainingDataCreator {
   public Integer v = 9;
   public Integer length = 8;
 
-  @Override
-  public TrainingData createTrainingData(RandomGenerator randomGenerator) {
-    return attentionTask.next(length, v, randomGenerator, samples);
-  }
-
   public int queryIndex() {
     return attentionTask.queryIndex(length);
   }
 
   public int numClasses() {
     return attentionTask.numClasses(length, v);
+  }
+
+  @Override
+  public TrainingData createTrainingData(RandomGenerator randomGenerator) {
+    return attentionTask.next(length, v, randomGenerator, samples);
   }
 }

@@ -43,8 +43,8 @@ class GRUWordsDemo extends BaseNetDemo implements TrainingDataCreator {
   };
 
   class InnerComponent extends AttentionTrainComponent {
-    public InnerComponent(TrainingDataCreator tdc) {
-      super(seed, tdc);
+    public InnerComponent(TrainingDataCreator trainingDataCreator) {
+      super(seed, trainingDataCreator);
     }
 
     @Override
