@@ -48,8 +48,93 @@ import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class Interp2Demo extends BaseNetDemo {
+  @ReflectionMarker
+  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
+    private static final Clip DOMAIN = Clips.absoluteOne();
+    public Integer variability = 5;
+    public Integer samples = 50;
+    public Integer numFreq = 40;
+    public Scalar sigma = RealScalar.of(10);
+    public final OptLinearChain optLinearChain = new OptLinearChain();
+    public Integer plotPoints = 20;
+
+    @Override
+    public NetTrainComponent get() {
+      return new InnerComponent();
+    }
+
+    class InnerComponent extends NetTrainComponent {
+      final TensorUnaryOperator truth;
+      final TrainingData trainingData;
+      private final Cache<Dimension, BufferedImage> cache = Cache.of(this::compute, 1);
+
+      BufferedImage compute(Dimension dimension) {
+        CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
+        Clip clip = Clips.operator(RealScalar.of(1.05)::multiply).apply(DOMAIN);
+        CoordinateBoundingBox ext = CoordinateBoundingBox.of(clip, clip);
+        ColorDataGradients cdg = ColorDataGradients.COPPER;
+        Show show = new Show("function");
+        ScalarBinaryOperator sbo = (x, y) -> (Scalar) truth.apply(Tensors.of(x, y));
+        DensityPlot densityPlot = DensityPlot.of(sbo, ext, cdg);
+        densityPlot.set(PlotOption.SEQUENTIAL, true);
+        densityPlot.setPlotPoints(plotPoints);
+        show.add(densityPlot);
+        show.add(ListPlot.of(trainingData.xdata()));
+        show.add(PolygonPlot.of(cbb));
+        return new Rasterize(show, dimension).image();
+      }
+
+      public InnerComponent() {
+        super(seed);
+        Tensor disY = RandomVariate.of(NormalDistribution.standard(), randomGenerator, variability, variability);
+        Interpolation interpolation = BSplineInterpolation.of(3, disY);
+        ScalarUnaryOperator lin = LinearInterpolation.of(Clips.positive(variability - 1));
+        Tensor xdata = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples, 2);
+        truth = xy -> interpolation.get(xy.maps(s -> lin.apply(DOMAIN.rescale(s))));
+        Tensor ydata = TensorMap.of(truth, xdata);
+        trainingData = new TrainingData(xdata, ydata);
+      }
+
+      @Override
+      public NetModelData createNetModelData() {
+        FourierLayer fourierLayer = new FourierLayer(2, numFreq, sigma);
+        NetLayer netLayer = NetChain.join(fourierLayer, optLinearChain.create(2 * numFreq, 1), SingletonLayer.VectorToScalar);
+        return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), () -> trainingData);
+      }
+
+      @Override
+      protected void paintComponent(Graphics graphics, NetModel netModel) {
+        NetLayer netLayer = netModel.netLayer();
+        CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
+        Clip clip = Clips.operator(RealScalar.of(1.05)::multiply).apply(DOMAIN);
+        CoordinateBoundingBox ext = CoordinateBoundingBox.of(clip, clip);
+        List<Rectangle> list = rectangles(2);
+        ColorDataGradients cdg = ColorDataGradients.COPPER;
+        {
+          Rectangle rectangle = list.get(0);
+          BufferedImage bufferedImage = cache.apply(rectangle.getSize());
+          graphics.drawImage(bufferedImage, rectangle.x, rectangle.y, null);
+        }
+        {
+          Show show = new Show("error");
+          ScalarBinaryOperator sbo = (x, y) -> {
+            Tensor p = Tensor.wrap(List.of(x, y));
+            return (Scalar) netLayer.forward(p).subtract(truth.apply(p));
+          };
+          DensityPlot densityPlot = DensityPlot.of(sbo, ext, cdg);
+          densityPlot.set(PlotOption.SEQUENTIAL, true);
+          densityPlot.setPlotPoints(plotPoints);
+          show.add(densityPlot);
+          show.add(ListPlot.of(trainingData.xdata()));
+          show.add(PolygonPlot.of(cbb));
+          show.render_autoIndent(graphics, list.get(1));
+        }
+      };
+    }
+  }
+
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new Interp2Component();
+  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -58,90 +143,5 @@ class Interp2Demo extends BaseNetDemo {
 
   static void main() {
     new Interp2Demo().runStandalone();
-  }
-}
-
-@ReflectionMarker
-class Interp2Component extends NetTrainComponentSupplier {
-  private static final Clip DOMAIN = Clips.absoluteOne();
-  public Integer variability = 5;
-  public Integer samples = 50;
-  public Integer numFreq = 40;
-  public Scalar sigma = RealScalar.of(10);
-  public final OptLinearChain optLinearChain = new OptLinearChain();
-  public Integer plotPoints = 20;
-
-  @Override
-  public NetTrainComponent get() {
-    return new InnerComponent();
-  }
-
-  class InnerComponent extends NetTrainComponent {
-    final TensorUnaryOperator truth;
-    final TrainingData trainingData;
-    private final Cache<Dimension, BufferedImage> cache = Cache.of(this::compute, 1);
-
-    BufferedImage compute(Dimension dimension) {
-      CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
-      Clip clip = Clips.operator(RealScalar.of(1.05)::multiply).apply(DOMAIN);
-      CoordinateBoundingBox ext = CoordinateBoundingBox.of(clip, clip);
-      ColorDataGradients cdg = ColorDataGradients.COPPER;
-      Show show = new Show("function");
-      ScalarBinaryOperator sbo = (x, y) -> (Scalar) truth.apply(Tensors.of(x, y));
-      DensityPlot densityPlot = DensityPlot.of(sbo, ext, cdg);
-      densityPlot.set(PlotOption.SEQUENTIAL, true);
-      densityPlot.setPlotPoints(plotPoints);
-      show.add(densityPlot);
-      show.add(ListPlot.of(trainingData.xdata()));
-      show.add(PolygonPlot.of(cbb));
-      return new Rasterize(show, dimension).image();
-    }
-
-    public InnerComponent() {
-      super(seed);
-      Tensor disY = RandomVariate.of(NormalDistribution.standard(), randomGenerator, variability, variability);
-      Interpolation interpolation = BSplineInterpolation.of(3, disY);
-      ScalarUnaryOperator lin = LinearInterpolation.of(Clips.positive(variability - 1));
-      Tensor xdata = RandomVariate.of(UniformDistribution.of(DOMAIN), randomGenerator, samples, 2);
-      truth = xy -> interpolation.get(xy.maps(s -> lin.apply(DOMAIN.rescale(s))));
-      Tensor ydata = TensorMap.of(truth, xdata);
-      trainingData = new TrainingData(xdata, ydata);
-    }
-
-    @Override
-    public NetModelData createNetModelData() {
-      FourierLayer fourierLayer = new FourierLayer(2, numFreq, sigma);
-      NetLayer netLayer = NetChain.join(fourierLayer, optLinearChain.create(2 * numFreq, 1), SingletonLayer.VectorToScalar);
-      return new NetModelData(new NetModel(netLayer, SquaredErrorLoss.INSTANCE), () -> trainingData);
-    }
-
-    @Override
-    protected void paintComponent(Graphics graphics, NetModel netModel) {
-      NetLayer netLayer = netModel.netLayer();
-      CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
-      Clip clip = Clips.operator(RealScalar.of(1.05)::multiply).apply(DOMAIN);
-      CoordinateBoundingBox ext = CoordinateBoundingBox.of(clip, clip);
-      List<Rectangle> list = rectangles(2);
-      ColorDataGradients cdg = ColorDataGradients.COPPER;
-      {
-        Rectangle rectangle = list.get(0);
-        BufferedImage bufferedImage = cache.apply(rectangle.getSize());
-        graphics.drawImage(bufferedImage, rectangle.x, rectangle.y, null);
-      }
-      {
-        Show show = new Show("error");
-        ScalarBinaryOperator sbo = (x, y) -> {
-          Tensor p = Tensor.wrap(List.of(x, y));
-          return (Scalar) netLayer.forward(p).subtract(truth.apply(p));
-        };
-        DensityPlot densityPlot = DensityPlot.of(sbo, ext, cdg);
-        densityPlot.set(PlotOption.SEQUENTIAL, true);
-        densityPlot.setPlotPoints(plotPoints);
-        show.add(densityPlot);
-        show.add(ListPlot.of(trainingData.xdata()));
-        show.add(PolygonPlot.of(cbb));
-        show.render_autoIndent(graphics, list.get(1));
-      }
-    };
   }
 }

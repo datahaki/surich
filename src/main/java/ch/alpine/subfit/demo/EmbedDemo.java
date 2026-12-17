@@ -29,16 +29,62 @@ import ch.alpine.tensor.alg.PadRight;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.Tuples;
 import ch.alpine.tensor.num.Boole;
-import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Ceiling;
-import ch.alpine.tensor.sca.Clip;
-import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.pow.Sqrt;
 
 @ReflectionMarker
 class EmbedDemo extends BaseNetDemo {
+  @ReflectionMarker
+  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
+    public Integer S = 3;
+    public Integer V = 4;
+    public Integer D = 8;
+    public ElementwiseLayers between = ElementwiseLayers.RELU;
+
+    @Override
+    public NetTrainComponent get() {
+      return new InnerComponent();
+    }
+
+    class InnerComponent extends NetTrainComponent {
+      final TrainingData trainingData;
+
+      public InnerComponent() {
+        super(0);
+        Tensor xdata = Tuples.of(Range.of(0, V), S);
+        Tensor ydata = Tensor.of(xdata.stream().map(OrderedQ::of).map(Boole::of));
+        // assignment of random labels to points
+        trainingData = new TrainingData(xdata, ydata);
+      }
+
+      @Override
+      public NetModelData createNetModelData() {
+        NetModel netModel = NetModels.logits( //
+            new VectorEmbeddingLayer(V, D), //
+            new Flatten1Layer(), //
+            NetChains.linear(between, S * D, 16, 8, 1), //
+            SingletonLayer.VectorToScalar);
+        return new NetModelData(netModel, () -> trainingData);
+      }
+
+      @Override
+      protected void paintComponent(Graphics graphics, NetModel netModel) {
+        NetLayer netLayer = netModel.netLayer();
+        List<Rectangle> list = rectangles(1);
+        Tensor error = netLayer.forwardBatch(trainingData.xdata()).subtract(trainingData.ydata());
+        int N = error.length();
+        int ceil = Ceiling.intValueExact(Sqrt.FUNCTION.apply(RealScalar.of(N)));
+        error = PadRight.zeros(ceil * ceil).apply(error);
+        Tensor matrix = ArrayReshape.of(error, ceil, ceil);
+        Show show = new Show("Error");
+        show.add(ArrayPlot.of(matrix));
+        show.render_autoIndent(graphics, list.get(0));
+      }
+    }
+  }
+
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new EmbedComponent();
+  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -47,56 +93,5 @@ class EmbedDemo extends BaseNetDemo {
 
   static void main() {
     new EmbedDemo().runStandalone();
-  }
-}
-
-@ReflectionMarker
-class EmbedComponent extends NetTrainComponentSupplier {
-  public static final Clip DOMAIN = Clips.absoluteOne();
-  public Integer S = 3;
-  public Integer V = 4;
-  public Integer D = 8;
-  public ElementwiseLayers between = ElementwiseLayers.RELU;
-
-  @Override
-  public NetTrainComponent get() {
-    return new InnerComponent();
-  }
-
-  class InnerComponent extends NetTrainComponent {
-    final CoordinateBoundingBox cbb = CoordinateBoundingBox.of(Clips.absolute(2), Clips.absolute(2));
-    final TrainingData trainingData;
-
-    public InnerComponent() {
-      super(0);
-      Tensor xdata = Tuples.of(Range.of(0, V), S);
-      Tensor ydata = Tensor.of(xdata.stream().map(OrderedQ::of).map(Boole::of));
-      // assignment of random labels to points
-      trainingData = new TrainingData(xdata, ydata);
-    }
-
-    @Override
-    public NetModelData createNetModelData() {
-      NetModel netModel = NetModels.logits( //
-          new VectorEmbeddingLayer(V, D), //
-          new Flatten1Layer(), //
-          NetChains.linear(between, S * D, 16, 8, 1), //
-          SingletonLayer.VectorToScalar);
-      return new NetModelData(netModel, () -> trainingData);
-    }
-
-    @Override
-    protected void paintComponent(Graphics graphics, NetModel netModel) {
-      NetLayer netLayer = netModel.netLayer();
-      List<Rectangle> list = rectangles(1);
-      Tensor error = netLayer.forwardBatch(trainingData.xdata()).subtract(trainingData.ydata());
-      int N = error.length();
-      int ceil = Ceiling.intValueExact(Sqrt.FUNCTION.apply(RealScalar.of(N)));
-      error = PadRight.zeros(ceil * ceil).apply(error);
-      Tensor matrix = ArrayReshape.of(error, ceil, ceil);
-      Show show = new Show("Error");
-      show.add(ArrayPlot.of(matrix));
-      show.render_autoIndent(graphics, list.get(0));
-    }
   }
 }

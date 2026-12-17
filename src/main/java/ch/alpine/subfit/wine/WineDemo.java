@@ -30,8 +30,55 @@ import ch.alpine.tensor.red.Mean;
  * to predict cultivar (category 0, 1, or 2) */
 @ReflectionMarker
 class WineDemo extends BaseNetDemo {
+  @ReflectionMarker
+  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
+    private final DatasetBuilder datasetBuilder = WineDataset.INSTANCE.builder;
+    public final OptLinearChain optLinearChain = new OptLinearChain();
+
+    @Override
+    public NetTrainComponent get() {
+      return new InnerComponent();
+    }
+
+    class InnerComponent extends NetTrainComponent {
+      final TrainingData trainingData;
+
+      public InnerComponent() {
+        super(seed);
+        // assignment of random labels to points
+        trainingData = new TrainingData( //
+            datasetBuilder.extractRange(1, datasetBuilder.columns()), //
+            datasetBuilder.single(WineDataset.CULTIVAR_INDEX)); // cultivar 0,1,2
+      }
+
+      @Override
+      public NetModelData createNetModelData() {
+        int d_in = datasetBuilder.columns() - 1;
+        int d_out = datasetBuilder.distinctCount(0);
+        NetModel netModel = //
+            NetModels.softmax_argMax(optLinearChain.create(d_in, d_out));
+        return new NetModelData(netModel, () -> trainingData);
+      }
+
+      @Override
+      protected void paintComponent(Graphics graphics, NetModel netModel) {
+        NetLayer netLayer = netModel.netLayer();
+        List<Rectangle> list = rectangles(1);
+        Tensor xdata = trainingData.xdata();
+        Tensor ydata = trainingData.ydata();
+        Tensor ypred = netLayer.forwardBatch(xdata);
+        Tensor x = Range.of(0, xdata.length());
+        Tensor y = Entrywise.neq().apply(ypred, ydata);
+        Tensor eperc = SI.PERCENT.unitConvert(Mean.ofVector(y)).maps(DecimalForm._1);
+        Show show = new Show("error " + eperc);
+        show.add(ListDiscretePlot.of(x, y));
+        show.render_autoIndent(graphics, list.get(0));
+      };
+    }
+  }
+
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new WineComponent();
+  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -40,52 +87,5 @@ class WineDemo extends BaseNetDemo {
 
   static void main() {
     new WineDemo().runStandalone();
-  }
-}
-
-@ReflectionMarker
-class WineComponent extends NetTrainComponentSupplier {
-  private final DatasetBuilder datasetBuilder = WineDataset.INSTANCE.builder;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
-
-  @Override
-  public NetTrainComponent get() {
-    return new InnerComponent();
-  }
-
-  class InnerComponent extends NetTrainComponent {
-    final TrainingData trainingData;
-
-    public InnerComponent() {
-      super(seed);
-      // assignment of random labels to points
-      trainingData = new TrainingData( //
-          datasetBuilder.extractRange(1, datasetBuilder.columns()), //
-          datasetBuilder.single(WineDataset.CULTIVAR_INDEX)); // cultivar 0,1,2
-    }
-
-    @Override
-    public NetModelData createNetModelData() {
-      int d_in = datasetBuilder.columns() - 1;
-      int d_out = datasetBuilder.distinctCount(0);
-      NetModel netModel = //
-          NetModels.softmax_argMax(optLinearChain.create(d_in, d_out));
-      return new NetModelData(netModel, () -> trainingData);
-    }
-
-    @Override
-    protected void paintComponent(Graphics graphics, NetModel netModel) {
-      NetLayer netLayer = netModel.netLayer();
-      List<Rectangle> list = rectangles(1);
-      Tensor xdata = trainingData.xdata();
-      Tensor ydata = trainingData.ydata();
-      Tensor ypred = netLayer.forwardBatch(xdata);
-      Tensor x = Range.of(0, xdata.length());
-      Tensor y = Entrywise.neq().apply(ypred, ydata);
-      Tensor eperc = SI.PERCENT.unitConvert(Mean.ofVector(y)).maps(DecimalForm._1);
-      Show show = new Show("error " + eperc);
-      show.add(ListDiscretePlot.of(x, y));
-      show.render_autoIndent(graphics, list.get(0));
-    };
   }
 }

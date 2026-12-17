@@ -37,8 +37,63 @@ import ch.alpine.tensor.sca.Clips;
 
 @ReflectionMarker
 class ClassifyDemo extends BaseNetDemo {
+  @ReflectionMarker
+  private static class InnerComponentSupplier extends NetTrainComponentSupplier {
+    public static final Clip DOMAIN = Clips.absoluteOne();
+    public Integer samples = 30;
+    public Integer labels = 3;
+    public final OptLinearChain optLinearChain = new OptLinearChain();
+    public final OptColor optColor = new OptColor();
+
+    @Override
+    public NetTrainComponent get() {
+      return new InnerComponent();
+    }
+
+    class InnerComponent extends NetTrainComponent {
+      final CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
+      final TrainingData trainingData;
+
+      public InnerComponent() {
+        super(seed);
+        // assignment of random labels to points
+        trainingData = new TrainingData( //
+            RandomSample.of(new BoxRandomSample(cbb), randomGenerator, samples), //
+            RandomVariate.of(DiscreteUniformDistribution.forArray(labels), randomGenerator, samples));
+      }
+
+      @Override
+      public NetModelData createNetModelData() {
+        NetModel netModel = NetModels.softmax_argMax(optLinearChain.create(2, labels));
+        return new NetModelData(netModel, () -> trainingData);
+      }
+
+      @Override
+      protected void paintComponent(Graphics graphics, NetModel netModel) {
+        NetLayer netLayer = netModel.netLayer();
+        List<Rectangle> list = rectangles(1);
+        ForeAndBackPalettes foreAndBackPalettes = optColor.create();
+        Clip eval = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
+        CoordinateBoundingBox ext = CoordinateBoundingBox.of(eval, eval);
+        Show show = new Show();
+        show.add(DensityPlot.of((x, y) -> (Scalar) netLayer.forward(Tensors.of(x, y)), ext, foreAndBackPalettes.cdb()));
+        Tensor xdata = trainingData.xdata();
+        Tensor ydata = trainingData.ydata();
+        for (int k = 0; k < labels; ++k) {
+          Scalar label = RealScalar.of(k);
+          Tensor p0 = Tensor.of(IntStream.range(0, xdata.length()) //
+              .filter(i -> ydata.Get(i).equals(label)).mapToObj(xdata::get));
+          Showable showable = show.add(ListPlot.of(p0));
+          showable.setColor(foreAndBackPalettes.cdi().getColor(k));
+        }
+        show.add(PolygonPlot.of(cbb)).setAlpha(64);
+        show.render_autoIndent(graphics, list.get(0));
+      };
+    }
+  }
+
   // parameters of supplier are introduced to the gui
-  public final NetTrainComponentSupplier supplier = new ClassifyComponent();
+  public final NetTrainComponentSupplier supplier = new InnerComponentSupplier();
 
   @Override
   protected NetTrainComponentSupplier supplier() {
@@ -47,60 +102,5 @@ class ClassifyDemo extends BaseNetDemo {
 
   static void main() {
     new ClassifyDemo().runStandalone();
-  }
-}
-
-@ReflectionMarker
-class ClassifyComponent extends NetTrainComponentSupplier {
-  public static final Clip DOMAIN = Clips.absoluteOne();
-  public Integer samples = 30;
-  public Integer labels = 3;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
-  public final OptColor optColor = new OptColor();
-
-  @Override
-  public NetTrainComponent get() {
-    return new InnerComponent();
-  }
-
-  class InnerComponent extends NetTrainComponent {
-    final CoordinateBoundingBox cbb = CoordinateBoundingBox.of(DOMAIN, DOMAIN);
-    final TrainingData trainingData;
-
-    public InnerComponent() {
-      super(seed);
-      // assignment of random labels to points
-      trainingData = new TrainingData( //
-          RandomSample.of(new BoxRandomSample(cbb), randomGenerator, samples), //
-          RandomVariate.of(DiscreteUniformDistribution.forArray(labels), randomGenerator, samples));
-    }
-
-    @Override
-    public NetModelData createNetModelData() {
-      NetModel netModel = NetModels.softmax_argMax(optLinearChain.create(2, labels));
-      return new NetModelData(netModel, () -> trainingData);
-    }
-
-    @Override
-    protected void paintComponent(Graphics graphics, NetModel netModel) {
-      NetLayer netLayer = netModel.netLayer();
-      List<Rectangle> list = rectangles(1);
-      ForeAndBackPalettes foreAndBackPalettes = optColor.create();
-      Clip eval = Clips.operator(RealScalar.of(1.2)::multiply).apply(DOMAIN);
-      CoordinateBoundingBox ext = CoordinateBoundingBox.of(eval, eval);
-      Show show = new Show();
-      show.add(DensityPlot.of((x, y) -> (Scalar) netLayer.forward(Tensors.of(x, y)), ext, foreAndBackPalettes.cdb()));
-      Tensor xdata = trainingData.xdata();
-      Tensor ydata = trainingData.ydata();
-      for (int k = 0; k < labels; ++k) {
-        Scalar label = RealScalar.of(k);
-        Tensor p0 = Tensor.of(IntStream.range(0, xdata.length()) //
-            .filter(i -> ydata.Get(i).equals(label)).mapToObj(xdata::get));
-        Showable showable = show.add(ListPlot.of(p0));
-        showable.setColor(foreAndBackPalettes.cdi().getColor(k));
-      }
-      show.add(PolygonPlot.of(cbb)).setAlpha(64);
-      show.render_autoIndent(graphics, list.get(0));
-    };
   }
 }
