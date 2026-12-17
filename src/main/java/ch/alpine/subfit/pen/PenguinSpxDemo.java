@@ -37,7 +37,7 @@ import ch.alpine.tensor.nrm.Vector2Norm;
 @ReflectionMarker
 class PenguinSpxDemo extends BaseNetDemo {
   private final DatasetBuilder datasetBuilder = PenguinDataset.INSTANCE.builder;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(16, 8);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

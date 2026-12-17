@@ -39,7 +39,7 @@ import ch.alpine.tensor.red.Mean;
 @ReflectionMarker
 class PenguinSpeciesDemo extends BaseNetDemo {
   private final DatasetBuilder datasetBuilder = PenguinDataset.INSTANCE.builder;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(7);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

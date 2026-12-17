@@ -40,7 +40,7 @@ class ImageApproxDemo extends BaseNetDemo {
   public GrayscaleImage imageName = GrayscaleImage.ma;
   public Integer samples = 60;
   public final OptFourier optFourier = new OptFourier();
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(80);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

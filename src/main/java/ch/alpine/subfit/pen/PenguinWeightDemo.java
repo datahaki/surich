@@ -39,7 +39,7 @@ import ch.alpine.tensor.sca.Abs;
 @ReflectionMarker
 class PenguinWeightDemo extends BaseNetDemo {
   private final DatasetBuilder datasetBuilder = PenguinDataset.INSTANCE.builder;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(16, 8);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

@@ -15,7 +15,7 @@ import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.lin.GRULayer;
 import ch.alpine.subnet.lay.lin.LinearLayer;
-import ch.alpine.subnet.lay.red.ExtractLayer;
+import ch.alpine.subnet.lay.red.Extract0Layer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.mod.NetModels;
 import ch.alpine.subnet.reg.NetRegularizations;
@@ -54,7 +54,7 @@ class GRUWordsDemo extends BaseNetDemo implements TrainingDataCreator {
       NetLayer netLayer = NetChain.join( //
           new UnitVectorLayer(v), //
           new GRULayer(v, d_hidden), //
-          new ExtractLayer(length - 1), //
+          new Extract0Layer(length - 1), //
           DropoutLayer.of(dropout_p), //
           linearLayer);
       NetModel netModel = NetModels.softmax_argMax(netLayer);

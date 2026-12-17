@@ -17,7 +17,7 @@ import ch.alpine.subnet.lay.att.SelfAttentionLayer;
 import ch.alpine.subnet.lay.cnv.Convolution1DLayer;
 import ch.alpine.subnet.lay.emb.UnitVectorLayer;
 import ch.alpine.subnet.lay.lin.GRULayer;
-import ch.alpine.subnet.lay.red.ExtractLayer;
+import ch.alpine.subnet.lay.red.Extract0Layer;
 import ch.alpine.subnet.lay.red.MaxPoolingLayer;
 import ch.alpine.subnet.lay.red.MeanPoolingLayer;
 import ch.alpine.subnet.mod.NetModel;
@@ -41,7 +41,7 @@ class AttentionDemo extends BaseNetDemo {
     Extract {
       @Override
       NetLayer layer(int queryIndex) {
-        return new ExtractLayer(queryIndex);
+        return new Extract0Layer(queryIndex);
       }
     },
     Mean {
@@ -70,7 +70,7 @@ class AttentionDemo extends BaseNetDemo {
   public Boolean rope = true;
   public Boolean causal = false;
   public Scalar l2 = RealScalar.of(0.001);
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(24);
   public final OptTask optTask = new OptTask();
 
   @Override
