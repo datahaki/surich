@@ -89,7 +89,7 @@ class SwiGLUInterp1Demo extends BaseNetDemo {
   public SwiGluFunc swiGluFunc = SwiGluFunc.X2_COS;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

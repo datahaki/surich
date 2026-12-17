@@ -52,7 +52,7 @@ class Conv1Demo extends BaseNetDemo {
   public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

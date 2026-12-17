@@ -34,7 +34,7 @@ class BaseNetDemoTest {
   private static void acceptBatch(InstanceRecord<BaseNetDemo> instanceRecord) {
     BaseNetDemo baseNetDemo = instanceRecord.supplier().get();
     for (NetOptimizers netOptimizers : NetOptimizers.values()) {
-      NetTrainComponent netTrainComponent = baseNetDemo.supplier_get();
+      NetTrainComponent netTrainComponent = baseNetDemo.createNetTrainComponent();
       netTrainComponent.setSize(200, 200);
       OptParam optParam = baseNetDemo.optParam;
       optParam.netOptimizers = netOptimizers;
@@ -61,7 +61,7 @@ class BaseNetDemoTest {
   private static void acceptSingle(InstanceRecord<BaseNetDemo> instanceRecord) {
     BaseNetDemo baseNetDemo = instanceRecord.supplier().get();
     for (NetOptimizers netOptimizers : NetOptimizers.values()) {
-      NetTrainComponent netTrainComponent = baseNetDemo.supplier_get();
+      NetTrainComponent netTrainComponent = baseNetDemo.createNetTrainComponent();
       netTrainComponent.setSize(200, 200);
       OptParam optParam = baseNetDemo.optParam;
       optParam.netOptimizers = netOptimizers;
@@ -107,7 +107,7 @@ class BaseNetDemoTest {
 
   private static void acceptForwardConsistency(InstanceRecord<BaseNetDemo> instanceRecord) {
     BaseNetDemo baseNetDemo = instanceRecord.supplier().get();
-    NetTrainComponent netTrainComponent = baseNetDemo.supplier_get();
+    NetTrainComponent netTrainComponent = baseNetDemo.createNetTrainComponent();
     netTrainComponent.setSize(200, 200);
     NetModelData netTrainDataBatch = netTrainComponent.createNetModelData();
     NetModel netModel = netTrainDataBatch.netModel();

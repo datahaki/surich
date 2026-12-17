@@ -56,7 +56,7 @@ class Interp2Demo extends BaseNetDemo {
   public Integer plotPoints = 20;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

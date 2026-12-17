@@ -43,7 +43,7 @@ class ImageApproxDemo extends BaseNetDemo {
   public final OptLinearChain optLinearChain = new OptLinearChain();
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

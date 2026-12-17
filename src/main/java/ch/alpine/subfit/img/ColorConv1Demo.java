@@ -51,7 +51,7 @@ class ColorConv1Demo extends BaseNetDemo {
   public Boolean clip_xFF = false;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

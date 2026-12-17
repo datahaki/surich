@@ -17,21 +17,21 @@ import ch.alpine.bridge.util.Fuse;
 @ReflectionMarker
 public abstract class BaseNetDemo implements ManipulateProvider {
   private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+  private NetTrainComponent netTrainComponent;
   // ---
   public transient Fuse retrain = Fuse.init();
+  public Integer seed = 0;
   public Integer batch_size = 20;
   @FieldInitCollapsed
   public final OptParam optParam = new OptParam();
-  public Integer seed = 0;
-  private NetTrainComponent netTrainComponent;
 
-  protected abstract NetTrainComponent supplier_get();
+  protected abstract NetTrainComponent createNetTrainComponent();
 
   @Override
   public final Container getContainer() {
     if (retrain.getAndClear()) {
       if (Objects.isNull(netTrainComponent) || !netTrainComponent.isRunning()) {
-        netTrainComponent = supplier_get();
+        netTrainComponent = createNetTrainComponent();
         executorService.submit(() -> {
           try {
             netTrainComponent.runAsBatches(optParam, batch_size);

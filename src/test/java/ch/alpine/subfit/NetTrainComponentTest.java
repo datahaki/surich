@@ -23,7 +23,7 @@ class NetTrainComponentTest {
 
   private static void accept(InstanceRecord<BaseNetDemo> instanceRecord) {
     BaseNetDemo baseNetDemo = instanceRecord.supplier().get();
-    NetTrainComponent netTrainComponent = baseNetDemo.supplier_get();
+    NetTrainComponent netTrainComponent = baseNetDemo.createNetTrainComponent();
     netTrainComponent.setSize(200, 200);
     NetModelData netTrainDataBatch = netTrainComponent.createNetModelData();
     NetModel netModel = netTrainDataBatch.netModel();

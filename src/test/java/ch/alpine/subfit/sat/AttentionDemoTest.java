@@ -30,7 +30,7 @@ class AttentionDemoTest {
     attentionDemo.optTask.samples = 1000;
     attentionDemo.optTask.length = 6;
     attentionDemo.optTask.v = 4;
-    NetTrainComponent netTrainComponent = attentionDemo.supplier_get();
+    NetTrainComponent netTrainComponent = attentionDemo.createNetTrainComponent();
     NetModelData netModelData = netTrainComponent.createNetModelData();
     OptParam optParam = attentionDemo.optParam;
     NetTrain netTrain = new NetTrain(netModelData.netModel(), optParam.create());

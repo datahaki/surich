@@ -20,10 +20,14 @@ import ch.alpine.tensor.Tensors;
 
 @ReflectionMarker
 public class OptLinearChain {
-  public Tensor lin_dims = Tensors.vector(8, 8);
+  public Tensor lin_dims = Tensors.empty();
   public Scalar l2 = RealScalar.of(1e-3);
   public ElementwiseLayers between = ElementwiseLayers.RELU;
   public Scalar dropout_p = RealScalar.ZERO;
+
+  public OptLinearChain(int... dims) {
+    lin_dims = Tensors.vectorInt(dims);
+  }
 
   public NetLayer create(int d_in, int d_out) {
     List<Integer> list = new ArrayList<>();

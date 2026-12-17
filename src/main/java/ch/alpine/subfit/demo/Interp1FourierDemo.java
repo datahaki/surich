@@ -44,7 +44,7 @@ class Interp1FourierDemo extends BaseNetDemo {
   public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

@@ -33,7 +33,7 @@ class WineQualityDemo extends BaseNetDemo {
   public Scalar sigma = RealScalar.ONE;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

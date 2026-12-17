@@ -65,14 +65,14 @@ class FeatureDemo extends BaseNetDemo {
   public Integer V = 4;
   public Integer D = 3;
   public Boolean oneHot = false;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(16, 8);
 
   private int d_emb() {
     return 1 + (oneHot ? V : D);
   }
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

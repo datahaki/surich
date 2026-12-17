@@ -39,11 +39,11 @@ class ClassifyDemo extends BaseNetDemo {
   public static final Clip DOMAIN = Clips.absoluteOne();
   public Integer samples = 30;
   public Integer labels = 3;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(16, 8);
   public final OptColor optColor = new OptColor();
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

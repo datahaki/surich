@@ -28,7 +28,7 @@ class Conv1SynthDemo extends BaseNetDemo {
   public Integer length = 6;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

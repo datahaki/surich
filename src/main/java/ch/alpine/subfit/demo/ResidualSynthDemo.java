@@ -31,7 +31,7 @@ class ResidualSynthDemo extends BaseNetDemo {
   public Scalar noise_sigma = RealScalar.of(0.0001);
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

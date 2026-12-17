@@ -26,7 +26,7 @@ class SwiGLUSynthDemo extends BaseNetDemo {
   public Integer dim2 = 2;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

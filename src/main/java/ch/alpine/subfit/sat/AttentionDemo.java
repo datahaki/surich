@@ -74,7 +74,7 @@ class AttentionDemo extends BaseNetDemo {
   public final OptTask optTask = new OptTask();
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

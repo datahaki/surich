@@ -39,7 +39,7 @@ class EmbedDemo extends BaseNetDemo {
   public ElementwiseLayers between = ElementwiseLayers.RELU;
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

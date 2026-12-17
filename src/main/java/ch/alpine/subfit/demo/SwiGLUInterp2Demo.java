@@ -45,7 +45,7 @@ class SwiGLUInterp2Demo extends BaseNetDemo {
   public Scalar l2 = RealScalar.of(0.001);
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

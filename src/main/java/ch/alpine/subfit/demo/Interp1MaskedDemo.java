@@ -52,7 +52,7 @@ class Interp1MaskedDemo extends BaseNetDemo {
   public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
-  public InnerComponent supplier_get() {
+  public InnerComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 

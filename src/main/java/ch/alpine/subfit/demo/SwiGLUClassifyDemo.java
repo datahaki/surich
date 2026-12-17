@@ -30,7 +30,7 @@ class SwiGLUClassifyDemo extends BaseNetDemo {
   public final OptLinearChain optLinear = new OptLinearChain();
 
   @Override
-  public NetTrainComponent supplier_get() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 
