@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.subfit.mus;
 
 import java.util.List;
@@ -14,6 +15,7 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.d.CategoricalDistribution;
+import ch.alpine.tensor.red.Total;
 
 @ReflectionMarker
 class PiecePartDataCreator implements TrainingDataCreator {
@@ -30,6 +32,7 @@ class PiecePartDataCreator implements TrainingDataCreator {
         .map(i -> Math.max(0, i)) //
         .mapToObj(RealScalar::of), //
         pieces.length());
+    IO.println("total="+Total.of(unscaledPdf));
     Distribution distribution = CategoricalDistribution.fromUnscaledPDF(unscaledPdf);
     Tensor xdata = Tensors.reserve(samples);
     Tensor ydata = Tensors.reserve(samples);

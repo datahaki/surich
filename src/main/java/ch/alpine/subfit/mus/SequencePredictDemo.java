@@ -1,5 +1,7 @@
+// code by jph
 package ch.alpine.subfit.mus;
 
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subfit.AttentionTrainComponent;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
@@ -17,6 +19,7 @@ import ch.alpine.subnet.reg.NetRegularizations;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 
+@ReflectionMarker
 class SequencePredictDemo extends BaseNetDemo {
   public Integer samples = 200;
   public Integer d_hidden = 16;
@@ -44,7 +47,7 @@ class SequencePredictDemo extends BaseNetDemo {
           new ExtractLayer(piecePartDataCreator.length - 1), //
           DropoutLayer.of(dropout_p), //
           linearLayer);
-      NetModel netModel = NetModels.softTarget(netLayer);
+      NetModel netModel = NetModels.logits(netLayer);
       return new NetModelData(netModel, this);
     }
   }

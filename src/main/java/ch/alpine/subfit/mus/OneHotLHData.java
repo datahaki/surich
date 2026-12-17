@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.subfit.mus;
 
 import java.nio.file.Files;
