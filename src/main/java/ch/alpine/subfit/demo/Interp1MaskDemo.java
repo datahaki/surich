@@ -17,14 +17,16 @@ import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.NetTrainComponentSupplier;
 import ch.alpine.subfit.OptLinearChain;
+import ch.alpine.subnet.lay.MaskedLayerV;
+import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
+import ch.alpine.subnet.lay.str.Flatten1Layer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
@@ -59,7 +61,7 @@ class Interp1MaskComponent extends NetTrainComponentSupplier {
   public Integer variability = 5;
   public Integer n = 10;
   public Integer samples = 30;
-  public Scalar p_keep = RealScalar.of(0.95);
+  public Scalar p_remove = RealScalar.of(0.05);
   public Integer index = 0;
   public final OptLinearChain optLinearChain = new OptLinearChain();
   public ErrorType errorType = ErrorType.SQUARED;
@@ -79,7 +81,7 @@ class Interp1MaskComponent extends NetTrainComponentSupplier {
 
     @Override
     public TrainingData get() {
-      Distribution distribution = BernoulliDistribution.of(p_keep);
+      Distribution distribution = BernoulliDistribution.of(p_remove);
       Tensor xdata = Tensors.reserve(samples);
       Tensor ydata = Tensors.reserve(samples);
       for (int c = 0; c < samples; ++c) {
@@ -90,8 +92,9 @@ class Interp1MaskComponent extends NetTrainComponentSupplier {
         Tensor xval = Subdivide.intermediate_increasing(DOMAIN, n);
         Tensor yval = xval.maps(truth);
         Tensor mask = RandomVariate.of(distribution, randomGenerator, n);
-        Tensor X1 = Times.of(yval, mask);
-        xdata.append(Join.of(X1, mask));
+        Tensor X1 = Times.of(yval, mask.maps(RealScalar.ONE::subtract));
+        Tensor xsam = Tensors.of(X1, mask);
+        xdata.append(xsam);
         ydata.append(yval);
       }
       return new TrainingData(xdata, ydata);
@@ -99,7 +102,10 @@ class Interp1MaskComponent extends NetTrainComponentSupplier {
 
     @Override
     public NetModelData createNetModelData() {
-      NetModel netModel = new NetModel(optLinearChain.create(n + n, n), errorType.lossFunction);
+      NetLayer ffn = optLinearChain.create(n + n, n);
+      NetLayer netLayer = NetChain.join(new Flatten1Layer(), ffn);
+      MaskedLayerV maskedLayer = new MaskedLayerV(netLayer);
+      NetModel netModel = new NetModel(maskedLayer, maskedLayer.lossFunction());
       return new NetModelData(netModel, this);
     }
 
@@ -107,15 +113,15 @@ class Interp1MaskComponent extends NetTrainComponentSupplier {
     protected void paintComponent(Graphics graphics, NetModel netModel) {
       NetLayer netLayer = netModel.netLayer();
       List<Rectangle> list = rectangles(1);
-      int i = Math.min(Math.max(0, index), samples);
+      int i = Math.floorMod(index, samples);
       Tensor X = validateData.xdata().get(i);
       Tensor T = validateData.ydata().get(i);
       Tensor Y = netLayer.forward(X);
       int n = Y.length();
       Tensor xval = Subdivide.intermediate_increasing(DOMAIN, n);
       Show show = new Show("interpolation");
-      show.add(ListPlot.of(xval, X.extract(0, n)));
-      show.add(ListDiscretePlot.of(xval, X.extract(n, n + n)));
+      show.add(ListPlot.of(xval, X.ref(0)));
+      show.add(ListDiscretePlot.of(xval, X.ref(1)));
       show.add(ListLinePlot.of(xval, Y));
       show.add(ListLinePlot.of(xval, T));
       show.render_autoIndent(graphics, list.get(0));

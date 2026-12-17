@@ -749,7 +749,7 @@ enum AttentionTask {
 
     @Override
     int queryIndex(int length) {
-      return length - 1;
+      return length - 2;
     }
 
     @Override

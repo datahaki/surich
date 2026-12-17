@@ -96,6 +96,9 @@ public abstract class NetTrainComponent extends JComponent implements NetTrainLi
         List<String> strings = NetModels.toString(copy);
         notes.stream().map(Object::toString).forEach(strings::add);
         {
+          strings.add(netTrain.netOptimizer().toString());
+        }
+        {
           Optional<Scalar> optional = netTrain.getEpochAverage();
           if (optional.isPresent()) {
             Scalar epochAvg = optional.orElseThrow();
