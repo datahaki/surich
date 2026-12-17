@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.subfit.sat;
+package ch.alpine.subfit;
 
 import java.util.random.RandomGenerator;
 

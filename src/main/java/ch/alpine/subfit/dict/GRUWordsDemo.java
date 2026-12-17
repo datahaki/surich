@@ -4,11 +4,11 @@ package ch.alpine.subfit.dict;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.subfit.AttentionTrainComponent;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
-import ch.alpine.subfit.sat.AttentionTrainComponent;
-import ch.alpine.subfit.sat.TrainingDataCreator;
+import ch.alpine.subfit.TrainingDataCreator;
 import ch.alpine.subnet.lay.DropoutLayer;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;

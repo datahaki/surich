@@ -4,6 +4,7 @@ package ch.alpine.subfit.sat;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.subfit.TrainingDataCreator;
 import ch.alpine.subnet.run.TrainingData;
 
 @ReflectionMarker

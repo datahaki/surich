@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.subfit.sat;
+package ch.alpine.subfit;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;
@@ -12,7 +12,6 @@ import ch.alpine.bridge.fig.GraphicsGrid;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.math.SI;
-import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.run.NetTrain;

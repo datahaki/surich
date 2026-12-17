@@ -798,6 +798,9 @@ enum AttentionTask {
         .orElse(-1);
   }
 
+  record TrainingEntry(Tensor x, Tensor y) {
+  }
+
   abstract TrainingEntry next(int length, int v, RandomGenerator randomGenerator);
 
   /** @param length

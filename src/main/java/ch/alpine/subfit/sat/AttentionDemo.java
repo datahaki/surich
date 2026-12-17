@@ -2,6 +2,7 @@
 package ch.alpine.subfit.sat;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.subfit.AttentionTrainComponent;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
