@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.subfit.demo;
+package ch.alpine.subfit.msk;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;
@@ -16,11 +16,10 @@ import ch.alpine.subfit.ErrorType;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
 import ch.alpine.subfit.OptLinearChain;
-import ch.alpine.subnet.lay.MaskedLayerV;
+import ch.alpine.subnet.lay.MaskedLayer;
 import ch.alpine.subnet.lay.NetChain;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.str.Flatten1Layer;
-import ch.alpine.subnet.los.SquaredErrorLoss;
 import ch.alpine.subnet.mod.NetModel;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
@@ -44,15 +43,15 @@ import ch.alpine.tensor.sca.Clips;
 class Interp1MaskedDemo extends BaseNetDemo {
   public static final Clip DOMAIN = Clips.absoluteOne();
   public Integer variability = 5;
-  public Integer n = 10;
-  public Integer samples = 30;
-  public Scalar p_remove = RealScalar.of(0.05);
+  public Integer n = 20;
+  public Integer samples = 200;
+  public Scalar p_remove = RealScalar.of(0.10);
   public Integer showIndex = 0;
-  public final OptLinearChain optLinearChain = new OptLinearChain();
+  public final OptLinearChain optLinearChain = new OptLinearChain(40);
   public ErrorType errorType = ErrorType.SQUARED;
 
   @Override
-  public InnerComponent createNetTrainComponent() {
+  public NetTrainComponent createNetTrainComponent() {
     return new InnerComponent();
   }
 
@@ -66,7 +65,6 @@ class Interp1MaskedDemo extends BaseNetDemo {
 
     @Override
     public TrainingData get() {
-      IO.println("HERE");
       Distribution distribution = BernoulliDistribution.of(p_remove);
       Tensor xdata = Tensors.reserve(samples);
       Tensor ydata = Tensors.reserve(samples);
@@ -90,7 +88,7 @@ class Interp1MaskedDemo extends BaseNetDemo {
     public NetModelData createNetModelData() {
       NetLayer ffn = optLinearChain.create(n + n, n);
       NetLayer netLayer = NetChain.join(new Flatten1Layer(), ffn);
-      MaskedLayerV maskedLayer = new MaskedLayerV(netLayer, SquaredErrorLoss.INSTANCE);
+      MaskedLayer maskedLayer = new MaskedLayer(netLayer, errorType.lossFunction);
       NetModel netModel = new NetModel(maskedLayer, maskedLayer.lossFunction());
       return new NetModelData(netModel, this);
     }
