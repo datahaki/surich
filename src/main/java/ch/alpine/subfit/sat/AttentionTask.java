@@ -12,6 +12,7 @@ import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -20,7 +21,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Insert;
 import ch.alpine.tensor.alg.Last;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.num.Boole;
 import ch.alpine.tensor.num.Cycles;
 import ch.alpine.tensor.num.RandomPermutation;

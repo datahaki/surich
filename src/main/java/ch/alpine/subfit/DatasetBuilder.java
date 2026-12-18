@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -14,7 +15,6 @@ import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Rescale;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.io.MatrixForm;
 import ch.alpine.tensor.io.StringTensor;
 import ch.alpine.tensor.mat.MatrixQ;

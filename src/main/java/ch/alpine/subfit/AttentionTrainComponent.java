@@ -24,7 +24,9 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorSum;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Last;
+import ch.alpine.tensor.alg.TensorRank;
 import ch.alpine.tensor.io.DecimalForm;
+import ch.alpine.tensor.io.MatrixForm;
 import ch.alpine.tensor.io.TableBuilder;
 import ch.alpine.tensor.red.KroneckerDelta;
 
@@ -55,8 +57,16 @@ public abstract class AttentionTrainComponent extends NetTrainComponent implemen
       Tensor ydata = validateData.ydata();
       List<String> text = new ArrayList<>();
       text.add("Training Data Examples:");
-      for (int c = 0; c < Math.min(EXAMPLES_SIZE, xdata.length()); ++c)
-        text.add(xdata.ref(c) + " \u2192 " + ydata.ref(c));
+      Tensor probe = xdata.ref(0);
+      boolean isRankLow = TensorRank.of(probe) <= 1;
+      if (isRankLow)
+        for (int c = 0; c < Math.min(EXAMPLES_SIZE, xdata.length()); ++c)
+          text.add(xdata.ref(c) + " \u2192 " + ydata.ref(c)); // left arrow
+      else {
+        MatrixForm.stream(probe).forEach(text::add);
+        text.add(" \u2193 "); // down arrow
+        text.add(ydata.ref(0).toString());
+      }
       Rectangle rectangle = list.get(0);
       rectangle.width *= 2;
       VerticalTextDrawer.draw(graphics, text, rectangle, 14);

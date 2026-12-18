@@ -4,7 +4,7 @@ package ch.alpine.surich.ch01.tic;
 
 import java.util.Arrays;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 class Statistics {
   final double[] data;

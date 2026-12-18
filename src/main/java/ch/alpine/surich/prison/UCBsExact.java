@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.function.Supplier;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.surich.ch02.Agent;
 import ch.alpine.surich.ch02.UCBAgent;
 import ch.alpine.tensor.Rational;
@@ -16,7 +17,6 @@ import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Rescale;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.col.ColorDataGradients;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.img.Raster;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.MathematicaFormat;

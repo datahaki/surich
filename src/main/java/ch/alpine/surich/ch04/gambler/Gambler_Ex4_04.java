@@ -5,6 +5,7 @@ package ch.alpine.surich.ch04.gambler;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.subare.alg.ValueIteration;
 import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.PolicyBase;
@@ -12,7 +13,6 @@ import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Last;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 enum Gambler_Ex4_04 {

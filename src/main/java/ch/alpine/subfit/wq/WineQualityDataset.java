@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.subfit.wq;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.subfit.DatasetBuilder;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.Import;
 
 enum WineQualityDataset {

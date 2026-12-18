@@ -15,7 +15,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.d.CategoricalDistribution;
-import ch.alpine.tensor.red.Total;
 
 @ReflectionMarker
 class SequencesDataCreator implements TrainingDataCreator {
@@ -27,13 +26,7 @@ class SequencesDataCreator implements TrainingDataCreator {
   public TrainingData createTrainingData(RandomGenerator randomGenerator) {
     Tensor pieces = sequencesData.pieces();
     int needed = length + 1;
-    Tensor unscaledPdf = Tensor.of(pieces.stream() //
-        .mapToInt(Tensor::length) //
-        .map(i -> i - needed) //
-        .map(i -> Math.max(0, i)) //
-        .mapToObj(RealScalar::of), //
-        pieces.length());
-    IO.println("total=" + Total.of(unscaledPdf));
+    Tensor unscaledPdf = unscaledPdf();
     Distribution distribution = CategoricalDistribution.fromUnscaledPDF(unscaledPdf);
     Tensor xdata = Tensors.reserve(samples);
     Tensor ydata = Tensors.reserve(samples);
@@ -48,5 +41,17 @@ class SequencesDataCreator implements TrainingDataCreator {
       ydata.append(y);
     }
     return new TrainingData(xdata, ydata);
+  }
+  
+  Tensor unscaledPdf() {
+    Tensor pieces = sequencesData.pieces();
+    int needed = length + 1;
+    return Tensor.of(pieces.stream() //
+        .mapToInt(Tensor::length) //
+        .map(i -> i - needed) //
+        .map(i -> Math.max(0, i)) //
+        .mapToObj(RealScalar::of), //
+        pieces.length());
+    
   }
 }

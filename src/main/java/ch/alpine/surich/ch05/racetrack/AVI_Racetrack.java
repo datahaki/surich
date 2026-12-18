@@ -1,11 +1,11 @@
 // code by jph
 package ch.alpine.surich.ch05.racetrack;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.red.Tally;

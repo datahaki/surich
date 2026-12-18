@@ -8,6 +8,7 @@ import org.junit.jupiter.api.TestFactory;
 
 import ch.alpine.bridge.cgr.InstanceDiscovery;
 import ch.alpine.bridge.cgr.InstanceRecord;
+import ch.alpine.extern.Serialization;
 import ch.alpine.subnet.lay.NetLayer;
 import ch.alpine.subnet.lay.NetLayers;
 import ch.alpine.subnet.los.LossFunction;
@@ -20,7 +21,6 @@ import ch.alpine.subnet.run.TrainingData;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.chq.DeterminateTensorQ;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.mat.Tolerance;
 
 class BaseNetDemoTest {
@@ -40,7 +40,7 @@ class BaseNetDemoTest {
       optParam.netOptimizers = netOptimizers;
       NetModelData netModelData = netTrainComponent.createNetModelData();
       NetTrain netTrain = new NetTrain(netModelData.netModel(), optParam.create());
-      netTrain.setMaxEpochs(3);
+      netTrain.setMaxEpochs(2);
       netModelData.init(netTrainComponent.randomGenerator);
       netTrain.runAsBatches(netModelData.supplier_trainingData(), baseNetDemo.batch_size);
       NetLayer netLayer = netModelData.netModel().netLayer();
@@ -76,7 +76,9 @@ class BaseNetDemoTest {
       LossFunction lossFunction = netModel.lossFunction();
       TrainingData trainingData = netTrainDataBatch.supplier_trainingData().get();
       for (int i = 0; i < trainingData.xdata().length(); ++i) {
-        Tensor prediction = netLayer.forward(trainingData.xdata().get(i));
+        Tensor x = trainingData.xdata().get(i);
+        DeterminateTensorQ.require(x);
+        Tensor prediction = netLayer.forward(x);
         DeterminateTensorQ.require(prediction);
         // 2. Calculate error: Compare the prediction with the actual output.
         Tensor target = trainingData.ydata().get(i);

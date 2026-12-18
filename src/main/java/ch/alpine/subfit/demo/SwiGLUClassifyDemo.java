@@ -27,7 +27,7 @@ import ch.alpine.tensor.pdf.c.UniformDistribution;
 @ReflectionMarker
 class SwiGLUClassifyDemo extends BaseNetDemo {
   public Integer samples = 30;
-  public final OptLinearChain optLinear = new OptLinearChain();
+  public final OptLinearChain optLinear = new OptLinearChain(20);
 
   @Override
   public NetTrainComponent createNetTrainComponent() {

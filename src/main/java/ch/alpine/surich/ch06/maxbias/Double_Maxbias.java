@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.surich.ch06.maxbias;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.epi.EpisodeInterface;
 import ch.alpine.subare.pol.EGreedyPolicy;
@@ -19,7 +20,6 @@ import ch.alpine.subare.util.LinearExplorationRate;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 /** Double Sarsa for maximization bias */

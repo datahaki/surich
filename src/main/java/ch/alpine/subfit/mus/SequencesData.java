@@ -7,7 +7,6 @@ import java.util.List;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Import;
 
 enum SequencesData {
@@ -20,10 +19,9 @@ enum SequencesData {
   public final int v;
 
   SequencesData(String title) {
-    Path PATH = HomeDirectory.Database.resolve("Sequences", title);
     int dim = -1;
     try {
-      List<Path> list = Files.list(PATH).toList();
+      List<Path> list = Files.list(StaticHelper.SEQUENCES.resolve(title)).toList();
       for (Path file : list)
         pieces.append(Import.of(file));
       dim = Tensors.nonEmpty(pieces) ? pieces.ref(0).ref(0).length() : -1;

@@ -4,11 +4,11 @@ package ch.alpine.surich.prison;
 import java.util.List;
 import java.util.function.Supplier;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.surich.ch02.Agent;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Chop;
 

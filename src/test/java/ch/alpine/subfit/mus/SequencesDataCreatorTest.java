@@ -8,17 +8,21 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import ch.alpine.subnet.run.TrainingData;
+import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
+import ch.alpine.tensor.chq.ExactTensorQ;
 import ch.alpine.tensor.io.MatrixForm;
 
 class SequencesDataCreatorTest {
   @ParameterizedTest
   @EnumSource
   void test(SequencesData sequencesData) {
-    SequencesDataCreator piecePartDataCreator = new SequencesDataCreator();
-    piecePartDataCreator.sequencesData = sequencesData;
-    TrainingData trainingData = piecePartDataCreator.createTrainingData(new Random());
+    SequencesDataCreator sequencesDataCreator = new SequencesDataCreator();
+    Tensor unscaledPdf = sequencesDataCreator.unscaledPdf();
+    ExactTensorQ.require(unscaledPdf);
+    sequencesDataCreator.sequencesData = sequencesData;
+    TrainingData trainingData = sequencesDataCreator.createTrainingData(new Random());
     List<Integer> xdims = Dimensions.of(trainingData.xdata());
     IO.println(xdims);
     List<Integer> ydims = Dimensions.of(trainingData.ydata());

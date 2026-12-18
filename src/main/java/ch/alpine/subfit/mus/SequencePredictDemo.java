@@ -31,7 +31,9 @@ class SequencePredictDemo extends BaseNetDemo {
 
   enum Mode {
     GRU,
-    CNV_GRU,;
+    CNV_GRU,
+    //
+    ;
   }
 
   public Mode mode = Mode.GRU;

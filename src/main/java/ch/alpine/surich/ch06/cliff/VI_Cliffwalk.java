@@ -2,6 +2,7 @@
 // inspired by Shangtong Zhang
 package ch.alpine.surich.ch06.cliff;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.subare.alg.ValueIteration;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.epi.EpisodeInterface;
@@ -15,7 +16,6 @@ import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.surich.util.gfx.StateRasters;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.sca.Chop;
 

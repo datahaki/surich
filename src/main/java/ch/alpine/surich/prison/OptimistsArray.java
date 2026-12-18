@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.surich.ch02.Agent;
 import ch.alpine.surich.ch02.OptimistAgent;
 import ch.alpine.tensor.Rational;
@@ -18,7 +19,6 @@ import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.col.ColorDataGradients;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.sca.N;
 

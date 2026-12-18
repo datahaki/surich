@@ -10,6 +10,7 @@ import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.io.ani.ImageIconRecorder;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
@@ -19,7 +20,6 @@ import ch.alpine.subare.util.Infoline;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.surich.util.gfx.StateActionRasters;
-import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Export;
 
 /** action value iteration for cliff walk */

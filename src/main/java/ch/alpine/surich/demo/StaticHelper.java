@@ -14,9 +14,9 @@ import ch.alpine.bridge.fig.Rasterize;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.plt.ListPlot;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.subare.analysis.DiscreteModelErrorAnalysis;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.HomeDirectory;
 
 enum StaticHelper {
   ;

@@ -15,7 +15,7 @@ import javax.swing.JViewport;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.tensor.ext.Cache;
+import ch.alpine.extern.Cache;
 
 @ReflectionMarker
 class TextCorpusDemo implements ManipulateProvider {
