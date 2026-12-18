@@ -28,6 +28,22 @@ public class OptConv1DChain {
     hidden = Tensors.vectorInt(dims);
   }
 
+  public NetLayer create(int d_in, int d_out) {
+    List<NetLayer> list = new ArrayList<>();
+    int prev = d_in;
+    for (Tensor _x : hidden) {
+      Scalar x = (Scalar) _x;
+      int d = Scalars.intValueExact(x);
+      list.add(new ZeroPad1DLayer((kernelSize - 1) / 2));
+      list.add(Convolution1DLayer.of(bias, kernelSize, prev, d));
+      list.add(between.get());
+      prev = d;
+    }
+    list.add(new ZeroPad1DLayer((kernelSize - 1) / 2));
+    list.add(Convolution1DLayer.of(true, kernelSize, prev, d_out));
+    return new NetChain(list);
+  }
+
   public NetLayer toScalar(int d_in) {
     List<NetLayer> list = new ArrayList<>();
     int prev = d_in;

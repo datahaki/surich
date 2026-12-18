@@ -10,20 +10,27 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.io.Import;
 
-enum OneHotLHData {
-  INSTANCE;
+enum SequencesData {
+  CHROMA("Chroma"),
+  O_H_LH("OneHotLH"),
+  //
+  ;
 
   private final Tensor pieces = Tensors.empty();
+  public final int v;
 
-  OneHotLHData() {
-    Path PATH = HomeDirectory.Database.resolve("Sequences", "OneHotLH");
+  SequencesData(String title) {
+    Path PATH = HomeDirectory.Database.resolve("Sequences", title);
+    int dim = -1;
     try {
       List<Path> list = Files.list(PATH).toList();
       for (Path file : list)
         pieces.append(Import.of(file));
-    } catch (Exception e) {
-      System.err.println();
+      dim = Tensors.nonEmpty(pieces) ? pieces.ref(0).ref(0).length() : -1;
+    } catch (Exception exception) {
+      exception.printStackTrace();
     }
+    v = dim;
   }
 
   public Tensor pieces() {

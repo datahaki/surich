@@ -18,13 +18,14 @@ import ch.alpine.tensor.pdf.d.CategoricalDistribution;
 import ch.alpine.tensor.red.Total;
 
 @ReflectionMarker
-class PiecePartDataCreator implements TrainingDataCreator {
+class SequencesDataCreator implements TrainingDataCreator {
+  public SequencesData sequencesData = SequencesData.CHROMA;
   public Integer samples = 200;
   public Integer length = 7;
 
   @Override
   public TrainingData createTrainingData(RandomGenerator randomGenerator) {
-    Tensor pieces = OneHotLHData.INSTANCE.pieces();
+    Tensor pieces = sequencesData.pieces();
     int needed = length + 1;
     Tensor unscaledPdf = Tensor.of(pieces.stream() //
         .mapToInt(Tensor::length) //
@@ -32,7 +33,7 @@ class PiecePartDataCreator implements TrainingDataCreator {
         .map(i -> Math.max(0, i)) //
         .mapToObj(RealScalar::of), //
         pieces.length());
-    IO.println("total="+Total.of(unscaledPdf));
+    IO.println("total=" + Total.of(unscaledPdf));
     Distribution distribution = CategoricalDistribution.fromUnscaledPDF(unscaledPdf);
     Tensor xdata = Tensors.reserve(samples);
     Tensor ydata = Tensors.reserve(samples);

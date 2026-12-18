@@ -1,10 +1,12 @@
 // code by jph
 package ch.alpine.subfit;
 
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Supplier;
 
 import ch.alpine.bridge.awt.VerticalTextDrawer;
@@ -32,6 +34,7 @@ public abstract class AttentionTrainComponent extends NetTrainComponent implemen
   final TrainingDataCreator trainingDataCreator;
   public final TrainingData validateData;
   private final TableBuilder tableBuilder = new TableBuilder();
+  private BitMetrics _bitMetrics = null;
 
   public AttentionTrainComponent(int seed, TrainingDataCreator trainingDataCreator) {
     super(seed);
@@ -54,14 +57,22 @@ public abstract class AttentionTrainComponent extends NetTrainComponent implemen
       text.add("Training Data Examples:");
       for (int c = 0; c < Math.min(EXAMPLES_SIZE, xdata.length()); ++c)
         text.add(xdata.ref(c) + " \u2192 " + ydata.ref(c));
-      VerticalTextDrawer.draw(graphics, text, list.get(0), 14);
+      Rectangle rectangle = list.get(0);
+      rectangle.width *= 2;
+      VerticalTextDrawer.draw(graphics, text, rectangle, 14);
     }
     Tensor points = tableBuilder.getColumns(0, 1);
     if (!Tensors.isEmpty(points)) {
       String string = Last.of(points).Get(1).maps(DecimalForm._1).toString();
       Show show = new Show("Network accuracy validation: " + string);
       show.add(ListLinePlot.of(points));
-      show.render_autoIndent(graphics, list.get(1));
+      show.render_autoIndent(graphics, list.get(2));
+    }
+    BitMetrics bitMetrics = _bitMetrics;
+    if (Objects.nonNull(bitMetrics)) {
+      graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 14));
+      Rectangle rectangle = list.get(0);
+      graphics.drawString("" + bitMetrics, rectangle.x, rectangle.y + rectangle.height - 20);
     }
   };
 
@@ -73,10 +84,12 @@ public abstract class AttentionTrainComponent extends NetTrainComponent implemen
     return true;
   }
 
-  private static Scalar eval(NetLayer netLayer, TrainingData trainingData) {
+  private Scalar eval(NetLayer netLayer, TrainingData trainingData) {
     Tensor xdata = trainingData.xdata();
     Tensor ydata = trainingData.ydata();
-    Scalar sum2 = (Scalar) TensorSum.sum(KroneckerDelta::of, netLayer.forwardBatch(xdata), ydata);
+    Tensor ypred = netLayer.forwardBatch(xdata);
+    _bitMetrics = BitMetrics.of(ypred, ydata);
+    Scalar sum2 = (Scalar) TensorSum.sum(KroneckerDelta::of, ypred, ydata);
     return sum2.divide(RealScalar.of(ydata.length()));
   }
 }

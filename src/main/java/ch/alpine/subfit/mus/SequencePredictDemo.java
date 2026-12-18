@@ -6,6 +6,7 @@ import ch.alpine.subfit.AttentionTrainComponent;
 import ch.alpine.subfit.BaseNetDemo;
 import ch.alpine.subfit.NetModelData;
 import ch.alpine.subfit.NetTrainComponent;
+import ch.alpine.subfit.OptConv1DChain;
 import ch.alpine.subfit.TrainingDataCreator;
 import ch.alpine.subnet.lay.DropoutLayer;
 import ch.alpine.subnet.lay.NetChain;
@@ -21,15 +22,23 @@ import ch.alpine.tensor.Scalar;
 
 @ReflectionMarker
 class SequencePredictDemo extends BaseNetDemo {
+  public final SequencesDataCreator sequencesDataCreator = new SequencesDataCreator();
   public Integer samples = 200;
-  public Integer d_hidden = 16;
+  public Integer d_hidden = 64;
   public Scalar dropout_p = RealScalar.of(0.03);
   public Scalar l2 = RealScalar.of(0.03);
-  public final PiecePartDataCreator piecePartDataCreator = new PiecePartDataCreator();
+  public final OptConv1DChain optConv1DChain = new OptConv1DChain();
+
+  enum Mode {
+    GRU,
+    CNV_GRU,;
+  }
+
+  public Mode mode = Mode.GRU;
 
   @Override
   protected NetTrainComponent createNetTrainComponent() {
-    return new InnerComponent(piecePartDataCreator);
+    return new InnerComponent(sequencesDataCreator);
   }
 
   class InnerComponent extends AttentionTrainComponent {
@@ -39,14 +48,30 @@ class SequencePredictDemo extends BaseNetDemo {
 
     @Override
     public NetModelData createNetModelData() {
-      int v = 24;
+      int v = sequencesDataCreator.sequencesData.v;
       LinearLayer linearLayer = new LinearLayer(d_hidden, v);
       linearLayer.setRegularization(NetRegularizations.l2(l2));
-      NetLayer netLayer = NetChain.join( //
-          new GRULayer(v, d_hidden), //
-          new ExtractLayer(piecePartDataCreator.length - 1), //
-          DropoutLayer.of(dropout_p), //
-          linearLayer);
+      NetLayer netLayer = null;
+      switch (mode) {
+      case GRU: {
+        netLayer = NetChain.join( //
+            new GRULayer(v, d_hidden), //
+            new ExtractLayer(sequencesDataCreator.length - 1), //
+            DropoutLayer.of(dropout_p), //
+            linearLayer);
+        break;
+      }
+      case CNV_GRU:
+        netLayer = NetChain.join( //
+            optConv1DChain.create(v, v), //
+            new GRULayer(v, d_hidden), //
+            new ExtractLayer(sequencesDataCreator.length - 1), //
+            DropoutLayer.of(dropout_p), //
+            linearLayer);
+        break;
+      default:
+        break;
+      }
       NetModel netModel = NetModels.logits(netLayer);
       return new NetModelData(netModel, this);
     }
