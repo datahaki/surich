@@ -39,6 +39,15 @@ jobs:
         run: mvn -B --no-transfer-progress install -DskipTests
         working-directory: ./subare
 
+      - name: checkout cicada
+        uses: actions/checkout@v5
+        with:
+          repository: datahaki/cicada
+          path: cicada
+      - name: build and install cicada
+        run: mvn -B --no-transfer-progress install -DskipTests
+        working-directory: ./cicada
+
       - name: checkout bridge
         uses: actions/checkout@v5
         with:

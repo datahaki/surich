@@ -27,6 +27,11 @@
 			<artifactId>subare</artifactId>
 			<version>0.4.4</version>
 		</dependency>
+		<dependency>
+			<groupId>io.github.datahaki</groupId>
+			<artifactId>cicada</artifactId>
+			<version>0.0.1</version>
+		</dependency>
 
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
