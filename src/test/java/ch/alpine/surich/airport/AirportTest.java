@@ -83,7 +83,7 @@ class AirportTest {
     Tensor state = airport.states().get(0);
     Tensor action = airport.actions(state).get(0);
     Tensor nextState = airport.move(state, action);
-    sarsa.digest(new StepRecord(state, action, RealScalar.ZERO, nextState));
+    sarsa.digest(new StepRecord(state, action, RealScalar.ZERO, nextState, null));
     for (Tensor s : airport.states()) {
       for (Tensor a : airport.actions(state)) {
         if (state.equals(s)) {
@@ -119,7 +119,7 @@ class AirportTest {
     Tensor state = airport.states().get(0);
     Tensor action = airport.actions(state).get(0);
     Tensor nextState = airport.move(state, action);
-    sarsa.digest(new StepRecord(state, action, RealScalar.ZERO, nextState));
+    sarsa.digest(new StepRecord(state, action, RealScalar.ZERO, nextState, null));
     ucbInQsa = UcbUtils.getUcbInQsa(airport, qsa, sarsa.sac());
     for (Tensor s : airport.states()) {
       for (Tensor a : airport.actions(s)) {

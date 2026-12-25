@@ -23,6 +23,7 @@ import ch.alpine.cicada.opt.NetOptimizerFactory;
 import ch.alpine.cicada.opt.NetOptimizers;
 import ch.alpine.extern.ArgMax;
 import ch.alpine.extern.Serialization;
+import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.tensor.RealScalar;
@@ -37,9 +38,6 @@ import ch.alpine.tensor.red.FirstPosition;
 
 @ReflectionMarker
 class GridworldRep extends ShowManipulate {
-  record Step(Tensor s_prev, Tensor action, Scalar reward, Tensor s_next, boolean done) {
-  }
-
   private final TenGrid tenGrid = new TenGrid();
   public Integer seed = 0;
   public Integer episodeMaxLen = 20;
@@ -47,6 +45,10 @@ class GridworldRep extends ShowManipulate {
   public Integer transferEvery = 5;
   public Scalar p_explore = RealScalar.of(0.2);
   public Scalar eta = RealScalar.of(0.01);
+  public Integer replayEvery = 5;
+  public Integer replayUpdates = 2;
+  public Integer bufferCapacity = 50;
+  public Integer batchSize = 20;
 
   class Simulate {
     final Random random = new Random(seed);
@@ -54,8 +56,8 @@ class GridworldRep extends ShowManipulate {
     final NetLayer netLayer;
     NetLayer netTarget;
     final NetOptimizer netOptimizer;
-    final RingBuffer<Step> ringBuffer = new RingBuffer<>(50);
-    final int batch_size = 20;
+    final RingBuffer<StepRecord> ringBuffer = new RingBuffer<>(bufferCapacity);
+    int totalUpdates = 0;
 
     public Simulate() {
       netLayer = NetChain.join( //
@@ -86,46 +88,44 @@ class GridworldRep extends ShowManipulate {
         Tensor s_next = tenGrid.move(s_prev, action);
         Scalar target = tenGrid.reward(s_prev, action, s_next);
         // ---
-        Step step = new Step(s_prev, action, target, s_next, tenGrid.isTerminal(s_next));
+        StepRecord step = new StepRecord(s_prev, action, target, s_next, tenGrid.isTerminal(s_next));
         ringBuffer.append(step);
         s_prev = s_next;
       }
     }
 
-    int replayUpdates = 0;
-
     public void replay() {
-      if (ringBuffer.size() < batch_size)
+      if (ringBuffer.size() < batchSize)
         return;
-      for (int b = 0; b < 2; ++b) {
-        Tensor xdata = Tensors.reserve(batch_size);
-        Tensor targets = Tensors.reserve(batch_size);
-        int[] actions = new int[batch_size];
-        Step[] batchSteps = new Step[batch_size];
+      for (int b = 0; b < replayUpdates; ++b) {
+        Tensor xdata = Tensors.reserve(batchSize);
+        Tensor targets = Tensors.reserve(batchSize);
+        int[] actions = new int[batchSize];
+        StepRecord[] batchSteps = new StepRecord[batchSize];
         // Phase 1: Sample batch and compute all targets BEFORE priming netLayer's batch cache.
-        for (int c = 0; c < batch_size; ++c) {
-          Step step = ringBuffer.get(random.nextInt(ringBuffer.size()));
+        for (int c = 0; c < batchSize; ++c) {
+          StepRecord step = ringBuffer.get(random.nextInt(ringBuffer.size()));
           batchSteps[c] = step;
-          xdata.append(step.s_prev); // RESCALE!
-          Scalar target = step.reward;
-          actions[c] = FirstPosition.of(tenGrid.actions(null), step.action).getAsInt();
-          if (!step.done) {
+          xdata.append(step.prevState());
+          Scalar target = step.reward();
+          actions[c] = FirstPosition.of(tenGrid.actions(null), step.action()).getAsInt();
+          if (!step.isTerminal()) {
             // Double DQN: action selection via netLayer, value evaluation via netTarget.
-            int bestNext = ArgMax.of(netLayer.forward(step.s_next));
-            Scalar nextQ = netTarget.forward(step.s_next).Get(bestNext);
+            int bestNext = ArgMax.of(netLayer.forward(step.nextState()));
+            Scalar nextQ = netTarget.forward(step.nextState()).Get(bestNext);
             target = target.add(nextQ.multiply(tenGrid.gamma()));
           }
           targets.append(target);
         }
         // Phase 2: Prime netLayer's forward cache strictly with xdata (s_prev), then backBatch.
         Tensor Y = netLayer.forwardBatch(xdata);
-        Tensor predict = Tensors.vector(c -> Y.Get(c, actions[c]), batch_size);
+        Tensor predict = Tensors.vector(c -> Y.Get(c, actions[c]), batchSize);
         NetLoss netLoss = SquaredErrorLoss.INSTANCE.computeBatch(predict, targets);
         Tensor factors = netLoss.gradOutput();
-        Tensor gradOutput = Tensors.vector(c -> UnitVector.of(2, actions[c]).multiply(factors.Get(c)), batch_size);
+        Tensor gradOutput = Tensors.vector(c -> UnitVector.of(2, actions[c]).multiply(factors.Get(c)), batchSize);
         netLayer.backBatch(gradOutput);
         netOptimizer.update();
-        if (++replayUpdates % transferEvery == 0)
+        if (++totalUpdates % transferEvery == 0)
           transfer();
       }
     }
