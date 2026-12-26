@@ -8,7 +8,7 @@ import ch.alpine.cicada.lay.NetLayer;
 import ch.alpine.cicada.lay.sca.ElementwiseLayers;
 import ch.alpine.cicada.lay.sca.RescaleLayer;
 import ch.alpine.cicada.lay.str.SingletonLayer;
-import ch.alpine.cicada.los.HuberLoss;
+import ch.alpine.cicada.los.LossType;
 import ch.alpine.cicada.mod.NetModel;
 import ch.alpine.cicada.opt.NetOptimizer;
 import ch.alpine.cicada.opt.NetOptimizers;
@@ -23,6 +23,7 @@ import ch.alpine.tensor.io.Primitives;
 class TenGridParam {
   public ElementwiseLayers between = ElementwiseLayers.RELU;
   public Tensor dims = Tensors.vector(8, 8);
+  public LossType lossType = LossType.SQUARED;
   public NetOptimizers netOptimizers = NetOptimizers.ADAM_W;
   public Scalar eta = RealScalar.of(0.01);
   public Integer episodeCount = 3000;
@@ -34,7 +35,7 @@ class TenGridParam {
         new RescaleLayer(TenGrid.CLIP_STATE), //
         SingletonLayer.ScalarToVector, //
         NetChains.linear(between, Primitives.toIntArray(d_chain)));
-    return new NetModel(netLayer, HuberLoss.of(1.0));
+    return new NetModel(netLayer, lossType.lossFunction);
   }
 
   public NetOptimizer netOptimizer(NetLayer netLayer) {

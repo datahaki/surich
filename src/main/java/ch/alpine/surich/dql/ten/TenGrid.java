@@ -12,11 +12,11 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 class TenGrid extends DeterministicStandardModel implements MonteCarloInterface {
-  public static final Tensor STATES = Range.of(0, 10); // {0,1,...,9}
-  private static final int MAX_S = 9;
-  public static final Clip CLIP_STATE = Clips.positive(MAX_S);
+  public static final Tensor STATES = Range.of(0, 10).unmodifiable(); // {0,1,...,9}
+  public static final Clip CLIP_STATE = Clips.positive(9);
   private static final Scalar GAMMA = RealScalar.of(0.9);
-  private static final Tensor ACTIONS = Tensors.vector(-1, 1);
+  private static final Tensor ACTIONS = Tensors.vector(-1, 1).unmodifiable();
+  // ---
   private final Scalar terminal;
 
   public TenGrid(int terminal) {

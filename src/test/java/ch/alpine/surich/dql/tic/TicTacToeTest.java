@@ -29,4 +29,11 @@ class TicTacToeTest {
     assertEquals(free, Tensors.vector(0, 1, 1, 1, 0, 1, 1, 1, 0));
     assertTrue(board.isTerminal());
   }
+
+  @Test
+  void testTic() {
+    TicTacToe ticTacToe = new TicTacToe();
+    Tensor actions = ticTacToe.actions(null);
+    IO.println(actions);
+  }
 }
