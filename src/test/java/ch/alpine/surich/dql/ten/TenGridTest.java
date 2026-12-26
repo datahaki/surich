@@ -1,4 +1,5 @@
-package ch.alpine.surich.dql;
+// code by jph
+package ch.alpine.surich.dql.ten;
 
 import org.junit.jupiter.api.Test;
 
@@ -11,7 +12,7 @@ import ch.alpine.tensor.sca.Chop;
 class TenGridTest {
   @Test
   void test() {
-    DiscreteQsa discreteQsa = ActionValueIteration.solve(new TenGrid(), Chop._03);
+    DiscreteQsa discreteQsa = ActionValueIteration.solve(new TenGrid(8), Chop._03);
     DiscreteUtils.print(discreteQsa, DecimalForm._2);
   }
 }

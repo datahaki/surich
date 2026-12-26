@@ -1,4 +1,5 @@
-package ch.alpine.surich.dql;
+// code by jph
+package ch.alpine.surich.dql.tic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -6,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.surich.dql.TicTacToe.Board;
+import ch.alpine.surich.dql.tic.TicTacToe.Board;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;

@@ -1,4 +1,5 @@
-package ch.alpine.surich.dql;
+// code by jph
+package ch.alpine.surich.dql.tic;
 
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
