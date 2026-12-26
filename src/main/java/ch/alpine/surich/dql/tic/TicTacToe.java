@@ -1,13 +1,17 @@
 // code by jph
 package ch.alpine.surich.dql.tic;
 
+import java.util.stream.IntStream;
+
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.ArrayReshape;
-import ch.alpine.tensor.alg.Tuples;
+import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.num.Boole;
 
@@ -15,7 +19,9 @@ import ch.alpine.tensor.num.Boole;
  * I'd start with a network of just 9 → 64 → 64 → 9. */
 class TicTacToe implements MonteCarloInterface {
   public static class Board {
-    public static final Tensor ONES = Tensors.vector(1, 1, 1);
+    private static final Tensor ONES = Tensors.vector(+1, +1, +1);
+    private static final Tensor NEGA = Tensors.vector(-1, -1, -1);
+    // ---
     final Tensor board;
     final Tensor array;
 
@@ -33,14 +39,24 @@ class TicTacToe implements MonteCarloInterface {
       return board.negate();
     }
 
-    public boolean isTerminal() {
+    public boolean isWon() {
       boolean done = false;
       for (int i = 0; i < 3; ++i) {
         done |= array.ref(i).equals(ONES);
         done |= array.get(Tensor.ALL, i).equals(ONES);
+        done |= array.ref(i).equals(NEGA);
+        done |= array.get(Tensor.ALL, i).equals(NEGA);
       }
-      done |= Tensors.of(array.Get(0, 0), array.Get(1, 1), array.Get(2, 2)).equals(ONES);
-      done |= Tensors.of(array.Get(2, 0), array.Get(1, 1), array.Get(0, 2)).equals(ONES);
+      {
+        Tensor diag = Tensors.of(array.Get(0, 0), array.Get(1, 1), array.Get(2, 2));
+        done |= diag.equals(ONES);
+        done |= diag.equals(NEGA);
+      }
+      {
+        Tensor diag = Tensors.of(array.Get(2, 0), array.Get(1, 1), array.Get(0, 2));
+        done |= diag.equals(ONES);
+        done |= diag.equals(NEGA);
+      }
       return done;
     }
   }
@@ -50,41 +66,40 @@ class TicTacToe implements MonteCarloInterface {
     throw new UnsupportedOperationException();
   }
 
+  private static final Tensor ACTIONS = Range.of(0, 9).unmodifiable();
+
   @Override
   public Tensor actions(Tensor state) {
-    return Tuples.of(Tensors.vector(-1, 0, 1), 2);
+    return Tensor.of(IntStream.range(0, 9) //
+        .filter(i -> Scalars.isZero(state.Get(i))) //
+        .mapToObj(RealScalar::of));
   }
 
   @Override
   public Scalar gamma() {
-    // TODO Auto-generated method stub
-    return null;
+    return RealScalar.of(-0.99);
   }
 
   @Override
   public Tensor move(Tensor state, Tensor action) {
-    // TODO Auto-generated method stub
-    return null;
+    int a = ((Scalar) action).number().intValue();
+    Tensor next = state.negate();
+    next.set(RealScalar.of(-1), a);
+    return next;
   }
 
   @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
-    // TODO Auto-generated method stub
-    return null;
+    return Boole.of(new Board(next).isWon());
   }
 
   @Override
   public boolean isTerminal(Tensor state) {
-    // TODO Auto-generated method stub
-    return false;
+    return new Board(state).isWon() || actions(state).length() == 0;
   }
 
   @Override
   public Tensor startStates() {
-    // TODO Auto-generated method stub
-    return null;
-  }
-
-  static void main() {
+    return Array.zeros(1, 9);
   }
 }

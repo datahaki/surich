@@ -30,7 +30,7 @@ class TenGridReplay extends TenGridBase {
       int start = random.nextInt(startStates.length());
       simulate.episode(startStates.ref(start), tenGridParam.p_explore, random);
       if (ep % replayEvery == 0)
-        simulate.replay(random);
+        simulate.replay(2, random);
     }
     return netLayer;
   }

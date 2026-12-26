@@ -57,43 +57,45 @@ public class ReplayLearn {
         if (monteCarloInterface.isTerminal(s_prev))
           break;
         Tensor Qs = netLayer.forward(s_prev);
-        Tensor actions = monteCarloInterface.actions(null);
+        Tensor actions = monteCarloInterface.actions(s_prev);
         int argmax = coinflipExplore.tossHead(random) //
             ? random.nextInt(actions.length())
-            : ArgMax.of(Qs);
+            : ArgMax.of(Qs.extract(0, actions.length()));
         Tensor action = actions.Get(argmax);
         Tensor s_next = monteCarloInterface.move(s_prev, action);
-        Scalar target = monteCarloInterface.reward(s_prev, action, s_next);
+        Scalar reward = monteCarloInterface.reward(s_prev, action, s_next);
         // ---
-        StepRecord step = new StepRecord(s_prev, action, target, s_next, monteCarloInterface.isTerminal(s_next));
-        ringBuffer.append(step);
+        StepRecord stepRecord = new StepRecord( //
+            s_prev, action, reward, s_next, monteCarloInterface.isTerminal(s_next));
+        ringBuffer.append(stepRecord);
         s_prev = s_next;
       }
     }
 
-    public void replay(RandomGenerator random) {
+    public void replay(int actions_length, RandomGenerator random) {
       Integers.requireLessEquals(batchSize, ringBuffer.capacity());
       if (batchSize <= ringBuffer.size())
         for (int b = 0; b < replayUpdates; ++b) {
           Tensor xdata = Tensors.reserve(batchSize);
           Tensor targets = Tensors.reserve(batchSize);
           int[] b_action = new int[batchSize];
-          StepRecord[] batchSteps = new StepRecord[batchSize];
+          StepRecord[] stepRecords = new StepRecord[batchSize];
           // Phase 1: Sample batch and compute all targets BEFORE priming netLayer's batch cache.
-          final Tensor actions = monteCarloInterface.actions(null);
           for (int c = 0; c < batchSize; ++c) {
-            StepRecord step = ringBuffer.get(random.nextInt(ringBuffer.size()));
-            batchSteps[c] = step;
-            xdata.append(step.prevState());
-            Scalar target = step.reward();
-            b_action[c] = FirstPosition.of(actions, step.action()).getAsInt();
-            if (!step.isTerminal()) {
+            StepRecord stepRecord = ringBuffer.get(random.nextInt(ringBuffer.size()));
+            Tensor prevState = stepRecord.prevState();
+            xdata.append(prevState);
+            final Tensor actions = monteCarloInterface.actions(prevState);
+            b_action[c] = FirstPosition.of(actions, stepRecord.action()).getAsInt();
+            Scalar target = stepRecord.reward();
+            if (!stepRecord.isTerminal()) {
               // Double DQN: action selection via netLayer, value evaluation via netTarget.
-              int bestNext = ArgMax.of(netLayer.forward(step.nextState()));
-              Scalar nextQ = netTarget.forward(step.nextState()).Get(bestNext);
+              int bestNext = ArgMax.of(netLayer.forward(stepRecord.nextState()));
+              Scalar nextQ = netTarget.forward(stepRecord.nextState()).Get(bestNext);
               target = target.add(nextQ.multiply(monteCarloInterface.gamma()));
             }
             targets.append(target);
+            stepRecords[c] = stepRecord;
           }
           // Phase 2: Prime netLayer's forward cache strictly with xdata (s_prev), then backBatch.
           Tensor Y = netLayer.forwardBatch(xdata);
@@ -102,7 +104,7 @@ public class ReplayLearn {
           NetLoss netLoss = lossFunction.computeBatch(predict, targets);
           Tensor factors = netLoss.gradOutput();
           Tensor gradOutput = Tensors.vector( //
-              batch -> UnitVector.of(actions.length(), b_action[batch]).multiply(factors.Get(batch)), //
+              batch -> UnitVector.of(actions_length, b_action[batch]).multiply(factors.Get(batch)), //
               batchSize);
           netLayer.backBatch(gradOutput);
           netOptimizer.update();

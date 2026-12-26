@@ -46,7 +46,7 @@ public class LiveLearn {
         if (monteCarloInterface.isTerminal(s_prev))
           break;
         Tensor Qs = netLayer.forward(s_prev);
-        Tensor actions = monteCarloInterface.actions(null);
+        Tensor actions = monteCarloInterface.actions(s_prev);
         int argmax = coinflipExplore.tossHead(random) //
             ? random.nextInt(actions.length())
             : ArgMax.of(Qs);

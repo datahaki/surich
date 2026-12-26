@@ -19,7 +19,7 @@ class TicTacToeTest {
     Board board = new Board(Tensors.vector(0, 0, 0, 0, 0, 0, 0, 0, 0));
     Tensor free = board.free();
     assertEquals(free, ConstantArray.of(RealScalar.ONE, 9));
-    assertFalse(board.isTerminal());
+    assertFalse(board.isWon());
   }
 
   @Test
@@ -27,13 +27,21 @@ class TicTacToeTest {
     Board board = new Board(Tensors.vector(1, 0, 0, 0, 1, 0, 0, 0, 1));
     Tensor free = board.free();
     assertEquals(free, Tensors.vector(0, 1, 1, 1, 0, 1, 1, 1, 0));
-    assertTrue(board.isTerminal());
+    assertTrue(board.isWon());
   }
 
   @Test
   void testTic() {
     TicTacToe ticTacToe = new TicTacToe();
-    Tensor actions = ticTacToe.actions(null);
-    IO.println(actions);
+    Tensor startStates = ticTacToe.startStates();
+    assertEquals(startStates.length(), 1);
+    Tensor first = startStates.ref(0);
+    Tensor move = ticTacToe.move(first, RealScalar.of(2));
+    assertFalse(ticTacToe.isTerminal(move));
+    assertEquals(move, Tensors.vector(0, 0, -1, 0, 0, 0, 0, 0, 0));
+    Tensor state = Tensors.vector(0, 1, 0, 0, 1, 0, 0, 1, 0);
+    assertTrue(ticTacToe.isTerminal(state));
+    Tensor actions = ticTacToe.actions(state);
+    assertEquals(actions, Tensors.vector(0, 2, 3, 5, 6, 8));
   }
 }
