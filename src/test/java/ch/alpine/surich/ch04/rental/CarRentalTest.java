@@ -59,7 +59,7 @@ class CarRentalTest {
     Tensor state = Tensors.vector(3, 2);
     Tensor action = RealScalar.of(0);
     Scalar sum = RealScalar.ZERO;
-    for (Tensor next : carRental.transitions(state, action)) {
+    for (Tensor next : carRental.states()) {
       // System.out.println("reaching next=" + next);
       Scalar prob = aviUtil.transitionProbability(state, action, next);
       sum = sum.add(prob);

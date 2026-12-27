@@ -141,7 +141,7 @@ public class CarRental implements StandardModel, SampleModel {
 
   Scalar _expectedReward(Tensor state, Tensor action) {
     Scalar sum = RealScalar.ZERO;
-    for (Tensor next : transitions(state, action))
+    for (Tensor next : states())
       // FIXME this is probably wrong since each "next" has the same weight !?
       sum = sum.add(expectedReward(state, action, next));
     return sum;
@@ -150,8 +150,7 @@ public class CarRental implements StandardModel, SampleModel {
   @Override
   public List<SaResult> saResult(Tensor state, Tensor action) {
     List<SaResult> list = new ArrayList<>();
-    Tensor transitions = transitions(state, action);
-    for (Tensor next : transitions) {
+    for (Tensor next : states()) {
       Scalar reward = expectedReward(state, action, next);
       list.add(new SaResult(reward, next, _transitionProbability(state, action, next)));
     }
@@ -190,11 +189,6 @@ public class CarRental implements StandardModel, SampleModel {
       }
     }
     return sum;
-  }
-
-  @Override
-  public Tensor transitions(Tensor state, Tensor action) {
-    return states();
   }
 
   public Scalar _transitionProbability(Tensor state, Tensor action, Tensor next) {

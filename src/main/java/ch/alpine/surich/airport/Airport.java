@@ -141,11 +141,6 @@ public class Airport implements StandardModel, MonteCarloInterface {
     reward = reward.add(rewardCustomers);
     return reward;
   }
-
-  @Override
-  public Tensor transitions(Tensor state, Tensor action) {
-    return Tensors.of(move(state, action));
-  }
   // @Override
   // public Scalar transitionProbability(Tensor state, Tensor action, Tensor next) {
   // if (isTerminal(state)) {

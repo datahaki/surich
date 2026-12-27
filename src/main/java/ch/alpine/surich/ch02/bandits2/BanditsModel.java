@@ -98,10 +98,4 @@ class BanditsModel implements StandardModel, MonteCarloInterface {
     }
     return List.of(new SaResult(reward, END, RealScalar.ONE));
   }
-
-  // ---
-  @Override // from TransitionInterface
-  public Tensor transitions(Tensor state, Tensor action) {
-    return Tensors.of(END);
-  }
 }

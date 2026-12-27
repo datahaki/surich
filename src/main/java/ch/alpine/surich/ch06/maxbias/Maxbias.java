@@ -89,9 +89,4 @@ public class Maxbias implements StandardModel, MonteCarloInterface {
   public Tensor startStates() {
     return Tensors.of(STATE_A);
   }
-
-  @Override
-  public Tensor transitions(Tensor state, Tensor action) {
-    return Tensors.of(move(state, action));
-  }
 }

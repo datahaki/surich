@@ -108,13 +108,4 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
     return state.equals(RealScalar.ZERO) //
         || state.equals(last);
   }
-
-  @Override
-  public Tensor transitions(Tensor state, Tensor action) {
-    return isTerminal(state) //
-        ? Tensors.of(state)
-        : Tensors.of( //
-            state.add(action), // with probability P_win
-            state.subtract(action)); // with probability 1 - P_win
-  }
 }

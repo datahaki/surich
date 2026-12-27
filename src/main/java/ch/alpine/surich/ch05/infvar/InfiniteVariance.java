@@ -79,10 +79,4 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
   public boolean isTerminal(Tensor state) {
     return state.equals(END); // END is used as state
   }
-
-  // ---
-  @Override // from TransitionInterface
-  public Tensor transitions(Tensor state, Tensor action) {
-    return isTerminal(state) ? Tensors.of(state) : states();
-  }
 }
