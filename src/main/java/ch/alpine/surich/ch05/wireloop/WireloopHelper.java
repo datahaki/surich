@@ -24,11 +24,11 @@ public enum WireloopHelper {
   ;
   /** @param trackName
    * @param function
-   * @param rewardInterface
+   * @param rewardFunc
    * @return
    * @throws Exception if resource associated to trackName does not exist */
-  public static Wireloop create(String trackName, TensorScalarFunction function, RewardFunc rewardInterface) {
-    return new Wireloop(Import.of("ch/alpine/surich/ch05/" + trackName + ".png"), function, rewardInterface);
+  public static Wireloop create(String trackName, TensorScalarFunction function, RewardFunc rewardFunc) {
+    return new Wireloop(Import.of("ch/alpine/surich/ch05/" + trackName + ".png"), function, rewardFunc);
   }
 
   static Wireloop create(String trackName, TensorScalarFunction function) {

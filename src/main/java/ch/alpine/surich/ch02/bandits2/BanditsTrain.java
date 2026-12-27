@@ -46,6 +46,7 @@ class BanditsTrain {
     final Sarsa sarsa = sarsaType.sarsa(banditsModel, learningRate, qsa, sac, policy);
     // ---
     for (int index = 0; index < batches; ++index) {
+      IO.println("" + index);
       Scalar error1 = Loss.accumulation(banditsModel, ref, qsa);
       error1.zero();
       // System.out.println(index + " " + epsilon.Get(index).map(Round._2) + " " + error1.map(Round._3));

@@ -6,6 +6,7 @@ import java.util.function.Predicate;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaSample;
+import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -16,7 +17,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
 /** Example 4.1, p.76 */
-public class Ch04Gridworld extends DeterministicStandardModel implements MonteCarloInterface {
+public class Ch04Gridworld extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
   private static final Scalar NEGATIVE_ONE = RealScalar.ONE.negate();
   private static final Tensor TERMINATE1 = Tensors.vector(0, 0); // A
   private static final Tensor TERMINATE2 = Tensors.vector(3, 3); // A'

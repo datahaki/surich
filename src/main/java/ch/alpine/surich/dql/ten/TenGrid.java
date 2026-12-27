@@ -4,6 +4,7 @@ package ch.alpine.surich.dql.ten;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaSample;
+import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -12,7 +13,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-class TenGrid extends DeterministicStandardModel implements MonteCarloInterface {
+class TenGrid extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
   public static final Tensor STATES = Range.of(0, 10).unmodifiable(); // {0,1,...,9}
   public static final Clip CLIP_STATE = Clips.positive(9);
   private static final Scalar GAMMA = RealScalar.of(0.9);

@@ -23,9 +23,9 @@ class RSTQP_Wireloop implements ManipulateProvider {
   @Override
   public Container getContainer() {
     String name = "wire5";
-    RewardFunc rewardInterface = Wireloops.freeSteps();
-    rewardInterface = Wireloops.constantCost();
-    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, rewardInterface);
+    RewardFunc rewardFunc = Wireloops.freeSteps();
+    rewardFunc = Wireloops.constantCost();
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, rewardFunc);
     WireloopRaster wireloopRaster = new WireloopRaster(wireloop);
     DiscreteQsa ref = WireloopHelper.getOptimalQsa(wireloop);
     DiscreteQsa qsa = DiscreteQsa.build(wireloop);

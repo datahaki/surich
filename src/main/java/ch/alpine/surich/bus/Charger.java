@@ -3,9 +3,10 @@ package ch.alpine.surich.bus;
 
 import java.awt.Dimension;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.SaSample;
-import ch.alpine.subare.mod.TerminalInterface;
+import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -17,7 +18,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-class Charger extends DeterministicStandardModel implements TerminalInterface {
+class Charger extends DeterministicStandardModel implements StandardModel {
   private final TripProfile tripProfile;
   private final Clip clipCapacity;
   private final Tensor states;
@@ -81,8 +82,8 @@ class Charger extends DeterministicStandardModel implements TerminalInterface {
     return new SaSample(reward(state, action, next), next, isTerminal(next));
   }
 
-  @Override // from TerminalInterface
-  public boolean isTerminal(Tensor state) {
+  @PackageTestAccess
+  boolean isTerminal(Tensor state) {
     return Scalars.intValueExact(state.Get(0)) == tripProfile.length() - 1;
   }
 }
