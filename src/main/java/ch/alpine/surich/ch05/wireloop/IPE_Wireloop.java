@@ -18,7 +18,7 @@ class IPE_Wireloop implements ManipulateProvider {
   @Override
   public Container getContainer() {
     String name = "wire5";
-    Wireloop wireloop = WireloopHelper.create(name, WireloopReward::id_x);
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x);
     WireloopRaster wireloopRaster = new WireloopRaster(wireloop);
     Policy policy = EquiprobablePolicy.create(wireloop);
     IterativePolicyEvaluation ipe = new IterativePolicyEvaluation( //

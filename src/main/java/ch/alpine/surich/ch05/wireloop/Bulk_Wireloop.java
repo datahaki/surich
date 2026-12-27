@@ -34,7 +34,7 @@ class Bulk_Wireloop implements ManipulateProvider {
   @Override
   public Container getContainer() {
     String name = "wire4";
-    Wireloop wireloop = WireloopHelper.create(name, WireloopReward::id_x); // 20, 4/10
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x); // 20, 4/10
     final DiscreteQsa ref = WireloopHelper.getOptimalQsa(wireloop); // true q-function, for error measurement
     // ---
     final Scalar errorcap = RealScalar.of(15); // 15

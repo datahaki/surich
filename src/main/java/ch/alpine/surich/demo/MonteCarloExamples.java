@@ -4,13 +4,14 @@ package ch.alpine.surich.demo;
 import java.util.function.Supplier;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.surich.airport.Airport;
 import ch.alpine.surich.ch04.gambler.GamblerModel;
 import ch.alpine.surich.ch04.grid.Ch04Gridworld;
 import ch.alpine.surich.ch05.infvar.InfiniteVariance;
 import ch.alpine.surich.ch05.racetrack.RacetrackHelper;
 import ch.alpine.surich.ch05.wireloop.WireloopHelper;
-import ch.alpine.surich.ch05.wireloop.WireloopReward;
+import ch.alpine.surich.ch05.wireloop.Wireloops;
 import ch.alpine.surich.ch06.cliff.Cliffwalk;
 import ch.alpine.surich.ch06.maxbias.Maxbias;
 import ch.alpine.surich.ch06.windy.Windygrid;
@@ -26,19 +27,19 @@ public enum MonteCarloExamples implements Supplier<MonteCarloInterface> {
   MAZE2(() -> DynamazeHelper.original("maze2")), //
   MAZE5(() -> DynamazeHelper.create5(3)), //
   WIRELOOP_4(() -> {
-    WireloopReward wireloopReward = WireloopReward.freeSteps();
-    wireloopReward = WireloopReward.constantCost();
-    return WireloopHelper.create("wire4", WireloopReward::id_x, wireloopReward);
+    RewardInterface wireloopReward = Wireloops.freeSteps();
+    wireloopReward = Wireloops.constantCost();
+    return WireloopHelper.create("wire4", Wireloops::id_x, wireloopReward);
   }), //
   WIRELOOP_5(() -> {
-    WireloopReward wireloopReward = WireloopReward.freeSteps();
-    wireloopReward = WireloopReward.constantCost();
-    return WireloopHelper.create("wire5", WireloopReward::id_x, wireloopReward);
+    RewardInterface wireloopReward = Wireloops.freeSteps();
+    wireloopReward = Wireloops.constantCost();
+    return WireloopHelper.create("wire5", Wireloops::id_x, wireloopReward);
   }), //
   WIRELOOP_C(() -> {
-    WireloopReward wireloopReward = WireloopReward.freeSteps();
-    wireloopReward = WireloopReward.constantCost();
-    return WireloopHelper.create("wirec", WireloopReward::id_x, wireloopReward);
+    RewardInterface wireloopReward = Wireloops.freeSteps();
+    wireloopReward = Wireloops.constantCost();
+    return WireloopHelper.create("wirec", Wireloops::id_x, wireloopReward);
   }), //
   GRIDWORLD(Ch04Gridworld::new), //
   INFINITEVARIANCE(InfiniteVariance::new), //

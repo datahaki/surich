@@ -5,6 +5,7 @@ import java.util.List;
 
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.math.RobustArgMax;
+import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.subare.util.Loss;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.DiscreteVs;
@@ -27,12 +28,12 @@ public enum WireloopHelper {
    * @param wireloopReward
    * @return
    * @throws Exception if resource associated to trackName does not exist */
-  public static Wireloop create(String trackName, TensorScalarFunction function, WireloopReward wireloopReward) {
+  public static Wireloop create(String trackName, TensorScalarFunction function, RewardInterface wireloopReward) {
     return new Wireloop(Import.of("ch/alpine/surich/ch05/" + trackName + ".png"), function, wireloopReward);
   }
 
   static Wireloop create(String trackName, TensorScalarFunction function) {
-    return create(trackName, function, WireloopReward.freeSteps());
+    return create(trackName, function, Wireloops.freeSteps());
   }
 
   static DiscreteQsa getOptimalQsa(Wireloop wireloop) {

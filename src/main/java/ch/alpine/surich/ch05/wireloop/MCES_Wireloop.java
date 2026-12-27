@@ -25,7 +25,7 @@ class MCES_Wireloop implements ManipulateProvider {
   @Override
   public Container getContainer() {
     String name = "wire5";
-    Wireloop wireloop = WireloopHelper.create(name, WireloopReward::id_x);
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x);
     WireloopRaster wireloopRaster = new WireloopRaster(wireloop);
     DiscreteQsa ref = WireloopHelper.getOptimalQsa(wireloop);
     MonteCarloExploringStarts mces = new MonteCarloExploringStarts(wireloop);

@@ -8,6 +8,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -19,9 +20,9 @@ class WireloopTest {
   @Test
   void testSimple() {
     String name = "wirec";
-    WireloopReward wireloopReward = WireloopReward.freeSteps();
-    wireloopReward = WireloopReward.constantCost();
-    Wireloop wireloop = WireloopHelper.create(name, WireloopReward::id_x, wireloopReward);
+    RewardInterface wireloopReward = Wireloops.freeSteps();
+    wireloopReward = Wireloops.constantCost();
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, wireloopReward);
     assertEquals(Dimensions.of(wireloop.states()), List.of(297, 2));
     assertEquals(wireloop.states().stream().reduce(Entrywise.max()).orElseThrow(), Tensors.vector(15, 23));
     assertEquals(RealScalar.of(15), Max.of(wireloop.states().get(Tensor.ALL, 0)));

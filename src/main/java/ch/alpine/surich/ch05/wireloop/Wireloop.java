@@ -8,6 +8,7 @@ import java.util.Set;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -37,13 +38,13 @@ public class Wireloop extends DeterministicStandardModel implements MonteCarloIn
   // ---
   private final Tensor image;
   private final TensorScalarFunction function;
-  private final WireloopReward wireloopReward;
+  private final RewardInterface wireloopReward;
   private final Tensor states = Tensors.empty();
   private final Set<Tensor> startStates = new HashSet<>();
   private final Set<Tensor> endStates = new HashSet<>();
   // private final StateActionMap stateActionMap = StateActionMap.empty();
 
-  public Wireloop(Tensor image, TensorScalarFunction function, WireloopReward wireloopReward) {
+  public Wireloop(Tensor image, TensorScalarFunction function, RewardInterface wireloopReward) {
     this.image = Objects.requireNonNull(image);
     this.function = function;
     this.wireloopReward = wireloopReward;
