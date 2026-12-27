@@ -9,6 +9,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.subare.mod.AviUtil;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -32,32 +33,35 @@ class CarRentalTest {
   @Test
   void testTransitionProb() {
     CarRental carRental = new CarRental(20);
+    AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(2, 3);
     Tensor action = RealScalar.of(-1);
     Tensor next = Tensors.vector(3, 2);
-    Scalar prob = carRental.transitionProbability(state, action, next);
+    Scalar prob = aviUtil.transitionProbability(state, action, next);
     Chop._03.requireClose(prob, RealScalar.of(0.01849));
   }
 
   @Test
   void testTransitionProb1() {
     CarRental carRental = new CarRental(20);
+    AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(2, 3);
     Tensor action = RealScalar.of(-1);
     Tensor next = Tensors.vector(10, 10);
-    Scalar prob = carRental.transitionProbability(state, action, next);
+    Scalar prob = aviUtil.transitionProbability(state, action, next);
     Chop._09.requireClose(prob, RealScalar.of(2.053630315535358E-7));
   }
 
   @Test
   void testTransitionsProb() {
     CarRental carRental = new CarRental(10);
+    AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(3, 2);
     Tensor action = RealScalar.of(0);
     Scalar sum = RealScalar.ZERO;
     for (Tensor next : carRental.transitions(state, action)) {
       // System.out.println("reaching next=" + next);
-      Scalar prob = carRental.transitionProbability(state, action, next);
+      Scalar prob = aviUtil.transitionProbability(state, action, next);
       sum = sum.add(prob);
     }
     // System.out.println("sum=" + sum);
