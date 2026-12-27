@@ -123,12 +123,6 @@ public class Airport implements StandardModel, MonteCarloInterface {
     return state.Get(0).equals(RealScalar.of(LASTT));
   }
 
-  // ---
-  @Override
-  public Scalar expectedReward(Tensor state, Tensor action) {
-    return _expectedReward(state, action);
-  }
-
   Scalar _expectedReward(Tensor state, Tensor action) {
     if (isTerminal(state))
       return RealScalar.ZERO;
@@ -152,15 +146,14 @@ public class Airport implements StandardModel, MonteCarloInterface {
   public Tensor transitions(Tensor state, Tensor action) {
     return Tensors.of(move(state, action));
   }
-
-  @Override
-  public Scalar transitionProbability(Tensor state, Tensor action, Tensor next) {
-    if (isTerminal(state)) {
-      Chop.NONE.requireClose(move(state, action), next);
-      return RealScalar.ONE;
-    }
-    if (move(state, action).equals(next))
-      return RealScalar.ONE;
-    return RealScalar.ZERO;
-  }
+  // @Override
+  // public Scalar transitionProbability(Tensor state, Tensor action, Tensor next) {
+  // if (isTerminal(state)) {
+  // Chop.NONE.requireClose(move(state, action), next);
+  // return RealScalar.ONE;
+  // }
+  // if (move(state, action).equals(next))
+  // return RealScalar.ONE;
+  // return RealScalar.ZERO;
+  // }
 }

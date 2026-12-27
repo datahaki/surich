@@ -8,7 +8,6 @@ import java.util.List;
 import ch.alpine.subare.mod.SaResult;
 import ch.alpine.subare.mod.SampleModel;
 import ch.alpine.subare.mod.StandardModel;
-import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -138,12 +137,7 @@ public class CarRental implements StandardModel, SampleModel {
     Scalar rented = n1out.add(n2out);
     return sum.add(rented.multiply(RENTAL_CREDIT));
   }
-
   // ---
-  @Override
-  public Scalar expectedReward(Tensor state, Tensor action) {
-    return _expectedReward(state, action);
-  }
 
   Scalar _expectedReward(Tensor state, Tensor action) {
     Scalar sum = RealScalar.ZERO;
@@ -159,8 +153,7 @@ public class CarRental implements StandardModel, SampleModel {
     Tensor transitions = transitions(state, action);
     for (Tensor next : transitions) {
       Scalar reward = expectedReward(state, action, next);
-      // FIXME each transition has the same weight
-      list.add(new SaResult(reward, next, Rational.of(1, transitions.length())));
+      list.add(new SaResult(reward, next, _transitionProbability(state, action, next)));
     }
     return list;
   }
@@ -204,8 +197,7 @@ public class CarRental implements StandardModel, SampleModel {
     return states();
   }
 
-  @Override
-  public Scalar transitionProbability(Tensor state, Tensor action, Tensor next) {
+  public Scalar _transitionProbability(Tensor state, Tensor action, Tensor next) {
     Tensor morning = night_move(state, action);
     Tensor delta = next.subtract(morning); // cars that have to be pop-up and disappear through the random process
     Scalar prob = RealScalar.ZERO;

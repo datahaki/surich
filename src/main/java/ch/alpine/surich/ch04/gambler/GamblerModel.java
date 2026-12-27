@@ -14,7 +14,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.red.KroneckerDelta;
@@ -110,14 +109,6 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
         || state.equals(last);
   }
 
-  // ---
-  @Override
-  public Scalar expectedReward(Tensor state, Tensor action) {
-    return isTerminal(state) //
-        ? RealScalar.ZERO
-        : KroneckerDelta.of(state.add(action), last).multiply(P_win); // P_win * 1, or 0
-  }
-
   @Override
   public Tensor transitions(Tensor state, Tensor action) {
     return isTerminal(state) //
@@ -125,16 +116,5 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
         : Tensors.of( //
             state.add(action), // with probability P_win
             state.subtract(action)); // with probability 1 - P_win
-  }
-
-  @Override
-  public Scalar transitionProbability(Tensor state, Tensor action, Tensor next) {
-    if (isTerminal(state))
-      return RealScalar.ONE;
-    if (state.add(action).equals(next))
-      return P_win;
-    if (state.subtract(action).equals(next))
-      return RealScalar.ONE.subtract(P_win);
-    throw new Throw(state, action, next);
   }
 }

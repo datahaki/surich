@@ -12,7 +12,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.num.Boole;
-import ch.alpine.tensor.red.KroneckerDelta;
 
 /** Example 5.5 p.106: Infinite Variance */
 public class InfiniteVariance implements StandardModel, MonteCarloInterface {
@@ -63,6 +62,7 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
   public List<SaResult> saResult(Tensor state, Tensor action) {
     if (isTerminal(state) || action.equals(END))
       return List.of(new SaResult(RealScalar.ZERO, END, RealScalar.ONE));
+    // case: action == BACK
     return List.of( //
         new SaResult(RealScalar.ZERO, BACK, RealScalar.ONE.subtract(END_PROB)), //
         new SaResult(RealScalar.ONE, END, END_PROB) //
@@ -84,25 +84,5 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
   @Override // from TransitionInterface
   public Tensor transitions(Tensor state, Tensor action) {
     return isTerminal(state) ? Tensors.of(state) : states();
-  }
-
-  @Override // from TransitionInterface
-  public Scalar transitionProbability(Tensor state, Tensor action, Tensor next) {
-    if (isTerminal(state))
-      return KroneckerDelta.of(state, next);
-    // state == 0
-    if (action.equals(END))
-      return KroneckerDelta.of(END, next);
-    // action == BACK
-    return next.equals(BACK) //
-        ? RealScalar.ONE.subtract(END_PROB)
-        : END_PROB;
-  }
-
-  @Override // from ActionValueInterface
-  public Scalar expectedReward(Tensor state, Tensor action) {
-    if (state.equals(BACK) && action.equals(BACK))
-      return END_PROB; // 0.1 * 1
-    return RealScalar.ZERO;
   }
 }

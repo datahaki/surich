@@ -18,7 +18,6 @@ import ch.alpine.tensor.nrm.Normalize;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
-import ch.alpine.tensor.red.KroneckerDelta;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.red.StandardDeviation;
 
@@ -104,18 +103,5 @@ class BanditsModel implements StandardModel, MonteCarloInterface {
   @Override // from TransitionInterface
   public Tensor transitions(Tensor state, Tensor action) {
     return Tensors.of(END);
-  }
-
-  @Override // from TransitionInterface
-  public Scalar transitionProbability(Tensor state, Tensor action, Tensor next) {
-    return KroneckerDelta.of(next, END);
-  }
-
-  @Override // from ActionValueInterface
-  public Scalar expectedReward(Tensor state, Tensor action) {
-    if (isTerminal(state))
-      return RealScalar.ZERO;
-    int index = Scalars.intValueExact((Scalar) action);
-    return Mean.of(distributions.get(index));
   }
 }
