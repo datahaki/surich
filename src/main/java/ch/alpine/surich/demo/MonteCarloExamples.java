@@ -3,7 +3,7 @@ package ch.alpine.surich.demo;
 
 import java.util.function.Supplier;
 
-import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.surich.airport.Airport;
 import ch.alpine.surich.ch04.gambler.GamblerModel;
 import ch.alpine.surich.ch04.grid.Ch04Gridworld;
@@ -19,7 +19,7 @@ import ch.alpine.surich.ch08.maze.DynamazeHelper;
 import ch.alpine.surich.virtualstations.VirtualStations;
 import ch.alpine.tensor.Rational;
 
-public enum MonteCarloExamples implements Supplier<MonteCarloInterface> {
+public enum MonteCarloExamples implements Supplier<DiscreteModel> {
   AIRPORT(() -> Airport.INSTANCE), //
   VIRTUALSTATIONS(() -> VirtualStations.INSTANCE), //
   GAMBLER_20(() -> new GamblerModel(20, Rational.of(4, 10))), //
@@ -49,14 +49,14 @@ public enum MonteCarloExamples implements Supplier<MonteCarloInterface> {
   WINDYGRID(Windygrid::createFour), //
   ;
 
-  private final Supplier<MonteCarloInterface> supplier;
+  private final Supplier<DiscreteModel> supplier;
 
-  MonteCarloExamples(Supplier<MonteCarloInterface> supplier) {
+  MonteCarloExamples(Supplier<DiscreteModel> supplier) {
     this.supplier = supplier;
   }
 
   @Override
-  public MonteCarloInterface get() {
+  public DiscreteModel get() {
     return supplier.get();
   }
 }

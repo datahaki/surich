@@ -4,7 +4,8 @@ package ch.alpine.surich.virtualstations;
 import java.util.HashMap;
 import java.util.Map;
 
-import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.DiscreteModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -27,7 +28,7 @@ import ch.alpine.tensor.sca.Sign;
  * driven to another virtual station. The actions control the rebalancing of the taxis among the
  * virtual stations. The arrival time is approximated by a fluidic assumption of the vehicles traveling
  * in between (stochastic and linear to the amount of taxis traveling from virtual station i to j) */
-public class VirtualStations implements MonteCarloInterface {
+public class VirtualStations implements SmallModel {
   private static final int NVNODES = 3;
   private static final int VEHICLES = 30;
   private static final int VEHICLES_SENT = 3;
@@ -45,7 +46,7 @@ public class VirtualStations implements MonteCarloInterface {
   private static final Distribution DISTRIBUTION_ARRIVAL = //
       BernoulliDistribution.of(TAXI_ARRIVAL_PROB);
   // ---
-  public static final MonteCarloInterface INSTANCE = new VirtualStations();
+  public static final DiscreteModel INSTANCE = new VirtualStations();
   private final Tensor states;
   private final Map<Integer, Map<Integer, Integer>> exactStateMap = new HashMap<>();
   private final Map<Integer, Map<Integer, Integer>> linkToIndex = new HashMap<>();

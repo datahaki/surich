@@ -9,7 +9,7 @@ import ch.alpine.cicada.mod.NetModel;
 import ch.alpine.cicada.opt.NetOptimizer;
 import ch.alpine.extern.ArgMax;
 import ch.alpine.extern.Serialization;
-import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.tensor.Scalar;
@@ -22,14 +22,14 @@ public class LiveLearn {
 
   public class Simulate {
     public Integer episodeMaxLen = 20;
-    private final MonteCarloInterface monteCarloInterface;
+    private final DiscreteModel monteCarloInterface;
     private final NetModel netModel;
     private final NetLayer netLayer;
     private NetLayer netTarget;
     private final NetOptimizer netOptimizer;
     private int totalEpisodes = 0;
 
-    public Simulate(MonteCarloInterface monteCarloInterface, NetModel netModel, NetOptimizer netOptimizer) {
+    public Simulate(DiscreteModel monteCarloInterface, NetModel netModel, NetOptimizer netOptimizer) {
       this.monteCarloInterface = monteCarloInterface;
       this.netModel = netModel;
       netLayer = netModel.netLayer();

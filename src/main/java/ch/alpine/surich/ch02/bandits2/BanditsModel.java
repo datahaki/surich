@@ -5,9 +5,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.subare.api.ActionValueInterface;
-import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.SaResult;
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -25,7 +24,7 @@ import ch.alpine.tensor.red.StandardDeviation;
 
 /** "A k-armed Bandit Problem"
  * Section 2.1 p.28 */
-class BanditsModel implements StandardModel, MonteCarloInterface, ActionValueInterface {
+class BanditsModel implements SmallModel, ActionValueInterface {
   private static final TensorUnaryOperator NORMALIZE = Normalize.with(StandardDeviation::ofVector);
   /** state before choosing bandit */
   static final Tensor START = RealScalar.ZERO;

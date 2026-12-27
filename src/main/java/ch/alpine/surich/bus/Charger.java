@@ -5,7 +5,7 @@ import java.awt.Dimension;
 
 import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.api.DeterministicStandardModel;
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -18,7 +18,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-class Charger extends DeterministicStandardModel implements StandardModel {
+class Charger extends DeterministicStandardModel implements SmallModel {
   private final TripProfile tripProfile;
   private final Clip clipCapacity;
   private final Tensor states;
@@ -34,6 +34,11 @@ class Charger extends DeterministicStandardModel implements StandardModel {
 
   @Override
   public Tensor states() {
+    return states;
+  }
+
+  @Override
+  public Tensor startStates() {
     return states;
   }
 

@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.surich.ch06.walk;
 
-import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.tensor.Rational;
@@ -14,7 +14,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.num.Boole;
 
 /** Example 6.2: Random Walk, p.133 */
-class Randomwalk implements MonteCarloInterface {
+class Randomwalk implements SmallModel {
   private static final Coinflip COINFLIP = Coinflip.of(Rational.HALF);
   // ---
   private static final Tensor TERMINATE1 = RealScalar.ZERO; // A

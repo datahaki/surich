@@ -3,7 +3,7 @@ package ch.alpine.surich.dql.tic;
 
 import java.util.stream.IntStream;
 
-import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -18,7 +18,7 @@ import ch.alpine.tensor.num.Boole;
 
 /** For Tic-Tac-Toe, I recommend a fully connected network with two hidden layers, each containing 32–64 neurons.
  * I'd start with a network of just 9 → 64 → 64 → 9. */
-class TicTacToe implements MonteCarloInterface {
+class TicTacToe implements DiscreteModel {
   public static class Board {
     private static final Tensor ONES = Tensors.vector(+1, +1, +1);
     private static final Tensor NEGA = Tensors.vector(-1, -1, -1);
@@ -60,11 +60,6 @@ class TicTacToe implements MonteCarloInterface {
       }
       return done;
     }
-  }
-
-  @Override
-  public Tensor states() {
-    throw new UnsupportedOperationException();
   }
 
   private static final Tensor ACTIONS = Range.of(0, 9).unmodifiable();

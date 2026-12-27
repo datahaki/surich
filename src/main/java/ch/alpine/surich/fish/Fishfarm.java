@@ -3,8 +3,7 @@
 package ch.alpine.surich.fish;
 
 import ch.alpine.subare.api.DeterministicStandardModel;
-import ch.alpine.subare.api.MonteCarloInterface;
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -19,7 +18,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Round;
 import ch.alpine.tensor.sca.exp.LogisticSigmoid;
 
-class Fishfarm extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
+class Fishfarm extends DeterministicStandardModel implements SmallModel {
   public final Scalar TERMINAL_LIMIT;
   public final int max_fish;
   public final Clip clip;

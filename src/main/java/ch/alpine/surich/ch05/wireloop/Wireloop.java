@@ -7,8 +7,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import ch.alpine.subare.api.DeterministicStandardModel;
-import ch.alpine.subare.api.MonteCarloInterface;
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -25,7 +24,7 @@ import ch.alpine.tensor.api.TensorScalarFunction;
  * Kakutani (1945)
  * Hersh, and Griego (1969)
  * Doyle, and Snell (1984) */
-public class Wireloop extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
+public class Wireloop extends DeterministicStandardModel implements SmallModel {
   static final Tensor WHITE = Tensors.vector(255, 255, 255, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);
   // ---

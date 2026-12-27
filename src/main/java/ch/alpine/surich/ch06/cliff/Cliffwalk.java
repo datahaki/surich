@@ -2,8 +2,7 @@
 package ch.alpine.surich.ch06.cliff;
 
 import ch.alpine.subare.api.DeterministicStandardModel;
-import ch.alpine.subare.api.MonteCarloInterface;
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -19,7 +18,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Sign;
 
 /** Example 6.6 p. 132, cliff walking */
-public class Cliffwalk extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
+public class Cliffwalk extends DeterministicStandardModel implements SmallModel {
   static final Scalar PRICE_CLIFF = RealScalar.of(-20);
   static final Scalar PRICE_MOVE = RealScalar.ONE.negate();
   // ---

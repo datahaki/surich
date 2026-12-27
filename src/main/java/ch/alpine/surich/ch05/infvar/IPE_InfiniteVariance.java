@@ -6,7 +6,7 @@ import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.IterativePolicyEvaluation;
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.tensor.Rational;
@@ -18,7 +18,7 @@ import ch.alpine.tensor.sca.Chop;
 class IPE_InfiniteVariance extends ShowManipulate {
   @Override
   public Show getShow() {
-    StandardModel standardModel = new InfiniteVariance();
+    SmallModel standardModel = new InfiniteVariance();
     Policy policy = new ConstantPolicy(Rational.of(9, 10));
     IterativePolicyEvaluation a = new IterativePolicyEvaluation( //
         standardModel, policy);

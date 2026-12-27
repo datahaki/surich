@@ -14,8 +14,7 @@ import ch.alpine.subare.alg.IterativePolicyEvaluation;
 import ch.alpine.subare.alg.Random1StepTabularQPlanning;
 import ch.alpine.subare.alg.ValueIteration;
 import ch.alpine.subare.api.ActionValueInterface;
-import ch.alpine.subare.api.MonteCarloInterface;
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.mc.FirstVisitPolicyEvaluation;
 import ch.alpine.subare.pol.EquiprobablePolicy;
 import ch.alpine.subare.pol.StepDigest;
@@ -26,17 +25,13 @@ import ch.alpine.surich.ch04.rental.CarRental;
 import ch.alpine.tensor.sca.Chop;
 
 class SurichExperimentalTest {
-  static List<StandardModel> standardModels() {
-    return SurichExperimental.filter(StandardModel.class);
-  }
-
-  static List<MonteCarloInterface> monteCarlos() {
-    return SurichExperimental.filter(MonteCarloInterface.class);
+  static List<SmallModel> standardModels() {
+    return SurichExperimental.filter(SmallModel.class);
   }
 
   @ParameterizedTest
   @MethodSource("standardModels")
-  void testValueIteration(StandardModel standardModel) {
+  void testValueIteration(SmallModel standardModel) {
     if (standardModel instanceof CarRental) // TODO for some reason this doesnt work
       return;
     assumeTrue(standardModel instanceof ActionValueInterface);
@@ -46,7 +41,7 @@ class SurichExperimentalTest {
 
   @ParameterizedTest
   @MethodSource("standardModels")
-  void testIterativePolicyEvaluation(StandardModel standardModel) {
+  void testIterativePolicyEvaluation(SmallModel standardModel) {
     assumeFalse(standardModel instanceof CarRental); // FIXME
     assumeTrue(standardModel instanceof ActionValueInterface);
     IterativePolicyEvaluation ipe = new IterativePolicyEvaluation( //
@@ -57,7 +52,7 @@ class SurichExperimentalTest {
 
   @ParameterizedTest
   @MethodSource("standardModels")
-  void testRandom1(StandardModel standardModel) {
+  void testRandom1(SmallModel standardModel) {
     DiscreteQsa qsa = DiscreteQsa.build(standardModel);
     StepDigest stepDigest = Random1StepTabularQPlanning.of(standardModel, qsa, ConstantLearningRate.one());
     for (int index = 0; index < 20; ++index)
@@ -65,12 +60,12 @@ class SurichExperimentalTest {
   }
 
   @ParameterizedTest
-  @MethodSource("monteCarlos")
-  void testFirstVisit(MonteCarloInterface discreteModel) {
+  @MethodSource("standardModels")
+  void testFirstVisit(SmallModel discreteModel) {
     // TODO create random policy
     // Policy policy = PolicyType.GREEDY.bestEquiprobable(discreteModel, ref, null);
     FirstVisitPolicyEvaluation fvpe = new FirstVisitPolicyEvaluation( //
-        discreteModel, null);
+        (SmallModel) discreteModel, null);
     // for (int count = 0; count < 100; ++count)
     // ExploringStarts.batch(discreteModel, policy, fvpe);
   }

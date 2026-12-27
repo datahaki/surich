@@ -13,7 +13,7 @@ import ch.alpine.cicada.opt.NetOptimizer;
 import ch.alpine.extern.ArgMax;
 import ch.alpine.extern.Integers;
 import ch.alpine.extern.Serialization;
-import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.tensor.Scalar;
@@ -31,7 +31,7 @@ public class ReplayLearn {
   public Integer batchSize = 40;
 
   public class Simulate {
-    private final MonteCarloInterface monteCarloInterface;
+    private final DiscreteModel monteCarloInterface;
     private final NetModel netModel;
     private final NetLayer netLayer;
     private final NetOptimizer netOptimizer;
@@ -39,7 +39,7 @@ public class ReplayLearn {
     private NetLayer netTarget;
     private int totalUpdates = 0;
 
-    public Simulate(MonteCarloInterface monteCarloInterface, NetModel netModel, NetOptimizer netOptimizer) {
+    public Simulate(DiscreteModel monteCarloInterface, NetModel netModel, NetOptimizer netOptimizer) {
       this.monteCarloInterface = monteCarloInterface;
       this.netModel = netModel;
       this.netLayer = netModel.netLayer();

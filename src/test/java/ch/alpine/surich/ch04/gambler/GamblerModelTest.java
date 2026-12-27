@@ -7,7 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.DiscreteModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.pol.StateActionCounter;
@@ -57,8 +58,8 @@ class GamblerModelTest {
   @Test
   void testFail() {
     LearningRate learningRate = ConstantLearningRate.of(Rational.HALF);
-    MonteCarloInterface monteCarloInterface = new GamblerModel(10, Rational.HALF);
-    FeatureMapper featureMapper = ExactFeatureMapper.of(monteCarloInterface);
+    DiscreteModel monteCarloInterface = new GamblerModel(10, Rational.HALF);
+    FeatureMapper featureMapper = ExactFeatureMapper.of((SmallModel) monteCarloInterface);
     FeatureWeight w = new FeatureWeight(featureMapper);
     assertThrows(Exception.class, () -> SarsaType.ORIGINAL.trueOnline(null, RealScalar.of(0.9), featureMapper, //
         learningRate, w, new DiscreteStateActionCounter(), null));
@@ -82,8 +83,8 @@ class GamblerModelTest {
 
   @Test
   void testSimple() {
-    MonteCarloInterface monteCarloInterface = GamblerModel.createDefault();
-    FeatureMapper featureMapper = ExactFeatureMapper.of(monteCarloInterface);
+    DiscreteModel monteCarloInterface = GamblerModel.createDefault();
+    FeatureMapper featureMapper = ExactFeatureMapper.of((SmallModel) monteCarloInterface);
     // assertEquals(featureMapper.featureSize(), 2500);
   }
 }

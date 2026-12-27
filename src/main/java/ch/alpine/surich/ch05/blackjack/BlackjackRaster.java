@@ -4,7 +4,7 @@ package ch.alpine.surich.ch05.blackjack;
 import java.awt.Dimension;
 import java.util.List;
 
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.surich.util.gfx.StateRaster;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -19,7 +19,7 @@ class BlackjackRaster implements StateRaster {
   }
 
   @Override
-  public StandardModel discreteModel() {
+  public SmallModel discreteModel() {
     return blackjack;
   }
 

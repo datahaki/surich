@@ -3,7 +3,7 @@ package ch.alpine.surich.ch06.windy;
 
 import java.awt.Dimension;
 
-import ch.alpine.subare.api.StandardModel;
+import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.math.Index;
 import ch.alpine.surich.util.gfx.IntPoint;
 import ch.alpine.surich.util.gfx.StateActionRaster;
@@ -22,7 +22,7 @@ class WindygridRaster implements StateActionRaster {
   }
 
   @Override
-  public StandardModel discreteModel() {
+  public SmallModel discreteModel() {
     return windygrid;
   }
 
