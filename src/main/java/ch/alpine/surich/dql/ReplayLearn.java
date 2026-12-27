@@ -55,8 +55,6 @@ public class ReplayLearn {
     public void episode(Tensor s_prev, Scalar p_explore, RandomGenerator random) {
       final Coinflip coinflipExplore = Coinflip.of(p_explore);
       for (int i = 0; i < episodeMaxLen; ++i) {
-        if (monteCarloInterface.isTerminal(s_prev))
-          break;
         Tensor Qs = netLayer.forward(s_prev);
         Tensor actions = monteCarloInterface.actions(s_prev);
         int argmax = coinflipExplore.tossHead(random) //
@@ -66,11 +64,14 @@ public class ReplayLearn {
         SaSample saSample = monteCarloInterface.saSample(s_prev, action);
         Tensor s_next = saSample.next();
         Scalar reward = saSample.reward();
+        boolean isTerminal = saSample.isTerminal();
         // ---
         StepRecord stepRecord = new StepRecord( //
-            s_prev, action, reward, s_next, monteCarloInterface.isTerminal(s_next));
+            s_prev, action, reward, s_next, isTerminal);
         ringBuffer.append(stepRecord);
         s_prev = s_next;
+        if (isTerminal)
+          break;
       }
     }
 

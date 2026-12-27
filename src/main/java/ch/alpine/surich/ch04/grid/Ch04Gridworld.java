@@ -73,8 +73,7 @@ public class Ch04Gridworld extends DeterministicStandardModel implements Standar
     return Tensor.of(STATES.stream().filter(Predicate.not(this::isTerminal)));
   }
 
-  @Override // from TerminalInterface
-  public boolean isTerminal(Tensor state) {
+  private boolean isTerminal(Tensor state) {
     return state.equals(TERMINATE1) //
         || state.equals(TERMINATE2);
   }

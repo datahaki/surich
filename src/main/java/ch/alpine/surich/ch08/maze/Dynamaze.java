@@ -7,6 +7,7 @@ import ch.alpine.subare.math.Index;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaSample;
+import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -16,7 +17,7 @@ import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.num.Boole;
 
 /** Example 8.1 p.164: Dyna Maze */
-class Dynamaze extends DeterministicStandardModel implements MonteCarloInterface {
+class Dynamaze extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
   static final Tensor WHITE = Tensors.vector(255, 255, 255, 255);
   static final Tensor RED = Tensors.vector(255, 0, 0, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);
@@ -92,7 +93,6 @@ class Dynamaze extends DeterministicStandardModel implements MonteCarloInterface
   }
 
   // ---
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return terminalIndex.containsKey(state);
   }

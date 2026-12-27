@@ -108,8 +108,7 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
     return states.extract(1, states.length() - 1);
   }
 
-  @Override // from TerminalInterface
-  public boolean isTerminal(Tensor state) {
+  private boolean isTerminal(Tensor state) {
     return state.equals(RealScalar.ZERO) //
         || state.equals(last);
   }

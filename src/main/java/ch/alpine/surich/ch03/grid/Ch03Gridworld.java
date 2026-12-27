@@ -4,6 +4,7 @@ package ch.alpine.surich.ch03.grid;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaSample;
+import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -17,7 +18,7 @@ import ch.alpine.tensor.sca.Clips;
  * 
  * infinite task on 4x4 grid
  * expected reward only bounded because of discount factor gamma */
-public class Ch03Gridworld extends DeterministicStandardModel implements MonteCarloInterface {
+public class Ch03Gridworld extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
   private static final Tensor WARP1_ANTE = Tensors.vector(0, 1); // A
   private static final Tensor WARP1_POST = Tensors.vector(4, 1); // A'
   private static final Tensor WARP2_ANTE = Tensors.vector(0, 3); // B
@@ -76,10 +77,5 @@ public class Ch03Gridworld extends DeterministicStandardModel implements MonteCa
   @Override // from MonteCarloInterface
   public Tensor startStates() {
     return states;
-  }
-
-  @Override // from TerminalInterface
-  public boolean isTerminal(Tensor state) {
-    return false;
   }
 }

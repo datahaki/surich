@@ -98,7 +98,6 @@ class TicTacToe implements MonteCarloInterface {
     return new SaSample(reward(state, action, next), next, isTerminal(next));
   }
 
-  @Override
   public boolean isTerminal(Tensor state) {
     return new Board(state).isWon() || actions(state).length() == 0;
   }

@@ -180,7 +180,6 @@ public class VirtualStations implements MonteCarloInterface {
     return new SaSample(reward(state, action, next), next, isTerminal(next));
   }
 
-  @Override
   public boolean isTerminal(Tensor state) {
     return state.Get(0).equals(RealScalar.of(TIME_INTERVALS));
   }

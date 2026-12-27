@@ -80,7 +80,6 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
   }
 
   // ---
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return state.equals(END); // END is used as state
   }

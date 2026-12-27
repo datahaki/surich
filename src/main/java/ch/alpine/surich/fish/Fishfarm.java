@@ -5,6 +5,7 @@ package ch.alpine.surich.fish;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaSample;
+import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -18,7 +19,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Round;
 import ch.alpine.tensor.sca.exp.LogisticSigmoid;
 
-class Fishfarm extends DeterministicStandardModel implements MonteCarloInterface {
+class Fishfarm extends DeterministicStandardModel implements StandardModel, MonteCarloInterface {
   public final Scalar TERMINAL_LIMIT;
   public final int max_fish;
   public final Clip clip;
@@ -92,7 +93,6 @@ class Fishfarm extends DeterministicStandardModel implements MonteCarloInterface
   }
 
   // ---
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return state.Get(0).equals(RealScalar.of(period));
   }

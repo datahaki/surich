@@ -63,8 +63,7 @@ class TenGrid extends DeterministicStandardModel implements StandardModel, Monte
     return new SaSample(reward(state, action, next), next, isTerminal(next));
   }
 
-  @Override
-  public boolean isTerminal(Tensor state) {
+  private boolean isTerminal(Tensor state) {
     return state.equals(terminal);
   }
 }

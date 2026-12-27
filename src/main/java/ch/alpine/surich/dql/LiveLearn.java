@@ -44,8 +44,6 @@ public class LiveLearn {
     public void episode(Tensor s_prev, Scalar p_explore, RandomGenerator random) {
       final Coinflip coinflipExplore = Coinflip.of(p_explore);
       for (int i = 0; i < episodeMaxLen; ++i) {
-        if (monteCarloInterface.isTerminal(s_prev))
-          break;
         Tensor Qs = netLayer.forward(s_prev);
         Tensor actions = monteCarloInterface.actions(s_prev);
         int argmax = coinflipExplore.tossHead(random) //
@@ -55,8 +53,8 @@ public class LiveLearn {
         SaSample saSample = monteCarloInterface.saSample(s_prev, action);
         Tensor s_next = saSample.next();
         Scalar target = saSample.reward();
-        boolean done = monteCarloInterface.isTerminal(s_next);
-        if (!done)
+        boolean isTerminal = saSample.isTerminal();
+        if (!isTerminal)
           target = target.add(Max.of(netTarget.forward(s_next)).multiply(monteCarloInterface.gamma()));
         NetLoss netLoss = netModel.lossFunction().compute(Qs.Get(argmax), target);
         Scalar factor = (Scalar) netLoss.gradOutput();
@@ -64,6 +62,8 @@ public class LiveLearn {
         netLayer.back(gradOutput);
         netOptimizer.update();
         s_prev = s_next;
+        if (isTerminal)
+          break;
       }
       ++totalEpisodes;
       if (totalEpisodes % transferEvery == 0)

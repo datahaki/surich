@@ -124,7 +124,6 @@ public class Airport implements StandardModel, MonteCarloInterface {
     return states.extract(0, 1);
   }
 
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return state.Get(0).equals(RealScalar.of(LASTT));
   }

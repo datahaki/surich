@@ -76,7 +76,6 @@ class BanditsModel implements StandardModel, MonteCarloInterface {
   }
 
   // ---
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return state.equals(END);
   }

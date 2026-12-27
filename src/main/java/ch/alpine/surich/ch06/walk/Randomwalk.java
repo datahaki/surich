@@ -72,7 +72,6 @@ class Randomwalk implements MonteCarloInterface {
     return Tensors.vector(states().length() / 2);
   }
 
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return state.equals(TERMINATE1) //
         || state.equals(terminate2);

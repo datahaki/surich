@@ -123,7 +123,6 @@ public class Blackjack implements MonteCarloInterface {
     return startStates;
   }
 
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return state.length() == 1;
   }

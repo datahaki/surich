@@ -202,7 +202,6 @@ public class Racetrack extends DeterministicStandardModel implements MonteCarloI
     return statesStart;
   }
 
-  @Override // from TerminalInterface
   public boolean isTerminal(Tensor state) {
     return statesTerminalIndex.containsKey(state);
   }
