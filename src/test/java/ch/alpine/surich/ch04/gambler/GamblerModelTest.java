@@ -7,8 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.pol.StateActionCounter;
 import ch.alpine.subare.rate.ConstantLearningRate;

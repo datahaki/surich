@@ -4,10 +4,10 @@ package ch.alpine.surich.ch02.bandits2;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.SaResult;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.mod.MonteCarloInterface;
-import ch.alpine.subare.mod.SaResult;
-import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -86,7 +86,7 @@ class BanditsModel implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public List<SaResult> saResult(Tensor state, Tensor action) {
+  public List<SaResult> saResults(Tensor state, Tensor action) {
     Scalar reward;
     if (isTerminal(state))
       reward = RealScalar.ZERO;
@@ -98,7 +98,7 @@ class BanditsModel implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public StepRecord saSample(Tensor state, Tensor action) {
+  public StepRecord sample(Tensor state, Tensor action) {
     return new StepRecord(state, action, reward(state, action, END), END, false);
   }
 }

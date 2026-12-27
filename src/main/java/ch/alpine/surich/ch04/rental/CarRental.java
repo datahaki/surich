@@ -5,9 +5,9 @@ package ch.alpine.surich.ch04.rental;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.subare.api.SaResult;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.mod.SaResult;
-import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -146,7 +146,7 @@ public class CarRental implements StandardModel {
   }
 
   @Override
-  public List<SaResult> saResult(Tensor state, Tensor action) {
+  public List<SaResult> saResults(Tensor state, Tensor action) {
     List<SaResult> list = new ArrayList<>();
     for (Tensor next : states()) {
       Scalar reward = expectedReward(state, action, next);
@@ -156,7 +156,7 @@ public class CarRental implements StandardModel {
   }
 
   @Override
-  public StepRecord saSample(Tensor state, Tensor action) {
+  public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, false);
   }

@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.surich.dql.ten;
 
+import ch.alpine.subare.api.DeterministicStandardModel;
+import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.mod.DeterministicStandardModel;
-import ch.alpine.subare.mod.MonteCarloInterface;
-import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -58,7 +58,7 @@ class TenGrid extends DeterministicStandardModel implements StandardModel, Monte
   }
 
   @Override
-  public StepRecord saSample(Tensor state, Tensor action) {
+  public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
   }

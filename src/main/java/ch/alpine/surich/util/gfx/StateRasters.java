@@ -5,7 +5,7 @@ import java.awt.Dimension;
 import java.util.List;
 import java.util.Objects;
 
-import ch.alpine.subare.mod.FullDiscreteModel;
+import ch.alpine.subare.api.FullDiscreteModel;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.Loss;
 import ch.alpine.subare.val.DiscreteQsa;

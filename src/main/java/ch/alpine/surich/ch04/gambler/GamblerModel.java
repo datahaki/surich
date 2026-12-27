@@ -4,11 +4,11 @@ package ch.alpine.surich.ch04.gambler;
 
 import java.util.List;
 
+import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.SaResult;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
-import ch.alpine.subare.mod.MonteCarloInterface;
-import ch.alpine.subare.mod.SaResult;
-import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -80,7 +80,7 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public List<SaResult> saResult(Tensor state, Tensor action) {
+  public List<SaResult> saResults(Tensor state, Tensor action) {
     Tensor nwin = state.add(action);
     Scalar reward = isTerminal(state) //
         ? RealScalar.ZERO
@@ -97,7 +97,7 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public StepRecord saSample(Tensor state, Tensor action) {
+  public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
   }

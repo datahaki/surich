@@ -3,10 +3,10 @@ package ch.alpine.surich.ch06.maxbias;
 
 import java.util.List;
 
+import ch.alpine.subare.api.MonteCarloInterface;
+import ch.alpine.subare.api.SaResult;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.mod.MonteCarloInterface;
-import ch.alpine.subare.mod.SaResult;
-import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -62,7 +62,7 @@ public class Maxbias implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public List<SaResult> saResult(Tensor state, Tensor action) {
+  public List<SaResult> saResults(Tensor state, Tensor action) {
     if (state.equals(STATE_A))
       return List.of(new SaResult(RealScalar.ZERO, state.add(action), RealScalar.ONE));
     if (state.equals(STATE_B))
@@ -77,7 +77,7 @@ public class Maxbias implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public StepRecord saSample(Tensor state, Tensor action) {
+  public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
   }

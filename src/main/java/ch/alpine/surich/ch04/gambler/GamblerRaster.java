@@ -3,7 +3,7 @@ package ch.alpine.surich.ch04.gambler;
 
 import java.awt.Dimension;
 
-import ch.alpine.subare.mod.FullDiscreteModel;
+import ch.alpine.subare.api.FullDiscreteModel;
 import ch.alpine.surich.util.gfx.IntPoint;
 import ch.alpine.surich.util.gfx.StateActionRaster;
 import ch.alpine.tensor.RealScalar;

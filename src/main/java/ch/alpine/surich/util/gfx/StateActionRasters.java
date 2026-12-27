@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.UnaryOperator;
 
-import ch.alpine.subare.mod.FullDiscreteModel;
+import ch.alpine.subare.api.FullDiscreteModel;
 import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.pol.PolicyType;

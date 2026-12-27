@@ -13,9 +13,9 @@ import ch.alpine.cicada.opt.NetOptimizer;
 import ch.alpine.extern.ArgMax;
 import ch.alpine.extern.Integers;
 import ch.alpine.extern.Serialization;
+import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
-import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
@@ -60,7 +60,7 @@ public class ReplayLearn {
             ? random.nextInt(actions.length())
             : ArgMax.of(Qs.extract(0, actions.length()));
         Tensor action = actions.Get(argmax);
-        StepRecord saSample = monteCarloInterface.saSample(s_prev, action);
+        StepRecord saSample = monteCarloInterface.sample(s_prev, action);
         Tensor s_next = saSample.nextState();
         Scalar reward = saSample.reward();
         boolean isTerminal = saSample.isTerminal();

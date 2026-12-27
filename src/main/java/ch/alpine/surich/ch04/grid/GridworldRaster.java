@@ -4,8 +4,8 @@ package ch.alpine.surich.ch04.grid;
 import java.awt.Dimension;
 import java.util.List;
 
+import ch.alpine.subare.api.FullDiscreteModel;
 import ch.alpine.subare.math.Index;
-import ch.alpine.subare.mod.FullDiscreteModel;
 import ch.alpine.surich.util.gfx.IntPoint;
 import ch.alpine.surich.util.gfx.StateActionRaster;
 import ch.alpine.surich.util.gfx.StateRaster;

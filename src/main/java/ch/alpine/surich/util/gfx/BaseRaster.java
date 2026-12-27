@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.surich.util.gfx;
 
-import ch.alpine.subare.mod.FullDiscreteModel;
+import ch.alpine.subare.api.FullDiscreteModel;
 import ch.alpine.tensor.Scalar;
 
 interface BaseRaster {

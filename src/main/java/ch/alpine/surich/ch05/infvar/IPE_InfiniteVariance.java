@@ -6,7 +6,7 @@ import ch.alpine.bridge.fig.ShowManipulate;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.subare.alg.IterativePolicyEvaluation;
-import ch.alpine.subare.mod.StandardModel;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.tensor.Rational;
