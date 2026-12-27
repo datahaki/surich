@@ -97,9 +97,9 @@ class BanditsModel implements StandardModel, MonteCarloInterface {
     }
     return List.of(new SaResult(reward, END, RealScalar.ONE));
   }
-  
+
   @Override
   public SaSample saSample(Tensor state, Tensor action) {
-    return new SaSample(reward(state, action, END), END);
+    return new SaSample(reward(state, action, END), END, false);
   }
 }

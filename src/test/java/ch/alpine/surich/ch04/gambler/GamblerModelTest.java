@@ -73,10 +73,10 @@ class GamblerModelTest {
     Sarsa sarsa = SarsaType.ORIGINAL.sarsa(gamblerModel, learningRate, qsa, sac, PolicyType.EGREEDY.bestEquiprobable(gamblerModel, qsa, sac));
     Tensor state = Tensors.vector(1);
     Tensor action = Tensors.vector(0);
-    Scalar first = learningRate.alpha(new StepRecord(state, action, RealScalar.ZERO, state, null), sarsa.sac());
+    Scalar first = learningRate.alpha(new StepRecord(state, action, RealScalar.ZERO, state, false), sarsa.sac());
     assertEquals(first, RealScalar.ONE);
-    sarsa.sac().digest(new StepRecord(state, action, RealScalar.ZERO, state, null));
-    Scalar second = learningRate.alpha(new StepRecord(state, action, RealScalar.ZERO, state, null), sarsa.sac());
+    sarsa.sac().digest(new StepRecord(state, action, RealScalar.ZERO, state, false));
+    Scalar second = learningRate.alpha(new StepRecord(state, action, RealScalar.ZERO, state, false), sarsa.sac());
     assertTrue(Scalars.lessThan(second, first));
   }
 

@@ -4,7 +4,7 @@ package ch.alpine.surich.fish;
 import java.awt.Dimension;
 import java.util.List;
 
-import ch.alpine.subare.mod.DiscreteModel;
+import ch.alpine.subare.mod.FullDiscreteModel;
 import ch.alpine.surich.util.gfx.StateRaster;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -19,7 +19,7 @@ class FishfarmRaster implements StateRaster {
   }
 
   @Override
-  public DiscreteModel discreteModel() {
+  public FullDiscreteModel discreteModel() {
     return fishfarm;
   }
 

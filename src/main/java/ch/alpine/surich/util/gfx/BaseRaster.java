@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.surich.util.gfx;
 
-import ch.alpine.subare.mod.DiscreteModel;
+import ch.alpine.subare.mod.FullDiscreteModel;
 import ch.alpine.tensor.Scalar;
 
 interface BaseRaster {
   /** @return underlying discrete model */
-  DiscreteModel discreteModel();
+  FullDiscreteModel discreteModel();
 
   /** @return loss function scale for visualization */
   Scalar scaleLoss();

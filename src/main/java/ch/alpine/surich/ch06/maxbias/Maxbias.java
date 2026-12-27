@@ -79,7 +79,7 @@ public class Maxbias implements StandardModel, MonteCarloInterface {
   @Override
   public SaSample saSample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
-    return new SaSample(reward(state, action, next), next);
+    return new SaSample(reward(state, action, next), next, isTerminal(next));
   }
 
   // ---

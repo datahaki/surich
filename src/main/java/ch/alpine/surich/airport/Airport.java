@@ -86,12 +86,12 @@ public class Airport implements StandardModel, MonteCarloInterface {
     Scalar reward = _expectedReward(state, action);
     return List.of(new SaResult(reward, next, RealScalar.ONE));
   }
-  
+
   @Override
   public SaSample saSample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     Scalar reward = _expectedReward(state, action);
-    return new SaSample(reward, next);
+    return new SaSample(reward, next, isTerminal(next));
   }
 
   public Tensor move(Tensor state, Tensor action) {

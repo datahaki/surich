@@ -13,7 +13,7 @@ import ch.alpine.subare.alg.IterativePolicyEvaluation;
 import ch.alpine.subare.alg.Random1StepTabularQPlanning;
 import ch.alpine.subare.alg.ValueIteration;
 import ch.alpine.subare.mc.FirstVisitPolicyEvaluation;
-import ch.alpine.subare.mod.DiscreteModel;
+import ch.alpine.subare.mod.FullDiscreteModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.subare.mod.TabularModel;
@@ -26,8 +26,8 @@ import ch.alpine.surich.ch04.rental.CarRental;
 import ch.alpine.tensor.sca.Chop;
 
 class SurichExperimentalTest {
-  static List<DiscreteModel> discreteModels() {
-    return SurichExperimental.filter(DiscreteModel.class);
+  static List<FullDiscreteModel> discreteModels() {
+    return SurichExperimental.filter(FullDiscreteModel.class);
   }
 
   static List<StandardModel> standardModels() {

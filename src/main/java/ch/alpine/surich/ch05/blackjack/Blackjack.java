@@ -110,13 +110,12 @@ public class Blackjack implements MonteCarloInterface {
         ? next.Get(0) // transition into terminal state
         : RealScalar.ZERO;
   }
-  
+
   @Override
   public SaSample saSample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
-    return new SaSample(reward(state, action, next), next);
+    return new SaSample(reward(state, action, next), next, isTerminal(next));
   }
-
 
   // ---
   @Override // from MonteCarloInterface
