@@ -2,6 +2,7 @@
 package ch.alpine.surich;
 
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.util.List;
 
@@ -12,10 +13,9 @@ import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.alg.IterativePolicyEvaluation;
 import ch.alpine.subare.alg.Random1StepTabularQPlanning;
 import ch.alpine.subare.alg.ValueIteration;
-import ch.alpine.subare.api.FullDiscreteModel;
+import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.StandardModel;
-import ch.alpine.subare.api.TabularModel;
 import ch.alpine.subare.mc.FirstVisitPolicyEvaluation;
 import ch.alpine.subare.pol.EquiprobablePolicy;
 import ch.alpine.subare.pol.StepDigest;
@@ -26,19 +26,10 @@ import ch.alpine.surich.ch04.rental.CarRental;
 import ch.alpine.tensor.sca.Chop;
 
 class SurichExperimentalTest {
-  static List<FullDiscreteModel> discreteModels() {
-    return SurichExperimental.filter(FullDiscreteModel.class);
-  }
-
   static List<StandardModel> standardModels() {
     return SurichExperimental.filter(StandardModel.class);
   }
 
-  static List<TabularModel> tabularModels() {
-    return SurichExperimental.filter(TabularModel.class);
-  }
-
-  // MonteCarloInterface
   static List<MonteCarloInterface> monteCarlos() {
     return SurichExperimental.filter(MonteCarloInterface.class);
   }
@@ -48,6 +39,7 @@ class SurichExperimentalTest {
   void testValueIteration(StandardModel standardModel) {
     if (standardModel instanceof CarRental) // TODO for some reason this doesnt work
       return;
+    assumeTrue(standardModel instanceof ActionValueInterface);
     ValueIteration.solve(standardModel, Chop._04);
     ActionValueIteration.solve(standardModel, Chop._04);
   }
@@ -56,6 +48,7 @@ class SurichExperimentalTest {
   @MethodSource("standardModels")
   void testIterativePolicyEvaluation(StandardModel standardModel) {
     assumeFalse(standardModel instanceof CarRental); // FIXME
+    assumeTrue(standardModel instanceof ActionValueInterface);
     IterativePolicyEvaluation ipe = new IterativePolicyEvaluation( //
         standardModel, //
         EquiprobablePolicy.create(standardModel));
@@ -63,12 +56,12 @@ class SurichExperimentalTest {
   }
 
   @ParameterizedTest
-  @MethodSource("tabularModels")
-  void testRandom1(TabularModel tabularModel) {
-    DiscreteQsa qsa = DiscreteQsa.build(tabularModel);
-    StepDigest stepDigest = Random1StepTabularQPlanning.of(tabularModel, qsa, ConstantLearningRate.one());
+  @MethodSource("standardModels")
+  void testRandom1(StandardModel standardModel) {
+    DiscreteQsa qsa = DiscreteQsa.build(standardModel);
+    StepDigest stepDigest = Random1StepTabularQPlanning.of(standardModel, qsa, ConstantLearningRate.one());
     for (int index = 0; index < 20; ++index)
-      TabularSteps.batch(tabularModel, stepDigest);
+      TabularSteps.batch(standardModel, stepDigest);
   }
 
   @ParameterizedTest

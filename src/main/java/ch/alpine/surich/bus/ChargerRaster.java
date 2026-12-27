@@ -3,7 +3,7 @@ package ch.alpine.surich.bus;
 
 import java.awt.Dimension;
 
-import ch.alpine.subare.api.FullDiscreteModel;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.surich.util.gfx.IntPoint;
 import ch.alpine.surich.util.gfx.StateActionRaster;
 import ch.alpine.tensor.RealScalar;
@@ -21,7 +21,7 @@ class ChargerRaster implements StateActionRaster {
   }
 
   @Override
-  public FullDiscreteModel discreteModel() {
+  public StandardModel discreteModel() {
     return charger;
   }
 

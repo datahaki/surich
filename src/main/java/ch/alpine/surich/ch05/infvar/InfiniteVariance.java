@@ -3,6 +3,7 @@ package ch.alpine.surich.ch05.infvar;
 
 import java.util.List;
 
+import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StandardModel;
@@ -15,7 +16,7 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.num.Boole;
 
 /** Example 5.5 p.106: Infinite Variance */
-public class InfiniteVariance implements StandardModel, MonteCarloInterface {
+public class InfiniteVariance implements StandardModel, MonteCarloInterface, ActionValueInterface {
   static final Scalar BACK = RealScalar.ZERO;
   static final Scalar END = RealScalar.ONE;
   static final Scalar END_PROB = RealScalar.of(0.1);

@@ -3,6 +3,7 @@ package ch.alpine.surich.airport;
 
 import java.util.List;
 
+import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StandardModel;
@@ -27,7 +28,7 @@ import ch.alpine.tensor.sca.Ramp;
  * from the airport to the center. Driving without passenger to the other node costs 10CHF. Driving from
  * the airport to the center with a customers gives 30CHF reward instead. Parking at the airport for one
  * time step at the airport costs 5CHF. */
-public class Airport implements StandardModel, MonteCarloInterface {
+public class Airport implements StandardModel, MonteCarloInterface, ActionValueInterface {
   static final int LASTT = 4;
   static final int VEHICLES = 5;
   private static final Scalar REBALANCE_COST = RealScalar.of(-10);

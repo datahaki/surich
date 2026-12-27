@@ -3,6 +3,7 @@ package ch.alpine.surich.ch06.maxbias;
 
 import java.util.List;
 
+import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StandardModel;
@@ -19,7 +20,7 @@ import ch.alpine.tensor.pdf.c.NormalDistribution;
 /** Example 6.7 p.134: Maximization bias
  * 
  * Credit: Hado van Hasselt (2010, 2011) */
-public class Maxbias implements StandardModel, MonteCarloInterface {
+public class Maxbias implements StandardModel, MonteCarloInterface, ActionValueInterface {
   static final Scalar MEAN = RealScalar.of(-0.1);
   static final Scalar STATE_A = RealScalar.of(2);
   static final Scalar STATE_B = RealScalar.of(1);

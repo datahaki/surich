@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.UnaryOperator;
 
-import ch.alpine.subare.api.FullDiscreteModel;
+import ch.alpine.subare.api.StandardModel;
 import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.pol.PolicyType;
@@ -31,7 +31,7 @@ public enum StateActionRasters {
    * @param qsa scaled to contain values in the interval [0, 1]
    * @return */
   public static Tensor _render1(StateActionRaster stateActionRaster, DiscreteQsa qsa) {
-    FullDiscreteModel discreteModel = stateActionRaster.discreteModel();
+    StandardModel discreteModel = stateActionRaster.discreteModel();
     Dimension dimension = stateActionRaster.dimensionStateActionRaster();
     Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, dimension.height, dimension.width);
     for (Tensor state : discreteModel.states())

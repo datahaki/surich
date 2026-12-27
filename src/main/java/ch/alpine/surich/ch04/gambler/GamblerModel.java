@@ -4,6 +4,7 @@ package ch.alpine.surich.ch04.gambler;
 
 import java.util.List;
 
+import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.MonteCarloInterface;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StandardModel;
@@ -26,7 +27,7 @@ import ch.alpine.tensor.red.Min;
  * or the terminal cash has been reached
  * 
  * [no further references are provided in the book] */
-public class GamblerModel implements StandardModel, MonteCarloInterface {
+public class GamblerModel implements StandardModel, MonteCarloInterface, ActionValueInterface {
   private final Tensor states;
   private final Scalar last;
   private final Scalar P_win;
