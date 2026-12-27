@@ -6,6 +6,7 @@ import java.util.List;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaResult;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -41,12 +42,10 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
   }
 
   // ---
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return Boole.of(action.equals(BACK) && isTerminal(next));
   }
 
-  @Override // from MoveInterface
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -55,6 +54,12 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
     if (COINFLIP.tossHead())
       return END; // END is used as state
     return BACK; // BACK is used as state
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

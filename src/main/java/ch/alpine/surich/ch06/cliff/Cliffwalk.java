@@ -3,6 +3,7 @@ package ch.alpine.surich.ch06.cliff;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -72,7 +73,6 @@ public class Cliffwalk extends DeterministicStandardModel implements MonteCarloI
   }
 
   // ---
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     if (isTerminal(next))
       return Boole.of(!isTerminal(state));
@@ -82,7 +82,6 @@ public class Cliffwalk extends DeterministicStandardModel implements MonteCarloI
     return PRICE_MOVE; // -1 until goal is reached
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return GOAL;
@@ -92,6 +91,12 @@ public class Cliffwalk extends DeterministicStandardModel implements MonteCarloI
     if (isCliff(next))
       return START;
     return next;
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   boolean isCliff(Tensor coord) {

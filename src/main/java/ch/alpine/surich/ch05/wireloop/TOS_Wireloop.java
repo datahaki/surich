@@ -5,7 +5,6 @@ import java.time.Duration;
 
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.io.ani.ImageIconRecorder;
-import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.subare.pol.PolicyBase;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.pol.StateActionCounter;
@@ -32,9 +31,9 @@ enum TOS_Wireloop {
   static void run(SarsaType sarsaType) throws Exception {
     String name = "wire4";
     System.out.println(sarsaType);
-    RewardInterface wireloopReward = Wireloops.freeSteps();
-    wireloopReward = Wireloops.constantCost();
-    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, wireloopReward);
+    RewardFunc rewardInterface = Wireloops.freeSteps();
+    rewardInterface = Wireloops.constantCost();
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, rewardInterface);
     // Gambler gambler = new Gambler(20, RealScalar.of(.4));
     final DiscreteQsa ref = WireloopHelper.getOptimalQsa(wireloop);
     FeatureMapper mapper = ExactFeatureMapper.of(wireloop);

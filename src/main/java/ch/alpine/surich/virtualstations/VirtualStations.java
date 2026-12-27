@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -123,7 +124,6 @@ public class VirtualStations implements MonteCarloInterface {
     return Scalars.intValueExact(action.Get(linkToIndex.get(from).get(to)));
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state)) {
       Chop.NONE.requireClose(action, Tensors.vector(0));
@@ -168,11 +168,16 @@ public class VirtualStations implements MonteCarloInterface {
     return Join.of(Tensors.vector(state.Get(0).number().intValue() + 1), newState);
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     Scalar availabilityCost = RealScalar.of(NVNODES).subtract(Total.of(next.extract(1, next.length()))).multiply(AVAILABILITY_COST);
     Scalar rebalancingCost = Total.ofVector(action).multiply(REBALANCE_COST);
     return availabilityCost.add(rebalancingCost);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   @Override

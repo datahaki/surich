@@ -3,6 +3,7 @@ package ch.alpine.surich.ch03.grid;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -46,7 +47,6 @@ public class Ch03Gridworld extends DeterministicStandardModel implements MonteCa
     return RealScalar.of(0.9);
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     if (state.equals(WARP1_ANTE))
       return RealScalar.of(10);
@@ -59,13 +59,18 @@ public class Ch03Gridworld extends DeterministicStandardModel implements MonteCa
         : RealScalar.ONE.negate();
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (state.equals(WARP1_ANTE))
       return WARP1_POST;
     if (state.equals(WARP2_ANTE))
       return WARP2_POST;
     return state.add(action).maps(CLIP);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   @Override // from MonteCarloInterface

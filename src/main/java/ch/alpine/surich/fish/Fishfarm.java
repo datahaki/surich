@@ -4,6 +4,7 @@ package ch.alpine.surich.fish;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -51,7 +52,6 @@ class Fishfarm extends DeterministicStandardModel implements MonteCarloInterface
   }
 
   // ---
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -72,7 +72,6 @@ class Fishfarm extends DeterministicStandardModel implements MonteCarloInterface
     return Round.FUNCTION.apply(res.multiply(max));
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     if (isTerminal(state))
       return RealScalar.ZERO;
@@ -84,6 +83,12 @@ class Fishfarm extends DeterministicStandardModel implements MonteCarloInterface
         ? RealScalar.ZERO
         : RealScalar.of(-1000);
     return fish.add(penalty);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

@@ -11,6 +11,7 @@ import ch.alpine.extern.ArgMax;
 import ch.alpine.extern.Serialization;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.UnitVector;
@@ -51,8 +52,9 @@ public class LiveLearn {
             ? random.nextInt(actions.length())
             : ArgMax.of(Qs);
         Tensor action = actions.Get(argmax);
-        Tensor s_next = monteCarloInterface.move(s_prev, action);
-        Scalar target = monteCarloInterface.reward(s_prev, action, s_next);
+        SaSample saSample = monteCarloInterface.saSample(s_prev, action);
+        Tensor s_next = saSample.next();
+        Scalar target = saSample.reward();
         boolean done = monteCarloInterface.isTerminal(s_next);
         if (!done)
           target = target.add(Max.of(netTarget.forward(s_next)).multiply(monteCarloInterface.gamma()));

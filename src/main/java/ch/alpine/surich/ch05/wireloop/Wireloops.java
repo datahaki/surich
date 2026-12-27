@@ -1,7 +1,6 @@
 // code by jph
 package ch.alpine.surich.ch05.wireloop;
 
-import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -14,14 +13,14 @@ public enum Wireloops {
   /** steps don't cost anything
    * 
    * @return constant zero */
-  public static RewardInterface freeSteps() {
+  public static RewardFunc freeSteps() {
     return (_, _, _) -> RealScalar.ZERO;
   }
 
   /** steps are more expensive than reward along x
    * 
    * @return constant zero */
-  public static RewardInterface constantCost() {
+  public static RewardFunc constantCost() {
     return (_, _, _) -> RealScalar.of(-1.4); // -1.2
   }
 

@@ -5,7 +5,6 @@ import java.time.Duration;
 
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.io.ani.ImageIconRecorder;
-import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.subare.pol.EGreedyPolicy;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.pol.PolicyType;
@@ -24,9 +23,9 @@ enum SES_Wireloop {
   static void handle(SarsaType sarsaType, int nstep, int batches) throws Exception {
     System.out.println(sarsaType);
     String name = "wire5";
-    RewardInterface wireloopReward = Wireloops.freeSteps();
-    wireloopReward = Wireloops.constantCost();
-    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, wireloopReward);
+    RewardFunc rewardInterface = Wireloops.freeSteps();
+    rewardInterface = Wireloops.constantCost();
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, rewardInterface);
     WireloopRaster wireloopRaster = new WireloopRaster(wireloop);
     DiscreteQsa ref = WireloopHelper.getOptimalQsa(wireloop);
     DiscreteQsa qsa = DiscreteQsa.build(wireloop);

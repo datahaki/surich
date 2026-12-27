@@ -4,12 +4,12 @@ package ch.alpine.surich.demo;
 import java.util.function.Supplier;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
-import ch.alpine.subare.mod.RewardInterface;
 import ch.alpine.surich.airport.Airport;
 import ch.alpine.surich.ch04.gambler.GamblerModel;
 import ch.alpine.surich.ch04.grid.Ch04Gridworld;
 import ch.alpine.surich.ch05.infvar.InfiniteVariance;
 import ch.alpine.surich.ch05.racetrack.RacetrackHelper;
+import ch.alpine.surich.ch05.wireloop.RewardFunc;
 import ch.alpine.surich.ch05.wireloop.WireloopHelper;
 import ch.alpine.surich.ch05.wireloop.Wireloops;
 import ch.alpine.surich.ch06.cliff.Cliffwalk;
@@ -27,19 +27,19 @@ public enum MonteCarloExamples implements Supplier<MonteCarloInterface> {
   MAZE2(() -> DynamazeHelper.original("maze2")), //
   MAZE5(() -> DynamazeHelper.create5(3)), //
   WIRELOOP_4(() -> {
-    RewardInterface wireloopReward = Wireloops.freeSteps();
-    wireloopReward = Wireloops.constantCost();
-    return WireloopHelper.create("wire4", Wireloops::id_x, wireloopReward);
+    RewardFunc rewardInterface = Wireloops.freeSteps();
+    rewardInterface = Wireloops.constantCost();
+    return WireloopHelper.create("wire4", Wireloops::id_x, rewardInterface);
   }), //
   WIRELOOP_5(() -> {
-    RewardInterface wireloopReward = Wireloops.freeSteps();
-    wireloopReward = Wireloops.constantCost();
-    return WireloopHelper.create("wire5", Wireloops::id_x, wireloopReward);
+    RewardFunc rewardInterface = Wireloops.freeSteps();
+    rewardInterface = Wireloops.constantCost();
+    return WireloopHelper.create("wire5", Wireloops::id_x, rewardInterface);
   }), //
   WIRELOOP_C(() -> {
-    RewardInterface wireloopReward = Wireloops.freeSteps();
-    wireloopReward = Wireloops.constantCost();
-    return WireloopHelper.create("wirec", Wireloops::id_x, wireloopReward);
+    RewardFunc rewardInterface = Wireloops.freeSteps();
+    rewardInterface = Wireloops.constantCost();
+    return WireloopHelper.create("wirec", Wireloops::id_x, rewardInterface);
   }), //
   GRIDWORLD(Ch04Gridworld::new), //
   INFINITEVARIANCE(InfiniteVariance::new), //

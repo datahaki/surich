@@ -8,6 +8,8 @@ import java.util.Map;
 import ch.alpine.subare.math.Index;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
+import ch.alpine.subare.util.MoveModel;
 import ch.alpine.subare.util.StateActionMap;
 import ch.alpine.subare.util.StateActionMaps;
 import ch.alpine.tensor.RealScalar;
@@ -38,7 +40,7 @@ import ch.alpine.tensor.sca.Clips;
  * References:
  * Barto, Bradtke, and Singh (1995)
  * Gardner (1973) */
-public class Racetrack extends DeterministicStandardModel implements MonteCarloInterface {
+public class Racetrack extends DeterministicStandardModel implements MonteCarloInterface, MoveModel {
   static final Tensor WHITE = Tensors.vector(255, 255, 255, 255);
   static final Tensor RED = Tensors.vector(255, 0, 0, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);
@@ -154,7 +156,7 @@ public class Racetrack extends DeterministicStandardModel implements MonteCarloI
     return q.subtract(p).multiply(scalar).add(p);
   }
 
-  @Override // from MoveInterface
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -173,7 +175,6 @@ public class Racetrack extends DeterministicStandardModel implements MonteCarloI
   }
 
   // boolean
-  @Override // from RewardInterface
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     if (!isTerminal(state) && isTerminal(next))
       if (next.equals(STATE_COLLISION))
@@ -182,6 +183,12 @@ public class Racetrack extends DeterministicStandardModel implements MonteCarloI
       return RealScalar.ZERO;
     // if (integrate(state, action).equals(next))
     return MINUS_ONE;
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   boolean isStart(Tensor state) {

@@ -4,6 +4,7 @@ package ch.alpine.surich.bus;
 import java.awt.Dimension;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.TerminalInterface;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -45,7 +46,6 @@ class Charger extends DeterministicStandardModel implements TerminalInterface {
     return RealScalar.ONE;
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -58,7 +58,6 @@ class Charger extends DeterministicStandardModel implements TerminalInterface {
     return next;
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     final int capacity = Scalars.intValueExact(state.Get(1));
     if (isTerminal(next)) {
@@ -74,6 +73,12 @@ class Charger extends DeterministicStandardModel implements TerminalInterface {
       // TODO possibly make terminal
       total = total.add(RealScalar.of(-20));
     return total;
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   @Override // from TerminalInterface

@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import ch.alpine.subare.mod.SaResult;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.SampleModel;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
@@ -91,7 +92,6 @@ public class CarRental implements StandardModel, SampleModel {
   }
 
   // ---
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     Tensor morning = night_move(state, action);
     Scalar n1_in = RandomVariate.of(d1_in);
@@ -108,7 +108,6 @@ public class CarRental implements StandardModel, SampleModel {
     return morning.maps(CLIP);
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     Scalar sum = Abs.FUNCTION.apply((Scalar) action).multiply(MOVE_CAR_COST);
     Tensor morning = night_move(state, action).unmodifiable();
@@ -155,6 +154,12 @@ public class CarRental implements StandardModel, SampleModel {
       list.add(new SaResult(reward, next, _transitionProbability(state, action, next)));
     }
     return list;
+  }
+  
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   static final int LOOK = 5;

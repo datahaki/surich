@@ -4,6 +4,7 @@ package ch.alpine.surich.dql.tic;
 import java.util.stream.IntStream;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -80,7 +81,6 @@ class TicTacToe implements MonteCarloInterface {
     return RealScalar.of(-0.99);
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     int a = ((Scalar) action).number().intValue();
     Tensor next = state.negate();
@@ -88,9 +88,14 @@ class TicTacToe implements MonteCarloInterface {
     return next;
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return Boole.of(new Board(next).isWon());
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   @Override

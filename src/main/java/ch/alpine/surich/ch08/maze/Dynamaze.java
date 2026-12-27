@@ -6,6 +6,7 @@ import java.util.List;
 import ch.alpine.subare.math.Index;
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -75,15 +76,19 @@ class Dynamaze extends DeterministicStandardModel implements MonteCarloInterface
   }
 
   // ---
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     Tensor next = state.add(action);
     return statesIndex.containsKey(next) ? next : state;
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return Boole.of(!isTerminal(state) && isTerminal(next));
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

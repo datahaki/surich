@@ -7,6 +7,7 @@ import java.util.List;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaResult;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -72,7 +73,6 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
   }
 
   // ---
-  @Override
   public Tensor move(Tensor state, Tensor action) { // non-deterministic
     if (coinflip.tossHead()) // win
       return state.add(action);
@@ -90,11 +90,16 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
         new SaResult(RealScalar.ZERO, state.subtract(action), RealScalar.ONE.subtract(P_win)));
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) { // deterministic
     return isTerminal(state) //
         ? RealScalar.ZERO
         : KroneckerDelta.of(next, last);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

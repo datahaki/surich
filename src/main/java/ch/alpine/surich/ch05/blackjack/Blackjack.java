@@ -4,6 +4,7 @@ package ch.alpine.surich.ch05.blackjack;
 import java.util.concurrent.ThreadLocalRandom;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -60,7 +61,6 @@ public class Blackjack implements MonteCarloInterface {
   }
 
   // ---
-  @Override // from MoveInterface
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -105,12 +105,18 @@ public class Blackjack implements MonteCarloInterface {
     return next;
   }
 
-  @Override // from RewardInterface
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return !isTerminal(state) && isTerminal(next) //
         ? next.Get(0) // transition into terminal state
         : RealScalar.ZERO;
   }
+  
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
+  }
+
 
   // ---
   @Override // from MonteCarloInterface

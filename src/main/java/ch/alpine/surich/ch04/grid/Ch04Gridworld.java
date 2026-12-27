@@ -5,6 +5,7 @@ import java.util.function.Predicate;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -47,18 +48,22 @@ public class Ch04Gridworld extends DeterministicStandardModel implements MonteCa
   }
 
   // ---
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor stateS) {
     return isTerminal(state) //
         ? RealScalar.ZERO
         : NEGATIVE_ONE;
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     return isTerminal(state) //
         ? state
         : state.add(action).maps(CLIP);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

@@ -8,7 +8,7 @@ import java.util.Set;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
-import ch.alpine.subare.mod.RewardInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -38,16 +38,16 @@ public class Wireloop extends DeterministicStandardModel implements MonteCarloIn
   // ---
   private final Tensor image;
   private final TensorScalarFunction function;
-  private final RewardInterface wireloopReward;
+  private final RewardFunc rewardInterface;
   private final Tensor states = Tensors.empty();
   private final Set<Tensor> startStates = new HashSet<>();
   private final Set<Tensor> endStates = new HashSet<>();
   // private final StateActionMap stateActionMap = StateActionMap.empty();
 
-  public Wireloop(Tensor image, TensorScalarFunction function, RewardInterface wireloopReward) {
+  public Wireloop(Tensor image, TensorScalarFunction function, RewardFunc rewardInterface) {
     this.image = Objects.requireNonNull(image);
     this.function = function;
-    this.wireloopReward = wireloopReward;
+    this.rewardInterface = rewardInterface;
     // System.out.println(Dimensions.of(image));
     List<Integer> dims = Dimensions.of(image);
     for (int y = 0; y < dims.get(0); ++y)
@@ -84,18 +84,22 @@ public class Wireloop extends DeterministicStandardModel implements MonteCarloIn
   }
 
   // ---
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     return state.add(action);
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     if (isTerminal(state))
       return RealScalar.ZERO;
     if (startStates.contains(state) && endStates.contains(next))
       return function.apply(next);
-    return wireloopReward.reward(state, action, next);
+    return rewardInterface.reward(state, action, next);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

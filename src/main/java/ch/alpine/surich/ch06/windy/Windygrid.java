@@ -3,6 +3,8 @@ package ch.alpine.surich.ch06.windy;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
+import ch.alpine.subare.util.MoveModel;
 import ch.alpine.subare.util.StateActionMap;
 import ch.alpine.subare.util.StateActionMaps;
 import ch.alpine.tensor.RealScalar;
@@ -18,7 +20,7 @@ import ch.alpine.tensor.sca.Clips;
 /** Example 6.5 p.130: Windy Gridworld
  * 
  * Credit: Tom Kalt */
-public class Windygrid extends DeterministicStandardModel implements MonteCarloInterface {
+public class Windygrid extends DeterministicStandardModel implements MonteCarloInterface, MoveModel {
   static final Scalar NEGATIVE_ONE = RealScalar.ONE.negate();
   static final int NX = 10;
   static final int NY = 7;
@@ -78,14 +80,12 @@ public class Windygrid extends DeterministicStandardModel implements MonteCarloI
   }
 
   // ---
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return isTerminal(next) //
         ? RealScalar.ZERO
         : NEGATIVE_ONE; // -1 until goal is reached
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -98,6 +98,12 @@ public class Windygrid extends DeterministicStandardModel implements MonteCarloI
     next.set(CLIP_X, 0);
     next.set(CLIP_Y, 1);
     return next;
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

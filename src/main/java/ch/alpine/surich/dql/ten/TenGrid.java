@@ -3,6 +3,7 @@ package ch.alpine.surich.dql.ten;
 
 import ch.alpine.subare.mod.DeterministicStandardModel;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -43,18 +44,22 @@ class TenGrid extends DeterministicStandardModel implements MonteCarloInterface 
     return GAMMA;
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     return isTerminal(state) //
         ? state
         : state.add(action).maps(CLIP_STATE);
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return isTerminal(state) //
         ? RealScalar.ZERO
         : RealScalar.of(isTerminal(next) ? 10 : -1);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   @Override

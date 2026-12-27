@@ -3,6 +3,7 @@ package ch.alpine.surich.ch06.walk;
 
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -47,18 +48,22 @@ class Randomwalk implements MonteCarloInterface {
   }
 
   // ---
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return Boole.of(!isTerminal(state) && next.equals(terminate2));
   }
 
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
     return COINFLIP.tossHead() //
         ? state.add(RealScalar.ONE)
         : state.subtract(RealScalar.ONE);
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

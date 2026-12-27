@@ -5,6 +5,7 @@ import java.util.List;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaResult;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -52,7 +53,6 @@ public class Maxbias implements StandardModel, MonteCarloInterface {
   }
 
   // ---
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (state.equals(STATE_A))
       return state.add(action);
@@ -70,11 +70,16 @@ public class Maxbias implements StandardModel, MonteCarloInterface {
     return List.of(new SaResult(RealScalar.ZERO, state, RealScalar.ONE));
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     return state.equals(STATE_B) //
         ? RandomVariate.of(distribution)
         : RealScalar.ZERO;
+  }
+
+  @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    return new SaSample(reward(state, action, next), next);
   }
 
   // ---

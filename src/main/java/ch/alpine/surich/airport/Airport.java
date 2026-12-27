@@ -5,6 +5,7 @@ import java.util.List;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaResult;
+import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -85,8 +86,14 @@ public class Airport implements StandardModel, MonteCarloInterface {
     Scalar reward = _expectedReward(state, action);
     return List.of(new SaResult(reward, next, RealScalar.ONE));
   }
-
+  
   @Override
+  public SaSample saSample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    Scalar reward = _expectedReward(state, action);
+    return new SaSample(reward, next);
+  }
+
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state)) {
       Chop.NONE.requireClose(action, Tensors.of(RealScalar.ZERO));
@@ -97,7 +104,6 @@ public class Airport implements StandardModel, MonteCarloInterface {
     return state.add(shift);
   }
 
-  @Override
   public Scalar reward(Tensor state, Tensor action, Tensor next) { // deterministic
     if (isTerminal(state))
       return RealScalar.ZERO;
