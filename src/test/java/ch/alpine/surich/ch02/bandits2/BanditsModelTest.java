@@ -19,7 +19,7 @@ class BanditsModelTest {
   void testMean() {
     int num = 10;
     BanditsModel banditsModel = new BanditsModel(num);
-    Tensor means = Tensors.vector(k -> banditsModel.expectedReward(BanditsModel.START, RealScalar.of(k)), num);
+    Tensor means = Tensors.vector(k -> banditsModel.saResult(BanditsModel.START, RealScalar.of(k)).get(0).expectedReward(), num);
     Chop._10.requireAllZero(Mean.of(means));
     Tensor starts = banditsModel.startStates();
     assertEquals(starts.length(), 1);

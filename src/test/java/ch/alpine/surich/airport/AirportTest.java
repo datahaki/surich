@@ -35,7 +35,7 @@ class AirportTest {
     Airport airport = Airport.INSTANCE;
     assertTrue(airport.isTerminal(Tensors.vector(Airport.LASTT, 0, Airport.VEHICLES)));
     assertEquals(airport.actions(Tensors.vector(Airport.LASTT, 0, Airport.VEHICLES)), Array.zeros(1, 1));
-    assertEquals(airport.expectedReward(Tensors.vector(Airport.LASTT, 0, Airport.VEHICLES), Tensors.of(RealScalar.ZERO)), RealScalar.ZERO);
+    assertEquals(airport._expectedReward(Tensors.vector(Airport.LASTT, 0, Airport.VEHICLES), Tensors.of(RealScalar.ZERO)), RealScalar.ZERO);
     assertEquals(
         airport.reward(Tensors.vector(Airport.LASTT, 0, Airport.VEHICLES), Tensors.of(RealScalar.ZERO), Tensors.vector(Airport.LASTT, 0, Airport.VEHICLES)),
         RealScalar.ZERO);
@@ -52,7 +52,7 @@ class AirportTest {
     for (Tensor action : actions) {
       Tensor next = airport.move(state, action);
       assertEquals(next.get(0), RealScalar.of(2));
-      Scalar R = airport.expectedReward(state, action);
+      Scalar R = airport._expectedReward(state, action);
       Scalar total = IntStream.range(0, probes) //
           .mapToObj(_ -> airport.reward(state, action, next)) //
           .reduce(Scalar::add).orElseThrow();

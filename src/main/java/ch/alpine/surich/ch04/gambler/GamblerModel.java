@@ -2,8 +2,11 @@
 // inspired by Shangtong Zhang
 package ch.alpine.surich.ch04.gambler;
 
+import java.util.List;
+
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaResult;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -75,6 +78,17 @@ public class GamblerModel implements StandardModel, MonteCarloInterface {
     if (coinflip.tossHead()) // win
       return state.add(action);
     return state.subtract(action);
+  }
+
+  @Override
+  public List<SaResult> saResult(Tensor state, Tensor action) {
+    Tensor nwin = state.add(action);
+    Scalar reward = isTerminal(state) //
+        ? RealScalar.ZERO
+        : KroneckerDelta.of(nwin, last);
+    return List.of( //
+        new SaResult(reward, nwin, P_win), //
+        new SaResult(RealScalar.ZERO, state.subtract(action), RealScalar.ONE.subtract(P_win)));
   }
 
   @Override

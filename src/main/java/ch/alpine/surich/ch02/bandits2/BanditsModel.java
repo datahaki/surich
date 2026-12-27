@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaResult;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -85,6 +86,18 @@ class BanditsModel implements StandardModel, MonteCarloInterface {
   @Override // from MonteCarloInterface
   public Tensor startStates() {
     return Tensors.of(START);
+  }
+
+  @Override
+  public List<SaResult> saResult(Tensor state, Tensor action) {
+    Scalar reward;
+    if (isTerminal(state))
+      reward = RealScalar.ZERO;
+    else {
+      int index = Scalars.intValueExact((Scalar) action);
+      reward = Mean.of(distributions.get(index));
+    }
+    return List.of(new SaResult(reward, END, RealScalar.ONE));
   }
 
   // ---

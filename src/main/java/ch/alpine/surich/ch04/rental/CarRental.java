@@ -2,8 +2,13 @@
 // inspired by Shangtong Zhang
 package ch.alpine.surich.ch04.rental;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import ch.alpine.subare.mod.SaResult;
 import ch.alpine.subare.mod.SampleModel;
 import ch.alpine.subare.mod.StandardModel;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -137,10 +142,27 @@ public class CarRental implements StandardModel, SampleModel {
   // ---
   @Override
   public Scalar expectedReward(Tensor state, Tensor action) {
+    return _expectedReward(state, action);
+  }
+
+  Scalar _expectedReward(Tensor state, Tensor action) {
     Scalar sum = RealScalar.ZERO;
     for (Tensor next : transitions(state, action))
+      // FIXME this is probably wrong since each "next" has the same weight !?
       sum = sum.add(expectedReward(state, action, next));
     return sum;
+  }
+
+  @Override
+  public List<SaResult> saResult(Tensor state, Tensor action) {
+    List<SaResult> list = new ArrayList<>();
+    Tensor transitions = transitions(state, action);
+    for (Tensor next : transitions) {
+      Scalar reward = expectedReward(state, action, next);
+      // FIXME each transition has the same weight
+      list.add(new SaResult(reward, next, Rational.of(1, transitions.length())));
+    }
+    return list;
   }
 
   static final int LOOK = 5;

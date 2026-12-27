@@ -1,8 +1,11 @@
 // code by jph
 package ch.alpine.surich.ch05.infvar;
 
+import java.util.List;
+
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaResult;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -15,22 +18,22 @@ import ch.alpine.tensor.red.KroneckerDelta;
 public class InfiniteVariance implements StandardModel, MonteCarloInterface {
   static final Scalar BACK = RealScalar.ZERO;
   static final Scalar END = RealScalar.ONE;
-  static final Scalar PROB = RealScalar.of(0.1);
-  private static final Tensor states = Tensors.vector(0, 1).unmodifiable();
-  private static final Tensor actions = Tensors.of(BACK, END).unmodifiable(); // increment
-  private static final Coinflip coinflip = Coinflip.of(PROB);
+  static final Scalar END_PROB = RealScalar.of(0.1);
+  private static final Tensor STATES = Tensors.of(BACK, END).unmodifiable();
+  private static final Tensor ACTIONS = Tensors.of(BACK, END).unmodifiable(); // increment
+  private static final Coinflip COINFLIP = Coinflip.of(END_PROB);
   public static final InfiniteVariance INSTANCE = new InfiniteVariance();
 
   @Override
   public Tensor states() {
-    return states;
+    return STATES;
   }
 
   @Override
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
         ? Tensors.of(END)
-        : actions;
+        : ACTIONS;
   }
 
   @Override
@@ -50,12 +53,22 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
       return state;
     if (action.equals(END))
       return END; // END is used as state
-    if (coinflip.tossHead()) // TODO check if this is the model
-      return BACK; // BACK is used as state
-    return END; // END is used as state
+    if (COINFLIP.tossHead())
+      return END; // END is used as state
+    return BACK; // BACK is used as state
   }
 
   // ---
+  @Override
+  public List<SaResult> saResult(Tensor state, Tensor action) {
+    if (isTerminal(state) || action.equals(END))
+      return List.of(new SaResult(RealScalar.ZERO, END, RealScalar.ONE));
+    return List.of( //
+        new SaResult(RealScalar.ZERO, BACK, RealScalar.ONE.subtract(END_PROB)), //
+        new SaResult(RealScalar.ONE, END, END_PROB) //
+    );
+  }
+
   @Override // from MonteCarloInterface
   public Tensor startStates() {
     return Tensors.vector(0);
@@ -82,14 +95,14 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
       return KroneckerDelta.of(END, next);
     // action == BACK
     return next.equals(BACK) //
-        ? RealScalar.ONE.subtract(PROB)
-        : PROB;
+        ? RealScalar.ONE.subtract(END_PROB)
+        : END_PROB;
   }
 
   @Override // from ActionValueInterface
   public Scalar expectedReward(Tensor state, Tensor action) {
     if (state.equals(BACK) && action.equals(BACK))
-      return PROB; // 0.1 * 1
+      return END_PROB; // 0.1 * 1
     return RealScalar.ZERO;
   }
 }

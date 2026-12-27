@@ -69,7 +69,7 @@ class CarRentalTest {
     Tensor state = Tensors.vector(3, 2);
     Tensor action = RealScalar.of(0);
     @SuppressWarnings("unused")
-    Scalar reward = carRental.expectedReward(state, action);
+    Scalar reward = carRental._expectedReward(state, action);
     // System.out.println("rewardTotal=" + reward);
   }
 

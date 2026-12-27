@@ -1,7 +1,10 @@
 // code by fluric
 package ch.alpine.surich.airport;
 
+import java.util.List;
+
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaResult;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -77,6 +80,13 @@ public class Airport implements StandardModel, MonteCarloInterface {
 
   // ---
   @Override
+  public List<SaResult> saResult(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    Scalar reward = _expectedReward(state, action);
+    return List.of(new SaResult(reward, next, RealScalar.ONE));
+  }
+
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state)) {
       Chop.NONE.requireClose(action, Tensors.of(RealScalar.ZERO));
@@ -116,6 +126,10 @@ public class Airport implements StandardModel, MonteCarloInterface {
   // ---
   @Override
   public Scalar expectedReward(Tensor state, Tensor action) {
+    return _expectedReward(state, action);
+  }
+
+  Scalar _expectedReward(Tensor state, Tensor action) {
     if (isTerminal(state))
       return RealScalar.ZERO;
     // deal with rebalancing costs

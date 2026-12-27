@@ -1,7 +1,10 @@
 // code by jph
 package ch.alpine.surich.ch06.maxbias;
 
+import java.util.List;
+
 import ch.alpine.subare.mod.MonteCarloInterface;
+import ch.alpine.subare.mod.SaResult;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -58,6 +61,15 @@ public class Maxbias implements StandardModel, MonteCarloInterface {
     if (state.equals(STATE_B))
       return STATE_L;
     return state;
+  }
+
+  @Override
+  public List<SaResult> saResult(Tensor state, Tensor action) {
+    if (state.equals(STATE_A))
+      return List.of(new SaResult(RealScalar.ZERO, state.add(action), RealScalar.ONE));
+    if (state.equals(STATE_B))
+      return List.of(new SaResult(MEAN, STATE_L, RealScalar.ONE));
+    return List.of(new SaResult(RealScalar.ZERO, state, RealScalar.ONE));
   }
 
   @Override
