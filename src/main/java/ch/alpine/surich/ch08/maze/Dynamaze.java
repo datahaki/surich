@@ -3,7 +3,7 @@ package ch.alpine.surich.ch08.maze;
 
 import java.util.List;
 
-import ch.alpine.subare.api.DeterministicStandardModel;
+import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Index;
@@ -16,7 +16,7 @@ import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.num.Boole;
 
 /** Example 8.1 p.164: Dyna Maze */
-class Dynamaze extends DeterministicStandardModel implements SmallModel {
+class Dynamaze extends DeterministicDiscreteModel implements SmallModel {
   static final Tensor WHITE = Tensors.vector(255, 255, 255, 255);
   static final Tensor RED = Tensors.vector(255, 0, 0, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);

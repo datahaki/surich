@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.surich.ch06.windy;
 
-import ch.alpine.subare.api.DeterministicStandardModel;
+import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.util.MoveModel;
@@ -20,7 +20,7 @@ import ch.alpine.tensor.sca.Clips;
 /** Example 6.5 p.130: Windy Gridworld
  * 
  * Credit: Tom Kalt */
-public class Windygrid extends DeterministicStandardModel implements SmallModel, MoveModel {
+public class Windygrid extends DeterministicDiscreteModel implements SmallModel, MoveModel {
   static final Scalar NEGATIVE_ONE = RealScalar.ONE.negate();
   static final int NX = 10;
   static final int NY = 7;

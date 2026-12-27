@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import ch.alpine.subare.api.DeterministicStandardModel;
+import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Index;
@@ -40,7 +40,7 @@ import ch.alpine.tensor.sca.Clips;
  * References:
  * Barto, Bradtke, and Singh (1995)
  * Gardner (1973) */
-public class Racetrack extends DeterministicStandardModel implements SmallModel, MoveModel {
+public class Racetrack extends DeterministicDiscreteModel implements SmallModel, MoveModel {
   static final Tensor WHITE = Tensors.vector(255, 255, 255, 255);
   static final Tensor RED = Tensors.vector(255, 0, 0, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);

@@ -67,18 +67,38 @@ public class GamblerModel implements SmallModel, ActionValueInterface {
     return Range.of(1, Scalars.intValueExact(Min.of(stateS, last.subtract(stateS))) + 1);
   }
 
-  @Override
-  public Scalar gamma() {
-    return RealScalar.ONE;
+  @Override // from MonteCarloInterface
+  public Tensor startStates() {
+    return states.extract(1, states.length() - 1);
   }
 
   // ---
-  public Tensor move(Tensor state, Tensor action) { // non-deterministic
+  private Tensor move(Tensor state, Tensor action) { // non-deterministic
     if (coinflip.tossHead()) // win
       return state.add(action);
     return state.subtract(action);
   }
 
+  @Override
+  public StepRecord sample(Tensor state, Tensor action) {
+    Tensor next = move(state, action);
+    Scalar reward = isTerminal(state) //
+        ? RealScalar.ZERO
+        : KroneckerDelta.of(next, last);
+    return new StepRecord(state, action, reward, next, isTerminal(next));
+  }
+
+  @Override
+  public Scalar gamma() {
+    return RealScalar.ONE;
+  }
+
+  private boolean isTerminal(Tensor state) {
+    return state.equals(RealScalar.ZERO) //
+        || state.equals(last);
+  }
+
+  // ---
   @Override
   public List<SaResult> saResults(Tensor state, Tensor action) {
     Tensor nwin = state.add(action);
@@ -88,28 +108,5 @@ public class GamblerModel implements SmallModel, ActionValueInterface {
     return List.of( //
         new SaResult(reward, nwin, P_win), //
         new SaResult(RealScalar.ZERO, state.subtract(action), RealScalar.ONE.subtract(P_win)));
-  }
-
-  public Scalar reward(Tensor state, Tensor action, Tensor next) { // deterministic
-    return isTerminal(state) //
-        ? RealScalar.ZERO
-        : KroneckerDelta.of(next, last);
-  }
-
-  @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
-  }
-
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return states.extract(1, states.length() - 1);
-  }
-
-  private boolean isTerminal(Tensor state) {
-    return state.equals(RealScalar.ZERO) //
-        || state.equals(last);
   }
 }

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import ch.alpine.subare.api.DeterministicStandardModel;
+import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
@@ -24,7 +24,7 @@ import ch.alpine.tensor.api.TensorScalarFunction;
  * Kakutani (1945)
  * Hersh, and Griego (1969)
  * Doyle, and Snell (1984) */
-public class Wireloop extends DeterministicStandardModel implements SmallModel {
+public class Wireloop extends DeterministicDiscreteModel implements SmallModel {
   static final Tensor WHITE = Tensors.vector(255, 255, 255, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);
   // ---

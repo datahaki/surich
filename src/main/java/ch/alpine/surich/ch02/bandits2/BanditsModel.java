@@ -58,25 +58,8 @@ class BanditsModel implements SmallModel, ActionValueInterface {
     return actions;
   }
 
-  @Override // from DiscreteModel
-  public Scalar gamma() {
-    return RealScalar.ONE;
-  }
-
   // ---
-  public Tensor move(Tensor state, Tensor action) {
-    return END;
-  }
-
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
-    if (isTerminal(state))
-      return RealScalar.ZERO;
-    int index = Scalars.intValueExact((Scalar) action);
-    return RandomVariate.of(distributions.get(index));
-  }
-
-  // ---
-  public boolean isTerminal(Tensor state) {
+  private static boolean isTerminal(Tensor state) {
     return state.equals(END);
   }
 
@@ -85,6 +68,24 @@ class BanditsModel implements SmallModel, ActionValueInterface {
     return Tensors.of(START);
   }
 
+  @Override
+  public StepRecord sample(Tensor state, Tensor action) {
+    Scalar reward;
+    if (isTerminal(state))
+      reward = RealScalar.ZERO;
+    else {
+      int index = Scalars.intValueExact((Scalar) action);
+      reward = RandomVariate.of(distributions.get(index));
+    }
+    return new StepRecord(state, action, reward, END, true);
+  }
+
+  @Override // from DiscreteModel
+  public Scalar gamma() {
+    return RealScalar.ONE;
+  }
+
+  // ---
   @Override
   public List<SaResult> saResults(Tensor state, Tensor action) {
     Scalar reward;
@@ -95,10 +96,5 @@ class BanditsModel implements SmallModel, ActionValueInterface {
       reward = Mean.of(distributions.get(index));
     }
     return List.of(new SaResult(reward, END, RealScalar.ONE));
-  }
-
-  @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    return new StepRecord(state, action, reward(state, action, END), END, false);
   }
 }
