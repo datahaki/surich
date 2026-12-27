@@ -3,9 +3,9 @@ package ch.alpine.surich.airport;
 
 import java.util.List;
 
+import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaResult;
-import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -88,10 +88,10 @@ public class Airport implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public SaSample saSample(Tensor state, Tensor action) {
+  public StepRecord saSample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     Scalar reward = _expectedReward(state, action);
-    return new SaSample(reward, next, isTerminal(next));
+    return new StepRecord(state, action, reward, next, isTerminal(next));
   }
 
   public Tensor move(Tensor state, Tensor action) {

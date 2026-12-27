@@ -5,9 +5,8 @@ package ch.alpine.surich.ch04.rental;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.mod.SaResult;
-import ch.alpine.subare.mod.SaSample;
-import ch.alpine.subare.mod.SampleModel;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -38,7 +37,7 @@ import ch.alpine.tensor.sca.Sign;
  * the action is encoded as a 2-vector {+n, -n}
  * 
  * [no further references are provided in the book] */
-public class CarRental implements StandardModel, SampleModel {
+public class CarRental implements StandardModel {
   private static final int MAX_MOVE_OF_CARS = 5;
   private static final int RENTAL_REQUEST_FIRST_LOC = 3;
   private static final int RENTAL_REQUEST_SECOND_LOC = 4;
@@ -157,9 +156,9 @@ public class CarRental implements StandardModel, SampleModel {
   }
 
   @Override
-  public SaSample saSample(Tensor state, Tensor action) {
+  public StepRecord saSample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
-    return new SaSample(reward(state, action, next), next, false);
+    return new StepRecord(state, action, reward(state, action, next), next, false);
   }
 
   static final int LOOK = 5;

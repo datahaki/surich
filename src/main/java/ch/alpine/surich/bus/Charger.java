@@ -4,8 +4,8 @@ package ch.alpine.surich.bus;
 import java.awt.Dimension;
 
 import ch.alpine.extern.PackageTestAccess;
+import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.mod.DeterministicStandardModel;
-import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -77,9 +77,9 @@ class Charger extends DeterministicStandardModel implements StandardModel {
   }
 
   @Override
-  public SaSample saSample(Tensor state, Tensor action) {
+  public StepRecord saSample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
-    return new SaSample(reward(state, action, next), next, isTerminal(next));
+    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
   }
 
   @PackageTestAccess

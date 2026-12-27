@@ -3,10 +3,10 @@ package ch.alpine.surich.ch05.infvar;
 
 import java.util.List;
 
+import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.subare.mod.MonteCarloInterface;
 import ch.alpine.subare.mod.SaResult;
-import ch.alpine.subare.mod.SaSample;
 import ch.alpine.subare.mod.StandardModel;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -57,9 +57,9 @@ public class InfiniteVariance implements StandardModel, MonteCarloInterface {
   }
 
   @Override
-  public SaSample saSample(Tensor state, Tensor action) {
+  public StepRecord saSample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
-    return new SaSample(reward(state, action, next), next, isTerminal(next));
+    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
   }
 
   // ---
