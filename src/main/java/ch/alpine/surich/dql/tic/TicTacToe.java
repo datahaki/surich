@@ -44,7 +44,7 @@ class TicTacToe extends DeterministicDiscreteModel {
     freePos(state).forEach(i -> {
       Tensor copy = state.copy();
       copy.set(RealScalar.ONE, i);
-      Tensor min = StaticHelper.PERMUTATION.min(copy);
+      Tensor min = StaticHelper.MIN.apply(copy);
       if (set.add(min))
         actions.append(RealScalar.of(i));
     });
@@ -61,7 +61,7 @@ class TicTacToe extends DeterministicDiscreteModel {
     Tensor next = state.negate();
     Chop.NONE.requireZero(next.Get(a));
     next.set(RealScalar.of(-1), a);
-    return StaticHelper.PERMUTATION.min(next);
+    return StaticHelper.MIN.apply(next);
   }
 
   private static final Tensor ONES = Tensors.vector(1, 1, 1);
@@ -79,7 +79,7 @@ class TicTacToe extends DeterministicDiscreteModel {
     }
     {
       Tensor row = Tensor.of(IntStream.of(0, 4, 8).mapToObj(state::Get), 3);
-      Tensor col = Tensor.of(IntStream.of(2, 4, 7).mapToObj(state::Get), 3);
+      Tensor col = Tensor.of(IntStream.of(2, 4, 6).mapToObj(state::Get), 3);
       if (row.equals(ONES) || col.equals(ONES))
         return RealScalar.ONE.negate();
       if (row.equals(NEGA) || col.equals(NEGA))

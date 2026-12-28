@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.surich.dql.tic;
 
 import java.util.Random;
@@ -59,9 +60,11 @@ enum TicTacToePlay {
           int intValue = scanner.nextInt();
           Tensor action = RealScalar.of(intValue);
           StepRecord stepRecord = ticTacToe.sample(state, action);
-          if (stepRecord.isTerminal())
-            break;
           state = stepRecord.nextState();
+          if (stepRecord.isTerminal()) {
+            IO.println("you win !");
+            break;
+          }
         }
       }
     }
