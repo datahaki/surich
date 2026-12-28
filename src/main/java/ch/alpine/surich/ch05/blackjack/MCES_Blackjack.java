@@ -32,12 +32,12 @@ enum MCES_Blackjack {
     policy.setExplorationRate(LinearExplorationRate.of(batches, 0.1, 0.01));
     int episodes = 0;
     for (int index = 0; index < batches; ++index) {
-      System.out.println(index + " " + epsilon.Get(index));
+      IO.println(index + " " + epsilon.Get(index));
       for (int count = 0; count < batches; ++count) {
         episodes += ExploringStarts.batchWithReplay(blackjack, policy, mces);
       }
       imageIconRecorder.write(BlackjackHelper.joinAll(blackjack, mces.qsa()));
-      System.out.println(episodes);
+      IO.println(episodes);
     }
     AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }

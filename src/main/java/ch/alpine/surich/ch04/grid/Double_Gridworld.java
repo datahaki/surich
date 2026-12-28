@@ -36,7 +36,7 @@ class Double_Gridworld implements ManipulateProvider {
 
   @Override
   public Container getContainer() {
-    System.out.println("double " + sarsaType);
+    IO.println("double " + sarsaType);
     Ch04Gridworld gridworld = new Ch04Gridworld();
     final DiscreteQsa ref = GridworldHelper.getOptimalQsa(gridworld);
     int batches = 40;
@@ -65,14 +65,14 @@ class Double_Gridworld implements ManipulateProvider {
       imageIconRecorder.write(StateActionRasters.qsaLossRef(new GridworldRaster(gridworld), qsa1, ref));
     }
     // qsa.print(Round.toMultipleOf(DecimalScalar.of(.01)));
-    System.out.println("---");
+    IO.println("---");
     DiscreteVs vs = DiscreteUtils.createVs(gridworld, doubleSarsa.qsa());
     Policy policyVs = PolicyType.GREEDY.bestEquiprobable(gridworld, vs, null);
     EpisodeInterface ei = EpisodeKickoff.single(gridworld, policyVs);
     while (ei.hasNext()) {
       StepRecord stepRecord = ei.step();
       Tensor state = stepRecord.prevState();
-      System.out.println(state + " then " + stepRecord.action());
+      IO.println(state + " then " + stepRecord.action());
     }
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }

@@ -47,8 +47,8 @@ class Judger {
     for (int rnd = 0; rnd < 1000; ++rnd)
       judger.play();
     for (Agent a : agents)
-      System.out.println(a.getRewardAverage());
-    // System.out.println(a2.getRewardTotal());
-    // System.out.println(a3.getRewardTotal());
+      IO.println(a.getRewardAverage());
+    // IO.println(a2.getRewardTotal());
+    // IO.println(a3.getRewardTotal());
   }
 }

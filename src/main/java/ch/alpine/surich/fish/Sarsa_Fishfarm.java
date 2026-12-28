@@ -55,13 +55,13 @@ class Sarsa_Fishfarm implements ManipulateProvider {
         break;
     }
     DiscreteUtils.print(qsa, DecimalForm._2);
-    // System.out.println("---");
+    // IO.println("---");
     // Policy policy = GreedyPolicy.bestEquiprobable(cliffwalk, qsa);
     // EpisodeInterface mce = EpisodeKickoff.single(cliffwalk, policy);
     // while (mce.hasNext()) {
     // StepInterface stepRecord = mce.step();
     // Tensor state = stepRecord.prevState();
-    // System.out.println(state + " then " + stepRecord.action());
+    // IO.println(state + " then " + stepRecord.action());
     // }
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }

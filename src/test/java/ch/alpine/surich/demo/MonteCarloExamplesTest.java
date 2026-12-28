@@ -29,7 +29,7 @@ class MonteCarloExamplesTest {
   }
 
   private static void checkExampleWithSarsa(MonteCarloExamples example, boolean withTrueOnline) {
-    System.out.println("Testing: " + example.toString());
+    IO.println("Testing: " + example.toString());
     int batches = 5;
     DiscreteQsa optimalQsa = MonteCarloAnalysisShow.getOptimalQsa(example.get(), batches);
     List<MonteCarloAlgorithms> list = new ArrayList<>();
@@ -54,7 +54,7 @@ class MonteCarloExamplesTest {
   @Test
   void testExamplesWithSeveralTrials() {
     MonteCarloExamples example = MonteCarloExamples.AIRPORT;
-    System.out.println("Testing: " + example.toString());
+    IO.println("Testing: " + example.toString());
     int batches = 5;
     DiscreteQsa optimalQsa = MonteCarloAnalysisShow.getOptimalQsa(example.get(), batches);
     List<MonteCarloAlgorithms> list = new ArrayList<>();
@@ -75,7 +75,7 @@ class MonteCarloExamplesTest {
   @Test
   void testExamplesWithSeveralErrorAnalysis() {
     MonteCarloExamples example = MonteCarloExamples.AIRPORT;
-    System.out.println("Testing: " + example.toString());
+    IO.println("Testing: " + example.toString());
     int batches = 5;
     DiscreteQsa optimalQsa = MonteCarloAnalysisShow.getOptimalQsa(example.get(), batches);
     List<MonteCarloAlgorithms> list = new ArrayList<>();
@@ -104,7 +104,7 @@ class MonteCarloExamplesTest {
   }
 
   private static void checkExampleWithMC(MonteCarloExamples example) {
-    System.out.println("Testing: " + example.toString());
+    IO.println("Testing: " + example.toString());
     int batches = 10;
     DiscreteQsa optimalQsa = MonteCarloAnalysisShow.getOptimalQsa(example.get(), batches);
     List<MonteCarloAlgorithms> list = new ArrayList<>();
@@ -122,7 +122,7 @@ class MonteCarloExamplesTest {
   @Test
   void testVirtualStationExample() {
     MonteCarloExamples example = MonteCarloExamples.VIRTUALSTATIONS;
-    System.out.println("Testing: " + example.toString());
+    IO.println("Testing: " + example.toString());
     int batches = 1;
     DiscreteQsa optimalQsa = MonteCarloAnalysisShow.getOptimalQsa(example.get(), batches);
     List<MonteCarloAlgorithms> list = new ArrayList<>();

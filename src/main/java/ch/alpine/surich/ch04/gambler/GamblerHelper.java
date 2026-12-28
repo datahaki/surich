@@ -34,14 +34,14 @@ enum GamblerHelper {
 
   public static void play(GamblerModel gamblerModel, DiscreteQsa qsa) {
     DiscreteUtils.print(qsa, DecimalForm._2);
-    System.out.println("---");
+    IO.println("---");
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, qsa, null);
     EpisodeInterface mce = EpisodeKickoff.single(gamblerModel, policy, //
         gamblerModel.startStates().get(gamblerModel.startStates().length() / 2));
     while (mce.hasNext()) {
       StepRecord stepRecord = mce.step();
       Tensor state = stepRecord.prevState();
-      System.out.println(state + " then " + stepRecord.action());
+      IO.println(state + " then " + stepRecord.action());
     }
   }
 }

@@ -54,7 +54,7 @@ class TOS_Gridworld implements ManipulateProvider {
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     TableBuilder tableBuilder = new TableBuilder();
     for (int batch = 0; batch < 100; ++batch) {
-      // System.out.println("starting batch " + (index + 1) + " of " + batches);
+      // IO.println("starting batch " + (index + 1) + " of " + batches);
       policy.setQsa(trueOnlineSarsa.qsaInterface());
       ExploringStarts.batch(gridworld, policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
@@ -68,7 +68,7 @@ class TOS_Gridworld implements ManipulateProvider {
         break;
       }
     }
-    System.out.println("Time for TrueOnlineSarsa: " + timing.seconds() + "s");
+    IO.println("Time for TrueOnlineSarsa: " + timing.seconds() + "s");
     ColumnPanel columnPanel = new ColumnPanel();
     columnPanel.add(AwtUtil.iconAsLabel(imageIconRecorder.getIconImage()));
     {

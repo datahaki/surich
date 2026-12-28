@@ -41,7 +41,7 @@ public enum StateActionRasters {
           tensor.set(qsa.value(state, action), point.y(), point.x());
       }
     // Clip.UNIT.apply(scalar)
-    // System.out.println(Pretty.of(tensor));
+    // IO.println(Pretty.of(tensor));
     return tensor;
   }
 
@@ -64,7 +64,7 @@ public enum StateActionRasters {
   private static Tensor _render(StateActionRaster stateActionRaster, DiscreteQsa qsa, UnaryOperator<Tensor> uo, ColorDataGradient cdg) {
     Tensor tensor = _render1(stateActionRaster, qsa);
     tensor = uo.apply(tensor);
-    // System.out.println(Pretty.of(tensor));
+    // IO.println(Pretty.of(tensor));
     return tensor.maps(cdg);
   }
 
@@ -94,7 +94,7 @@ public enum StateActionRasters {
   public static Tensor qsaPolicyRef(StateActionRaster stateActionRaster, DiscreteQsa qsa, DiscreteQsa ref) {
     Tensor image1 = _render(stateActionRaster, DiscreteValueFunctions.rescaled(qsa));
     // return ImageResize.nearest(image1, stateActionRaster.magnify());
-    // System.out.println(image1.block(Arrays.asList(0, 0), Arrays.asList(2, 2)));
+    // IO.println(image1.block(Arrays.asList(0, 0), Arrays.asList(2, 2)));
     Policy policy = PolicyType.GREEDY.bestEquiprobable(stateActionRaster.discreteModel(), qsa, null);
     Tensor image2 = _render(stateActionRaster, policy);
     Scalar qdelta = stateActionRaster.scaleQdelta();

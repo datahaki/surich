@@ -21,7 +21,7 @@ import ch.alpine.subare.val.DiscreteQsa;
 enum SES_Wireloop {
   ;
   static void handle(SarsaType sarsaType, int nstep, int batches) throws Exception {
-    System.out.println(sarsaType);
+    IO.println(sarsaType);
     String name = "wire5";
     RewardFunc rewardInterface = Wireloops.freeSteps();
     rewardInterface = Wireloops.constantCost();
@@ -36,7 +36,7 @@ enum SES_Wireloop {
     DequeExploringStarts exploringStartsStream = new DequeExploringStarts(wireloop, nstep, sarsa) {
       @Override
       public Policy batchPolicy(int batch) {
-        System.out.println("policy update " + batchIndex());
+        IO.println("policy update " + batchIndex());
         return policy;
       }
     };

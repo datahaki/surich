@@ -52,7 +52,7 @@ class AirportShow extends ShowManipulate {
         ExploringStarts.batch(airport, policy, mces);
         XYmc.append(Tensors.of(RealScalar.of(index), DiscreteModelErrorAnalysis.LINEAR_POLICY.getError(airport, optimalQsa, mces.qsa())));
       }
-      System.out.println("time for MonteCarlo: " + timing.seconds() + "s");
+      IO.println("time for MonteCarlo: " + timing.seconds() + "s");
       // Policies.print(GreedyPolicy.bestEquiprobable(airport, mces.qsa()), airport.states());
     }
     DiscreteQsa qsaSarsa = DiscreteQsa.build(airport); // q-function for training, initialized to 0
@@ -68,7 +68,7 @@ class AirportShow extends ShowManipulate {
         ExploringStarts.batch(airport, policy, 1, sarsa);
         XYsarsa.append(Tensors.of(RealScalar.of(index), DiscreteModelErrorAnalysis.LINEAR_POLICY.getError(airport, optimalQsa, sarsa.qsa())));
       }
-      System.out.println("time for Sarsa: " + timing.seconds() + "s");
+      IO.println("time for Sarsa: " + timing.seconds() + "s");
     }
     // Policies.print(GreedyPolicy.bestEquiprobable(airport, sarsa.qsa()), airport.states());
     LearningRate learningRate = ConstantLearningRate.of(RealScalar.of(0.2));
@@ -86,7 +86,7 @@ class AirportShow extends ShowManipulate {
         DiscreteQsa toQsa = toSarsa.qsa();
         XYtoSarsa.append(Tensors.of(RealScalar.of(index), DiscreteModelErrorAnalysis.LINEAR_POLICY.getError(airport, optimalQsa, toQsa)));
       }
-      System.out.println("time for TrueOnlineSarsa: " + timing.seconds() + "s");
+      IO.println("time for TrueOnlineSarsa: " + timing.seconds() + "s");
     }
     {
       Show show = new Show();
@@ -96,7 +96,7 @@ class AirportShow extends ShowManipulate {
       return show;
     }
     // DiscreteQsa toQsa = toSarsa.qsa();
-    // System.out.println(toSarsa.getW());
+    // IO.println(toSarsa.getW());
     // toSarsa.printValues();
     // toSarsa.printPolicy();
   }

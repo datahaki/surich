@@ -32,7 +32,7 @@ class AVI_Maxbias implements VoidProvider {
     Maxbias maxbias = new Maxbias(5);
     DiscreteQsa qsa = MaxbiasHelper.getOptimalQsa(maxbias);
     DiscreteUtils.print(qsa);
-    System.out.println("---");
+    IO.println("---");
     DiscreteVs vs = DiscreteUtils.createVs(maxbias, qsa);
     DiscreteUtils.print(vs);
     return null;

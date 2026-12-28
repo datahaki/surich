@@ -47,7 +47,7 @@ public class Wireloop extends DeterministicDiscreteModel {
     this.image = Objects.requireNonNull(image);
     this.function = function;
     this.rewardInterface = rewardInterface;
-    // System.out.println(Dimensions.of(image));
+    // IO.println(Dimensions.of(image));
     List<Integer> dims = Dimensions.of(image);
     for (int y = 0; y < dims.get(0); ++y)
       for (int x = 0; x < dims.get(1); ++x) {

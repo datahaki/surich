@@ -26,13 +26,13 @@ enum RSTQP_Maxbias {
     for (int index = 0; index < 500; ++index)
       TabularSteps.batch(maxbias, rstqp, avs);
     Infoline.of(maxbias, ref, qsa);
-    System.out.println("---");
+    IO.println("---");
     ActionValueIteration avi = ActionValueIteration.of(maxbias, avs);
     avi.untilBelow(Chop._04);
     DiscreteUtils.print(avi.qsa());
     {
       Scalar error = DiscreteValueFunctions.distance(ref, avi.qsa());
-      System.out.println("avs error=" + error);
+      IO.println("avs error=" + error);
     }
   }
 }

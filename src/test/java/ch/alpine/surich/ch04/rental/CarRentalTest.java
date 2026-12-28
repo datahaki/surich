@@ -60,11 +60,11 @@ class CarRentalTest {
     Tensor action = RealScalar.of(0);
     Scalar sum = RealScalar.ZERO;
     for (Tensor next : carRental.allStates()) {
-      // System.out.println("reaching next=" + next);
+      // IO.println("reaching next=" + next);
       Scalar prob = aviUtil.transitionProbability(state, action, next);
       sum = sum.add(prob);
     }
-    // System.out.println("sum=" + sum);
+    // IO.println("sum=" + sum);
   }
 
   @Test
@@ -74,7 +74,7 @@ class CarRentalTest {
     Tensor action = RealScalar.of(0);
     @SuppressWarnings("unused")
     Scalar reward = carRental._expectedReward(state, action);
-    // System.out.println("rewardTotal=" + reward);
+    // IO.println("rewardTotal=" + reward);
   }
 
   @Test
@@ -85,7 +85,7 @@ class CarRentalTest {
     Tensor next = Tensors.vector(6, 6);
     @SuppressWarnings("unused")
     Scalar reward = carRental.expectedReward(state, action, next);
-    // System.out.println("reward=" + reward);
+    // IO.println("reward=" + reward);
   }
 
   @Test
@@ -108,6 +108,6 @@ class CarRentalTest {
     Tensor action = RealScalar.of(2);
     @SuppressWarnings("unused")
     Scalar reward = carRental.reward(state, action, Tensors.vector(12, 8));
-    // System.out.println("reward = " + reward);
+    // IO.println("reward = " + reward);
   }
 }

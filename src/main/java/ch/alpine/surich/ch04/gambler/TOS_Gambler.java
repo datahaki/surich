@@ -56,7 +56,7 @@ class TOS_Gambler implements ManipulateProvider {
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     TableBuilder tableBuilder = new TableBuilder();
     for (int batch = 0; batch < batches; ++batch) {
-      // System.out.println("batch " + batch);
+      // IO.println("batch " + batch);
       policy.setQsa(trueOnlineSarsa.qsaInterface());
       ExploringStarts.batch(gamblerModel, policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
@@ -69,7 +69,7 @@ class TOS_Gambler implements ManipulateProvider {
         break;
       }
     }
-    System.out.println("Time for TrueOnlineSarsa: " + timing.seconds() + "s");
+    IO.println("Time for TrueOnlineSarsa: " + timing.seconds() + "s");
     JPanel jPanel = new ColumnPanel();
     jPanel.add(AwtUtil.iconAsLabel(imageIconRecorder.getIconImage()));
     Show show = new Show();

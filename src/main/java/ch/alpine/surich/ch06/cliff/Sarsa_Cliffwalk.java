@@ -26,7 +26,7 @@ import ch.alpine.tensor.io.DecimalForm;
 enum Sarsa_Cliffwalk {
   ;
   static void handle(SarsaType sarsaType, int nstep, int batches) throws Exception {
-    System.out.println(sarsaType);
+    IO.println(sarsaType);
     Cliffwalk cliffwalk = new Cliffwalk(12, 4);
     CliffwalkRaster cliffwalkRaster = new CliffwalkRaster(cliffwalk);
     final DiscreteQsa ref = CliffwalkHelper.getOptimalQsa(cliffwalk);
@@ -45,13 +45,13 @@ enum Sarsa_Cliffwalk {
         break;
     }
     DiscreteUtils.print(qsa, DecimalForm._2);
-    // System.out.println("---");
+    // IO.println("---");
     // Policy policy = GreedyPolicy.bestEquiprobable(cliffwalk, qsa);
     // EpisodeInterface mce = EpisodeKickoff.single(cliffwalk, policy);
     // while (mce.hasNext()) {
     // StepInterface stepRecord = mce.step();
     // Tensor state = stepRecord.prevState();
-    // System.out.println(state + " then " + stepRecord.action());
+    // IO.println(state + " then " + stepRecord.action());
     // }
     AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }

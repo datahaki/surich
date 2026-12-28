@@ -18,15 +18,15 @@ enum Listing {
       for (int i2 = i1; i2 < size; ++i2) {
         Agent a1 = list.get(i1).get();
         Agent a2 = list.get(i2).get();
-        System.out.println("---");
+        IO.println("---");
         System.out.printf("%s\t%s%n", //
             a1, matrix.Get(i1, i2).maps(DecimalForm._3));
         System.out.printf("%s\t%s%n", //
             a2, matrix.Get(i2, i1).maps(DecimalForm._3));
       }
     }
-    System.out.println("done.");
+    IO.println("done.");
     int asd = Integer.parseInt("000123");
-    System.out.println(asd);
+    IO.println(asd);
   }
 }

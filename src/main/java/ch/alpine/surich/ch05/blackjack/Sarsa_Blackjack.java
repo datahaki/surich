@@ -23,7 +23,7 @@ import ch.alpine.tensor.io.DecimalForm;
 enum Sarsa_Blackjack {
   ;
   static void handle(SarsaType sarsaType) throws Exception {
-    System.out.println(sarsaType);
+    IO.println(sarsaType);
     final Blackjack blackjack = new Blackjack();
     int batches = 40;
     Tensor epsilon = Subdivide.of(.1, .01, batches); // only used in egreedy
@@ -35,7 +35,7 @@ enum Sarsa_Blackjack {
     Sarsa sarsa = sarsaType.sarsa(blackjack, DefaultLearningRate.of(2, 0.6), qsa, sac, policy);
     for (int index = 0; index < batches; ++index) {
       // Scalar error = DiscreteQsas.distance(qsa, ref);
-      System.out.println(index + " " + epsilon.Get(index).maps(DecimalForm._2));
+      IO.println(index + " " + epsilon.Get(index).maps(DecimalForm._2));
       // sarsa.supplyPolicy(() -> policy);
       for (int count = 0; count < 10; ++count)
         ExploringStarts.batch(blackjack, policy, sarsa);

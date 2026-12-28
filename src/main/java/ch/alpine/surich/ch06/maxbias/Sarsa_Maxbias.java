@@ -21,7 +21,7 @@ import ch.alpine.tensor.io.DecimalForm;
 enum Sarsa_Maxbias {
   ;
   static void handle(SarsaType sarsaType, int nstep) {
-    System.out.println(sarsaType);
+    IO.println(sarsaType);
     Maxbias maxbias = new Maxbias(3);
     final DiscreteQsa ref = MaxbiasHelper.getOptimalQsa(maxbias);
     int batches = 100;

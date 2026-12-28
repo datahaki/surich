@@ -139,7 +139,7 @@ public class VirtualStations implements DiscreteModel {
         exactStateMap.get(j).put(j, exactStateMap.get(j).get(j) + arrivals);
       }
     }
-    // System.out.println("After moving taxis: " + exactStateMap);
+    // IO.println("After moving taxis: " + exactStateMap);
     // serve customers
     for (int i = 0; i < NVNODES; ++i) {
       for (int j = 0; j < NVNODES; ++j) {
@@ -151,7 +151,7 @@ public class VirtualStations implements DiscreteModel {
         exactStateMap.get(i).put(j, exactStateMap.get(i).get(j) + served);
       }
     }
-    // System.out.println("After serving customers: " + exactStateMap);
+    // IO.println("After serving customers: " + exactStateMap);
     // execute action commands
     for (int i = 0; i < NVNODES; ++i) {
       for (int j = 0; j < NVNODES; ++j) {
@@ -162,7 +162,7 @@ public class VirtualStations implements DiscreteModel {
         exactStateMap.get(i).put(j, exactStateMap.get(i).get(j) + rebalanced);
       }
     }
-    // System.out.println("After executing action: " + exactStateMap);
+    // IO.println("After executing action: " + exactStateMap);
     // read new state
     Tensor newState = Tensors.vector(i -> Boole.of(0 < exactStateMap.get(i).get(i)), NVNODES);
     return Join.of(Tensors.vector(state.Get(0).number().intValue() + 1), newState);

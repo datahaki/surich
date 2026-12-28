@@ -19,7 +19,7 @@ enum AVI_Racetrack {
     ActionValueIteration avi = ActionValueIteration.of(racetrack);
     avi.untilBelow(Chop._03, 2);
     // avi.qsa().print();
-    System.out.println(Tally.sorted(avi.qsa().values()));
+    IO.println(Tally.sorted(avi.qsa().values()));
     Export.object(HomeDirectory.Ephemeral.resolve(name + ".object"), avi.qsa());
   }
 
@@ -27,7 +27,7 @@ enum AVI_Racetrack {
     String name = "track2";
     precompute(name);
     DiscreteQsa qsa = Import.object(HomeDirectory.Ephemeral.resolve(name + ".object"));
-    System.out.println(qsa.size());
+    IO.println(qsa.size());
     Racetrack racetrack = RacetrackHelper.create(name, 5);
     int c = 0;
     for (Tensor state : racetrack.allStates())
@@ -38,7 +38,7 @@ enum AVI_Racetrack {
         } catch (Exception exception) {
           // ---
         }
-    System.out.println(c + " / " + qsa.size());
+    IO.println(c + " / " + qsa.size());
     Export.of(HomeDirectory.Pictures.resolve("racetrack_qsa_avi_21_11.png"), //
         RacetrackHelper.render(racetrack, qsa, Tensors.vector(2, 1), Tensors.vector(1, 1)));
     Export.of(HomeDirectory.Pictures.resolve("racetrack_qsa_avi_21_10.png"), //

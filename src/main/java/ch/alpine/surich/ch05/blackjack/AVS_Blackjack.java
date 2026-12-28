@@ -41,7 +41,7 @@ class AVS_Blackjack implements ManipulateProvider {
     int episodes = 0;
     ActionValueStatistics avs = new ActionValueStatistics(blackjack);
     for (int index = 0; index < batches; ++index) {
-      System.out.println(index + " " + epsilon.Get(index));
+      IO.println(index + " " + epsilon.Get(index));
       for (int count = 0; count < batches; ++count) {
         episodes += ExploringStarts.batchWithReplay(blackjack, policy, mces, avs);
       }
@@ -51,7 +51,7 @@ class AVS_Blackjack implements ManipulateProvider {
           Join.of( //
               BlackjackHelper.joinAll(blackjack, mces.qsa()), //
               BlackjackHelper.joinAll(blackjack, avi.qsa())));
-      System.out.println(episodes + " " + avs.coverage());
+      IO.println(episodes + " " + avs.coverage());
     }
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }

@@ -63,14 +63,14 @@ class OptimistsArray {
     Path folder = HomeDirectory.Pictures.resolve(optimistsArray.getClass().getSimpleName() + "_" + alpha);
     Files.createDirectories(folder);
     for (int frame = 0; frame < 300; ++frame) {
-      System.out.println("frame=" + frame);
+      IO.println("frame=" + frame);
       optimistsArray.play(1);
       Tensor tensor = optimistsArray.expectedRewards().get(Tensor.ALL, Tensor.ALL, 0);
       Tensor action = optimistsArray.actionReminder();
       // ScalarSummaryStatistics scalarSummaryStatistics = tensor.flatten(-1) //
       // .map(Scalar.class::cast) //
       // .collect(ScalarSummaryStatistics.collector());
-      // System.out.println(scalarSummaryStatistics.toString());
+      // IO.println(scalarSummaryStatistics.toString());
       Tensor imageL = tensor.maps(RealScalar.ONE::add).multiply(Rational.HALF); //
       Tensor image = Join.of(1, imageL, separator, action).maps(ColorDataGradients.CLASSIC);
       Path path = folder.resolve(String.format("%04d.png", frame));

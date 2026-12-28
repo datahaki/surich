@@ -56,14 +56,14 @@ class Sarsa_Gridworld implements ManipulateProvider {
       ExploringStarts.batch(gridworld, policy, nstep, sarsa);
     }
     // qsa.print(Round.toMultipleOf(DecimalScalar.of(.01)));
-    System.out.println("---");
+    IO.println("---");
     DiscreteVs vs = DiscreteUtils.createVs(gridworld, qsa);
     Policy policyVs = PolicyType.GREEDY.bestEquiprobable(gridworld, vs, null);
     EpisodeInterface ei = EpisodeKickoff.single(gridworld, policyVs);
     while (ei.hasNext()) {
       StepRecord stepRecord = ei.step();
       Tensor state = stepRecord.prevState();
-      System.out.println(state + " then " + stepRecord.action());
+      IO.println(state + " then " + stepRecord.action());
     }
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }

@@ -30,7 +30,7 @@ enum TOS_Wireloop {
 
   static void run(SarsaType sarsaType) throws Exception {
     String name = "wire4";
-    System.out.println(sarsaType);
+    IO.println(sarsaType);
     RewardFunc rewardInterface = Wireloops.freeSteps();
     rewardInterface = Wireloops.constantCost();
     Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, rewardInterface);
@@ -49,7 +49,7 @@ enum TOS_Wireloop {
     Timing timing = Timing.started();
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     for (int batch = 0; batch < 20; ++batch) {
-      // System.out.println("batch " + batch);
+      // IO.println("batch " + batch);
       policy.setQsa(trueOnlineSarsa.qsaInterface());
       ExploringStarts.batch(wireloop, policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
@@ -61,7 +61,7 @@ enum TOS_Wireloop {
         break;
       }
     }
-    System.out.println("Time for TrueOnlineSarsa: " + timing.seconds() + "s");
+    IO.println("Time for TrueOnlineSarsa: " + timing.seconds() + "s");
     AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }
 

@@ -17,13 +17,13 @@ enum Sarsa_Bandits {
     BanditsTrain sarsa_Bandits = new BanditsTrain(banditsModel);
     LearningRate learningRate = DefaultLearningRate.of(RealScalar.of(16), RealScalar.of(1.15));
     DiscreteQsa qsa = sarsa_Bandits.train(SarsaType.ORIGINAL, 100, learningRate);
-    System.out.println("---");
-    System.out.println("true state values:");
+    IO.println("---");
+    IO.println("true state values:");
     DiscreteVs rvs = DiscreteUtils.createVs(banditsModel, sarsa_Bandits.ref);
     DiscreteUtils.print(rvs, DecimalForm._3);
-    System.out.println("estimated state values:");
+    IO.println("estimated state values:");
     DiscreteVs cvs = DiscreteUtils.createVs(banditsModel, qsa);
     DiscreteUtils.print(cvs, DecimalForm._3);
-    System.out.println(rvs.value(RealScalar.ZERO));
+    IO.println(rvs.value(RealScalar.ZERO));
   }
 }

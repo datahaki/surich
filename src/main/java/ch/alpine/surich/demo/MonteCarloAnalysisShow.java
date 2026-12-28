@@ -40,7 +40,7 @@ enum MonteCarloAnalysisShow {
 
   public static DiscreteQsa getOptimalQsa(DiscreteModel discreteModel, int batches) {
     if (Objects.isNull(discreteModel.allStates())) { // if no AVI is possible, try to approximate it
-      System.out.println("Approximating optimal QSA because the model does not implement StandardModel!");
+      IO.println("Approximating optimal QSA because the model does not implement StandardModel!");
       DiscreteQsa qsa = DiscreteQsa.build(discreteModel);
       StateActionCounter sac = new DiscreteStateActionCounter();
       PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(discreteModel, qsa, sac);
@@ -49,12 +49,12 @@ enum MonteCarloAnalysisShow {
       Timing timing = Timing.started();
       for (int index = 0; index < batches * 10; ++index)
         sarsa.executeBatch();
-      System.out.println("Time for optimal QSA approximation: " + timing.seconds() + "s");
+      IO.println("Time for optimal QSA approximation: " + timing.seconds() + "s");
       return sarsa.qsa();
     }
     Timing timing = Timing.started();
     DiscreteQsa optimalQsa = ActionValueIteration.solve(discreteModel, Chop._04);
-    System.out.println("Time for AVI: " + timing.seconds() + "s");
+    IO.println("Time for AVI: " + timing.seconds() + "s");
     return optimalQsa;
   }
 

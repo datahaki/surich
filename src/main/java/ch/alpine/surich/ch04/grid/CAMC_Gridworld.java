@@ -31,7 +31,7 @@ class CAMC_Gridworld implements ManipulateProvider {
     final int batches = 50;
     // Tensor epsilon = Subdivide.of(.2, .05, batches);
     for (int index = 0; index < batches; ++index) {
-      System.out.println(index);
+      IO.println(index);
       for (int count = 0; count < 20; ++count) {
         Policy policy = EquiprobablePolicy.create(gridworld);
         // EGreedyPolicy.bestEquiprobable(gridworld, camc.vs(), epsilon.Get(index));

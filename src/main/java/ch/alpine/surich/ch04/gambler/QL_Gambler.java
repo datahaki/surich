@@ -43,7 +43,7 @@ class QL_Gambler implements ManipulateProvider {
     StateActionCounter sac = new DiscreteStateActionCounter();
     EGreedyPolicy policyEGreedy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(gamblerModel, qsa, sac);
     policyEGreedy.setExplorationRate(LinearExplorationRate.of(batches, 0.1, 0.01));
-    // System.out.println(qsa.size());
+    // IO.println(qsa.size());
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     LearningRate learningRate = DefaultLearningRate.of(2, 0.51);
     Sarsa stepDigest = sarsaType.sarsa(gamblerModel, learningRate, qsa, sac, policyEGreedy);
@@ -55,12 +55,12 @@ class QL_Gambler implements ManipulateProvider {
       imageIconRecorder.write(StateActionRasters.qsaPolicyRef(new GamblerRaster(gamblerModel), qsa, ref));
     }
     // DiscreteUtils.print(qsa, Round._2);
-    // System.out.println("---");
+    // IO.println("---");
     EpisodeInterface mce = EpisodeKickoff.single(gamblerModel, policy);
     while (mce.hasNext()) {
       StepRecord stepRecord = mce.step();
       Tensor state = stepRecord.prevState();
-      System.out.println(state + " then " + stepRecord.action());
+      IO.println(state + " then " + stepRecord.action());
     }
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }

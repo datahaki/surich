@@ -49,14 +49,14 @@ class BanditsTrain {
       IO.println("" + index);
       Scalar error1 = Loss.accumulation(banditsModel, ref, qsa);
       error1.zero();
-      // System.out.println(index + " " + epsilon.Get(index).map(Round._2) + " " + error1.map(Round._3));
+      // IO.println(index + " " + epsilon.Get(index).map(Round._2) + " " + error1.map(Round._3));
       ExploringStarts.batch(banditsModel, policy, 1, sarsa);
     }
     return qsa;
   }
 
   DiscreteQsa handle(SarsaType sarsaType, int n) {
-    System.out.println("double " + sarsaType);
+    IO.println("double " + sarsaType);
     int batches = 100;
     Tensor epsilon = Subdivide.of(0.3, 0.01, batches); // used in egreedy
     DiscreteQsa qsa1 = DiscreteQsa.build(banditsModel);
@@ -75,15 +75,15 @@ class BanditsTrain {
     for (int index = 0; index < batches; ++index) {
       Scalar error = Loss.accumulation(banditsModel, ref, qsa1);
       if (batches - 10 < index)
-        System.out.println(index + " " + epsilon.Get(index).maps(DecimalForm._2) + " " + error.maps(DecimalForm._3));
+        IO.println(index + " " + epsilon.Get(index).maps(DecimalForm._2) + " " + error.maps(DecimalForm._3));
       policy.setQsa(doubleSarsa.qsa());
       policy.setSac(doubleSarsa.sac());
       ExploringStarts.batch(banditsModel, policy, n, doubleSarsa);
     }
-    System.out.println("---");
-    System.out.println("true state values:");
+    IO.println("---");
+    IO.println("true state values:");
     DiscreteUtils.print(DiscreteUtils.createVs(banditsModel, ref), DecimalForm._3);
-    System.out.println("estimated state values:");
+    IO.println("estimated state values:");
     DiscreteUtils.print(DiscreteUtils.createVs(banditsModel, qsa1), DecimalForm._3);
     return qsa1;
   }

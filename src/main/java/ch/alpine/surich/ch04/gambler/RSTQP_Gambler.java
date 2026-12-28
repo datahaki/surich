@@ -52,7 +52,7 @@ class RSTQP_Gambler implements ManipulateProvider {
     // avi.setMachinePrecision();
     // avi.untilBelow(RealScalar.of(.0001));
     // Scalar error = DiscreteValueFunctions.distance(ref, avi.qsa());
-    // System.out.println(error);
+    // IO.println(error);
     // Export.of(UserHome.Pictures("gambler_avs.png"),
     // // GamblerHelper.qsaPolicyRef(gambler, avi.qsa(), ref)
     // StateActionRasters.qsaPolicyRef(new GamblerRaster(gambler), qsa, ref));

@@ -28,7 +28,7 @@ enum Gambler_Ex4_04 {
     }
     Tensor values = Last.of(record);
     // .untilBelow(RealScalar.of(1e-10));
-    // System.out.println(values);
+    // IO.println(values);
     MathematicaFormat.Put.of(path.resolve("ex403_values"), values);
     MathematicaFormat.Put.of(path.resolve("ex403_record"), record);
     PolicyBase policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, vi.vs(), null);

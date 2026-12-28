@@ -26,7 +26,7 @@ import ch.alpine.surich.util.gfx.StateActionRasters;
 enum SES_Cliffwalk {
   ;
   static void handle(SarsaType sarsaType, int nstep, int batches) throws Exception {
-    System.out.println(sarsaType);
+    IO.println(sarsaType);
     Cliffwalk cliffwalk = new Cliffwalk(12, 4);
     // CliffwalkRaster cliffwalkRaster = new CliffwalkRaster(cliffwalk);
     // Gridworld gridworld = new Gridworld();
@@ -40,7 +40,7 @@ enum SES_Cliffwalk {
     DequeExploringStarts exploringStartsStream = new DequeExploringStarts(cliffwalk, nstep, sarsa) {
       @Override
       public Policy batchPolicy(int batch) {
-        System.out.println("batch " + batch);
+        IO.println("batch " + batch);
         return policy;
       }
     };

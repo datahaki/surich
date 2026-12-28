@@ -32,8 +32,8 @@ enum DynamazeHeuristic {
     DiscreteQsa nul = DiscreteQsa.build(dynamaze);
     DiscreteQsa est = create(dynamaze);
     DiscreteQsa qsa = DynamazeHelper.getOptimalQsa(dynamaze);
-    System.out.println("diff to zero      = " + DiscreteValueFunctions.distance(qsa, nul));
-    System.out.println("diff to heuristic = " + DiscreteValueFunctions.distance(qsa, est));
+    IO.println("diff to zero      = " + DiscreteValueFunctions.distance(qsa, nul));
+    IO.println("diff to heuristic = " + DiscreteValueFunctions.distance(qsa, est));
   }
 
   static void main() {

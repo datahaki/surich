@@ -125,7 +125,7 @@ public class CarRental implements DiscreteModel, ActionValueInterface {
     // TODO this is very inefficient for trajectory generation...
     while (!status) {
       if (200 < attempts) {
-        System.out.println("warning: give up");
+        IO.println("warning: give up");
         return sum;
       }
       n1_in = RandomVariate.of(d1_in);
@@ -135,7 +135,7 @@ public class CarRental implements DiscreteModel, ActionValueInterface {
       status = effective(morning, n1_in, n1out, n2_in, n2out).equals(next);
       ++attempts;
     }
-    // System.out.println("attempts=" + attempts);
+    // IO.println("attempts=" + attempts);
     n1out = Min.of(n1out, morning.Get(0));
     n2out = Min.of(n2out, morning.Get(1));
     Scalar rented = n1out.add(n2out);
@@ -188,7 +188,7 @@ public class CarRental implements DiscreteModel, ActionValueInterface {
         final int request1 = req1;
         if (returns1 - request1 != d1)
           throw new RuntimeException();
-        // System.out.println(Tensors.vector(returns0, -request0, returns1, -request1));
+        // IO.println(Tensors.vector(returns0, -request0, returns1, -request1));
         Scalar prob = Times.of( //
             p1_in.at(RealScalar.of(returns0)), // returns (added)
             p1out.at(RealScalar.of(request0)), // rental requests (subtracted)
@@ -219,7 +219,7 @@ public class CarRental implements DiscreteModel, ActionValueInterface {
         final int request1 = req1;
         if (returns1 - request1 != d1)
           throw new RuntimeException();
-        // System.out.println(Tensors.vector(returns0, -request0, returns1, -request1));
+        // IO.println(Tensors.vector(returns0, -request0, returns1, -request1));
         prob = prob.add(Times.of( //
             p1_in.at(RealScalar.of(returns0)), // returns (added)
             p1out.at(RealScalar.of(request0)), // rental requests (subtracted)

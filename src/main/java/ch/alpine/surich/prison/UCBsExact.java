@@ -36,7 +36,7 @@ class UCBsExact extends AbstractExact {
     Supplier<Agent> sup1 = () -> new UCBAgent(2, Rational.of(10, 10));
     Supplier<Agent> sup2 = () -> new UCBAgent(2, Rational.of(8, 10));
     UCBsExact exact = new UCBsExact(sup1, sup2);
-    System.out.println(exact.getExpectedRewards());
+    IO.println(exact.getExpectedRewards());
   }
 
   static void main() throws IOException {

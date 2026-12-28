@@ -26,7 +26,7 @@ import ch.alpine.tensor.io.MathematicaFormat;
 enum Double_Maxbias {
   ;
   static void handle(SarsaType sarsaType, int n) throws Exception {
-    System.out.println("double " + sarsaType);
+    IO.println("double " + sarsaType);
     Maxbias maxbias = new Maxbias(10);
     final DiscreteQsa ref = MaxbiasHelper.getOptimalQsa(maxbias);
     int batches = 10;
@@ -47,7 +47,7 @@ enum Double_Maxbias {
       ExploringStarts.batch(maxbias, doubleSarsa.getPolicy(), n, doubleSarsa);
     }
     // qsa.print(Round.toMultipleOf(DecimalScalar.of(.01)));
-    System.out.println("---");
+    IO.println("---");
     DiscreteVs vs = DiscreteUtils.createVs(maxbias, qsa1);
     MathematicaFormat.Put.of(HomeDirectory.Ephemeral.resolve("gridworld_" + sarsaType), vs.values());
     Policy policy = PolicyType.GREEDY.bestEquiprobable(maxbias, doubleSarsa.qsa(), doubleSarsa.sac());
@@ -55,7 +55,7 @@ enum Double_Maxbias {
     while (ei.hasNext()) {
       StepRecord stepRecord = ei.step();
       Tensor state = stepRecord.prevState();
-      System.out.println(state + " then " + stepRecord.action());
+      IO.println(state + " then " + stepRecord.action());
     }
   }
 

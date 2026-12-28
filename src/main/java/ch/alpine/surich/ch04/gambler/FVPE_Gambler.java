@@ -23,7 +23,7 @@ enum FVPE_Gambler {
       ExploringStarts.batch(gamblerModel, policy, fvpe);
       DiscreteVs vs = fvpe.vs();
       Scalar diff = DiscreteValueFunctions.distance(vs, ref);
-      System.out.println(count + " " + N.DOUBLE.apply(diff));
+      IO.println(count + " " + N.DOUBLE.apply(diff));
     }
   }
 }

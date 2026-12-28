@@ -25,7 +25,7 @@ class VI_CarRental implements ManipulateProvider {
     ValueIteration vi = new ValueIteration(carRental);
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     for (int count = 0; count <= batches; ++count) {
-      System.out.println(count);
+      IO.println(count);
       imageIconRecorder.write(CarRentalHelper.joinAll(carRental, vi.vs()));
       vi.step();
     }

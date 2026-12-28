@@ -17,7 +17,7 @@ class FVPE_InfiniteVariance implements VoidProvider {
     Policy policy = new ConstantPolicy(Rational.of(5, 10));
     for (int count = 0; count < 100; ++count)
       ExploringStarts.batch(infiniteVariance, policy, fvpe);
-    System.out.println(fvpe.vs().values().maps(N.DOUBLE));
+    IO.println(fvpe.vs().values().maps(N.DOUBLE));
     return null;
   }
 

@@ -38,13 +38,13 @@ abstract class AbstractExact {
       Tensor tensor = judger.ranking();
       // assert that no randomness was involved in the training
       if (a1.getRandomizedDecisionCount() != 0) {
-        System.out.println(a1);
-        System.out.println(SummaryString.of(a1));
+        IO.println(a1);
+        IO.println(SummaryString.of(a1));
         throw new IllegalStateException();
       }
       if (a2.getRandomizedDecisionCount() != 0) {
-        System.out.println(a2);
-        System.out.println(SummaryString.of(a2));
+        IO.println(a2);
+        IO.println(SummaryString.of(a2));
         throw new IllegalStateException();
       }
       return tensor.multiply(prob);

@@ -16,6 +16,6 @@ enum AllPairsExport {
     // List<Supplier<Agent>> list = AgentSupplier.getUCBs(0, 6, 30);
     List<Supplier<Agent>> list = AgentSupplier.getEgreedyC(0.1, .8, 20);
     MathematicaFormat.Put.of(HomeDirectory.Ephemeral.resolve("egreedyc"), AllPairs.performance(list, 20, 500));
-    System.out.println("done.");
+    IO.println("done.");
   }
 }

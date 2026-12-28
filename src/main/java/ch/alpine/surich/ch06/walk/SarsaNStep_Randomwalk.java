@@ -48,7 +48,7 @@ import ch.alpine.tensor.io.DecimalForm;
 enum SarsaNStep_Randomwalk {
   ;
   static void handle(SarsaType sarsaType, int nstep) {
-    System.out.println(sarsaType);
+    IO.println(sarsaType);
     Randomwalk randomwalk = new Randomwalk(19);
     DiscreteQsa qsa = DiscreteQsa.build(randomwalk);
     LearningRate learningRate = DefaultLearningRate.of(2, 0.6);

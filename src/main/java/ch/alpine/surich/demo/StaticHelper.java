@@ -68,7 +68,7 @@ enum StaticHelper {
   private static Path savePlot(Path directory, String fileTitle, Show show) throws Exception {
     Path path = directory.resolve(fileTitle + ".png");
     new Rasterize(show, new Dimension(WIDTH, HEIGHT)).export(path);
-    System.out.println("Exported " + fileTitle + ".png to " + directory);
+    IO.println("Exported " + fileTitle + ".png to " + directory);
     return path;
   }
 }

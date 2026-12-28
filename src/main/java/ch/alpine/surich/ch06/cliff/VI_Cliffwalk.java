@@ -31,7 +31,7 @@ enum VI_Cliffwalk {
     DiscreteVs vs = vi.vs();
     DiscreteVs vr = DiscreteUtils.createVs(cliffwalk, ref);
     Scalar error = DiscreteValueFunctions.distance(vs, vr);
-    System.out.println("error=" + error);
+    IO.println("error=" + error);
     Export.of(HomeDirectory.Pictures.resolve("cliffwalk_qsa_vi.png"), //
         StateRasters.vs_rescale(cliffwalkRaster, vi.vs()));
     // GreedyPolicy greedyPolicy = GreedyPolicy.bestEquiprobableGreedy(cliffWalk, values);
@@ -39,14 +39,14 @@ enum VI_Cliffwalk {
     // Index statesIndex = Index.build(cliffWalk.states());
     // for (int stateI = 0; stateI < statesIndex.size(); ++stateI) {
     // Tensor state = statesIndex.get(stateI);
-    // System.out.println(state + " " + values.get(stateI).map(ROUND));
+    // IO.println(state + " " + values.get(stateI).map(ROUND));
     // }
     Policy policy = PolicyType.GREEDY.bestEquiprobable(cliffwalk, ref, null);
     EpisodeInterface mce = EpisodeKickoff.single(cliffwalk, policy);
     while (mce.hasNext()) {
       StepRecord stepRecord = mce.step();
       Tensor state = stepRecord.prevState();
-      System.out.println(state + " then " + stepRecord.action());
+      IO.println(state + " then " + stepRecord.action());
     }
   }
 }
