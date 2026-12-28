@@ -47,7 +47,7 @@ public enum StateActionRasters {
 
   public static Tensor _render2(StateActionRaster stateActionRaster, DiscreteQsa qsa) {
     Policy policy = PolicyType.GREEDY.bestEquiprobable(stateActionRaster.discreteModel(), qsa, null);
-    return _render1(stateActionRaster, Policies.toQsa(stateActionRaster.discreteModel(), policy));
+    return _render1(stateActionRaster, Policies.toQsa(policy));
   }
 
   /** @param stateActionRaster
@@ -69,7 +69,7 @@ public enum StateActionRasters {
   }
 
   private static Tensor _render(StateActionRaster stateActionRaster, Policy policy) {
-    return _render(stateActionRaster, Policies.toQsa(stateActionRaster.discreteModel(), policy));
+    return _render(stateActionRaster, Policies.toQsa(policy));
   }
 
   // ---

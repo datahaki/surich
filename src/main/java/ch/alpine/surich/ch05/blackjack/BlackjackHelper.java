@@ -15,8 +15,10 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Join;
+import ch.alpine.tensor.chq.AffineVectorQ;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.img.Raster;
+import ch.alpine.tensor.red.FirstPosition;
 
 enum BlackjackHelper {
   ;
@@ -28,8 +30,12 @@ enum BlackjackHelper {
     for (Tensor state : blackjack.allStates()) {
       List<Integer> point = blackjackRaster.point(state);
       if (Objects.nonNull(point)) {
+        Tensor pdf = policy.pdf(state);
+        AffineVectorQ.INSTANCE.require(pdf);
+        Tensor actions = blackjack.actions(state);
         Tensor action = RealScalar.ZERO;
-        tensor.set(policy.probability(state, action), point.get(0), point.get(1));
+        int index = FirstPosition.of(actions, action).getAsInt();
+        tensor.set(pdf.get(index), point.get(0), point.get(1));
       }
     }
     return Raster.of(tensor, ColorDataGradients.CLASSIC);

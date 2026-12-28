@@ -13,8 +13,7 @@ record ConstantPolicy(Scalar backProb) implements Policy {
     return InfiniteVariance.INSTANCE;
   }
 
-  @Override
-  public Scalar probability(Tensor state, Tensor action) {
+  Scalar probability(Tensor state, Tensor action) {
     if (state.equals(RealScalar.ZERO))
       return action.equals(RealScalar.ZERO) //
           ? backProb
