@@ -9,8 +9,7 @@ import ch.alpine.tensor.num.PermutationCycles;
 import ch.alpine.tensor.num.PermutationGroup;
 
 enum StaticHelper {
-  INSTANCE;
-
+  ;
   private static final int[] ROTATE = { 2, 5, 8, 1, 4, 7, 0, 3, 6 };
   private static final int[] MIRROR = { 2, 1, 0, 5, 4, 3, 8, 7, 6 };
   private static final PermutationGroup PERMUTATION_GROUP = PermutationGroup.of( //

@@ -7,6 +7,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
@@ -15,7 +16,7 @@ class TenGrid extends DeterministicDiscreteModel {
   public static final Tensor STATES = Range.of(0, 10).unmodifiable(); // {0,1,...,9}
   public static final Clip CLIP_STATE = Clips.positive(9);
   private static final Scalar GAMMA = RealScalar.of(0.9);
-  private static final Tensor ACTIONS = Tensors.vector(-1, 1).unmodifiable();
+  public static final Tensor ACTIONS = Tensors.vector(-1, 1).unmodifiable();
   // ---
   private final Scalar terminal;
 
@@ -35,7 +36,9 @@ class TenGrid extends DeterministicDiscreteModel {
 
   @Override
   public Tensor actions(Tensor state) {
-    return ACTIONS; // left, right
+    return isTerminal(state) //
+        ? Tensors.empty()
+        : ACTIONS; // left, right
   }
 
   @Override
@@ -44,21 +47,18 @@ class TenGrid extends DeterministicDiscreteModel {
   }
 
   public Tensor move(Tensor state, Tensor action) {
-    return isTerminal(state) //
-        ? state
-        : state.add(action).maps(CLIP_STATE);
+    Throw.unless(!isTerminal(state));
+    return state.add(action).maps(CLIP_STATE);
   }
 
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
-    return isTerminal(state) //
-        ? RealScalar.ZERO
-        : RealScalar.of(isTerminal(next) ? 10 : -1);
+  public Scalar reward(Tensor next) {
+    return RealScalar.of(isTerminal(next) ? 10 : -1);
   }
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+    return new StepRecord(state, action, reward(next), next, isTerminal(next));
   }
 
   private boolean isTerminal(Tensor state) {

@@ -5,7 +5,6 @@ import java.util.List;
 
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.pol.PolicyType;
-import ch.alpine.subare.pol.PolicyWrap;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
@@ -36,9 +35,8 @@ enum CarRentalHelper {
 
   public static Tensor render(CarRental carRental, Policy policy) {
     final Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, 21, 21);
-    PolicyWrap policyWrap = new PolicyWrap(policy);
     for (Tensor state : carRental.allStates()) {
-      Tensor action = policyWrap.next(state, carRental.actions(state));
+      Tensor action = policy.sample(state);
       int x = Scalars.intValueExact(state.Get(0));
       int y = Scalars.intValueExact(state.Get(1));
       Scalar sca = RealScalar.of(5).add(action).divide(RealScalar.of(10));

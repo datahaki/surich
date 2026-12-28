@@ -3,6 +3,7 @@ package ch.alpine.surich.dql;
 
 import java.util.random.RandomGenerator;
 
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.cicada.lay.NetLayer;
 import ch.alpine.cicada.los.NetLoss;
 import ch.alpine.cicada.mod.NetModel;
@@ -17,6 +18,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.red.Max;
 
+@ReflectionMarker
 public class LiveLearn {
   public Integer transferEvery = 5;
 
