@@ -62,6 +62,11 @@ public class Cliffwalk extends DeterministicDiscreteModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensors.of(START);
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return ACTIONS;
   }
@@ -71,7 +76,6 @@ public class Cliffwalk extends DeterministicDiscreteModel {
     return RealScalar.ONE;
   }
 
-  // ---
   public Scalar reward(Tensor state, Tensor action, Tensor next) {
     if (isTerminal(next))
       return Boole.of(!isTerminal(state));
@@ -102,12 +106,6 @@ public class Cliffwalk extends DeterministicDiscreteModel {
     Scalar x = coord.Get(0);
     return coord.Get(1).equals(RealScalar.of(MY)) && //
         Sign.isPositive(x) && Scalars.lessThan(x, RealScalar.of(MX));
-  }
-
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensors.of(START);
   }
 
   public boolean isTerminal(Tensor state) {

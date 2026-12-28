@@ -37,6 +37,11 @@ public class Ch03Gridworld extends DeterministicDiscreteModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return states;
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return ACTIONS;
   }
@@ -70,10 +75,5 @@ public class Ch03Gridworld extends DeterministicDiscreteModel {
   public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, false);
-  }
-
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return states;
   }
 }

@@ -39,7 +39,14 @@ public class Maxbias implements DiscreteModel, ActionValueInterface {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensors.of(STATE_A);
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
+    if (isTerminal(state))
+      return Tensors.unmodifiableEmpty();
     if (state.equals(STATE_A))
       return actionsA;
     if (state.equals(STATE_B))
@@ -86,11 +93,5 @@ public class Maxbias implements DiscreteModel, ActionValueInterface {
   public boolean isTerminal(Tensor state) {
     return !state.equals(STATE_A) //
         && !state.equals(STATE_B);
-  }
-
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensors.of(STATE_A);
   }
 }

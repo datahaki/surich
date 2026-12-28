@@ -40,6 +40,12 @@ class Fishfarm extends DeterministicDiscreteModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensor.of(allStates().stream() //
+        .filter(state -> Scalars.isZero(state.Get(0))));
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     Scalar fish = state.Get(1);
     return Range.of(0, Scalars.intValueExact(fish) + 1);
@@ -50,7 +56,6 @@ class Fishfarm extends DeterministicDiscreteModel {
     return RealScalar.ONE;
   }
 
-  // ---
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -93,11 +98,5 @@ class Fishfarm extends DeterministicDiscreteModel {
   // ---
   public boolean isTerminal(Tensor state) {
     return state.Get(0).equals(RealScalar.of(period));
-  }
-
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensor.of(allStates().stream() //
-        .filter(state -> Scalars.isZero(state.Get(0))));
   }
 }

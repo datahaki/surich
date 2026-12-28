@@ -9,6 +9,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.num.Boole;
@@ -38,6 +39,11 @@ class Randomwalk implements DiscreteModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensors.vector(allStates().length() / 2);
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return Tensors.vector(0);
   }
@@ -62,14 +68,9 @@ class Randomwalk implements DiscreteModel {
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
-  }
-
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensors.vector(allStates().length() / 2);
   }
 
   public boolean isTerminal(Tensor state) {

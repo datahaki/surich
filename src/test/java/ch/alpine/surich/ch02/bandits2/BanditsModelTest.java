@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.subare.val.DiscreteQsa;
+import ch.alpine.surich.AllStatesBuilder;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -35,5 +36,13 @@ class BanditsModelTest {
     Chop._10.requireAllZero(mean);
     Scalar var = Variance.ofVector(expected);
     Chop._10.requireClose(var, RealScalar.ONE);
+  }
+
+  @Test
+  void testDiscovery() {
+    int num = 20;
+    BanditsModel banditsModel = new BanditsModel(num);
+    Tensor allStates = AllStatesBuilder.allStates(banditsModel);
+    assertEquals(banditsModel.allStates(), allStates);
   }
 }

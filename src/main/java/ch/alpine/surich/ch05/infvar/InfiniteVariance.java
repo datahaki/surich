@@ -12,6 +12,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.num.Boole;
 
 /** Example 5.5 p.106: Infinite Variance */
@@ -30,9 +31,14 @@ public class InfiniteVariance implements DiscreteModel, ActionValueInterface {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensors.vector(0);
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
-        ? Tensors.of(END)
+        ? Tensors.unmodifiableEmpty()
         : ACTIONS;
   }
 
@@ -41,8 +47,7 @@ public class InfiniteVariance implements DiscreteModel, ActionValueInterface {
     return RealScalar.ONE;
   }
 
-  // ---
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
+  public Scalar reward(Tensor action, Tensor next) {
     return Boole.of(action.equals(BACK) && isTerminal(next));
   }
 
@@ -58,14 +63,15 @@ public class InfiniteVariance implements DiscreteModel, ActionValueInterface {
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+    return new StepRecord(state, action, reward(action, next), next, isTerminal(next));
   }
 
-  // ---
   @Override
   public List<SaResult> saResults(Tensor state, Tensor action) {
-    if (isTerminal(state) || action.equals(END))
+    Throw.unless(!isTerminal(state));
+    if (action.equals(END))
       return List.of(new SaResult(RealScalar.ZERO, END, RealScalar.ONE));
     // case: action == BACK
     return List.of( //
@@ -74,12 +80,6 @@ public class InfiniteVariance implements DiscreteModel, ActionValueInterface {
     );
   }
 
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensors.vector(0);
-  }
-
-  // ---
   public boolean isTerminal(Tensor state) {
     return state.equals(END); // END is used as state
   }

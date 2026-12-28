@@ -25,14 +25,6 @@ import ch.alpine.tensor.sca.Chop;
 class GridworldTest {
   @Disabled
   @Test
-  void testBasics() {
-    Ch04Gridworld gridworld = new Ch04Gridworld();
-    assertEquals(gridworld.reward(Tensors.vector(0, 0), Tensors.vector(1, 0), null), RealScalar.ZERO);
-    assertEquals(gridworld.reward(Tensors.vector(0, 0), Tensors.vector(-1, 0), null), RealScalar.ONE.negate());
-  }
-
-  @Disabled
-  @Test
   void testIndex() {
     Ch04Gridworld gridworld = new Ch04Gridworld();
     Index actionsIndex = Index.build(gridworld.actions(null));

@@ -32,7 +32,7 @@ enum MCES_Randomwalk {
     int batches = 1000;
     for (int count = 0; count < batches; ++count) {
       if (count == 0) {
-        boolean equals = Policies.equals(randomwalk, policy, EquiprobablePolicy.create(randomwalk));
+        boolean equals = Policies.equals(policy, EquiprobablePolicy.create(randomwalk));
         if (!equals)
           throw new RuntimeException();
       }

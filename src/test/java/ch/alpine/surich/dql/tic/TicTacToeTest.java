@@ -27,12 +27,12 @@ import ch.alpine.tensor.red.Tally;
 import ch.alpine.tensor.sca.Chop;
 
 class TicTacToeTest {
-  static DiscreteQsa optionalQsa;
+  static DiscreteQsa discreteQsa;
 
   @BeforeAll
   static void here() {
     TicTacToe ticTacToe = new TicTacToe();
-    optionalQsa = ActionValueIteration.solve(ticTacToe, Chop._03);
+    discreteQsa = ActionValueIteration.solve(ticTacToe, Chop._03);
   }
 
   @Test
@@ -56,11 +56,12 @@ class TicTacToeTest {
   void testGroup() {
     TicTacToe ticTacToe = new TicTacToe();
     Set<Tensor> set = AllStatesBuilder.stateSet(new TicTacToe());
-    assertEquals(771, set.size());
+    assertEquals(769, set.size());
     long count = set.stream().filter(ticTacToe::isTerminal).count();
-    assertEquals(148, count);
+    assertEquals(137, count);
     Map<Scalar, Long> map = Tally.of(set.stream().map(TicTacToe::reward));
-    assertEquals(map.get(RealScalar.of(0)), 626);
+    assertEquals(map.get(RealScalar.of(0)), 635);
+    IO.println(map);
     // 133 vs 12 :: win to lose
   }
 
@@ -68,6 +69,6 @@ class TicTacToeTest {
   @EnumSource
   void testMethod(MonteCarloAlgorithms mca) {
     TicTacToe ticTacToe = new TicTacToe();
-    mca.analyseNTimes(ticTacToe, 10, optionalQsa, List.of(DiscreteModelErrorAnalysis.SQUARE_QSA), 1);
+    mca.analyseNTimes(ticTacToe, 10, discreteQsa, List.of(DiscreteModelErrorAnalysis.SQUARE_QSA), 1);
   }
 }

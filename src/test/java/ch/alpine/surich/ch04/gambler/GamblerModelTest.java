@@ -33,10 +33,10 @@ class GamblerModelTest {
   @Test
   void testActions() {
     GamblerModel gamblerModel = new GamblerModel(100, RealScalar.of(0.4));
-    assertEquals(gamblerModel.actions(RealScalar.ZERO), Tensors.vector(0));
+    assertEquals(gamblerModel.actions(RealScalar.ZERO), Tensors.vector());
     assertEquals(gamblerModel.actions(RealScalar.of(1)), Tensors.vector(1));
     assertEquals(gamblerModel.actions(RealScalar.of(2)), Tensors.vector(1, 2));
-    assertEquals(gamblerModel.actions(RealScalar.of(100)), Tensors.vector(0));
+    assertEquals(gamblerModel.actions(RealScalar.of(100)), Tensors.vector());
   }
 
   @Test

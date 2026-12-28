@@ -37,6 +37,5 @@ class GridworldTest {
     // qsa.print();
     assertEquals(qsa.value(Tensors.vector(0, 1), Tensors.vector(0, 1)), RealScalar.of(-3));
     assertEquals(qsa.value(Tensors.vector(1, 3), Tensors.vector(-1, 0)), RealScalar.of(-4));
-    assertEquals(qsa.value(Tensors.vector(3, 3), Tensors.vector(1, 0)), RealScalar.of(0));
   }
 }

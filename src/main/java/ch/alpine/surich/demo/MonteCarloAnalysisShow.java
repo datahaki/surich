@@ -40,7 +40,7 @@ enum MonteCarloAnalysisShow {
 
   public static DiscreteQsa getOptimalQsa(DiscreteModel discreteModel, int batches) {
     if (Objects.isNull(discreteModel.allStates())) { // if no AVI is possible, try to approximate it
-      IO.println("Approximating optimal QSA because the model does not implement StandardModel!");
+      IO.println("Approximating optimal QSA because the model does not implement allStates()");
       DiscreteQsa qsa = DiscreteQsa.build(discreteModel);
       StateActionCounter sac = new DiscreteStateActionCounter();
       PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(discreteModel, qsa, sac);

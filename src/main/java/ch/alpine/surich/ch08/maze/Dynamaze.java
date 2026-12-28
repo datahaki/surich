@@ -10,6 +10,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.num.Boole;
@@ -62,9 +63,14 @@ class Dynamaze extends DeterministicDiscreteModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return startStates;
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
-        ? ACTIONS_TERMINAL
+        ? Tensors.unmodifiableEmpty()
         : ACTIONS;
   }
 
@@ -74,33 +80,26 @@ class Dynamaze extends DeterministicDiscreteModel {
     return RealScalar.of(0.95);
   }
 
-  // ---
   public Tensor move(Tensor state, Tensor action) {
     Tensor next = state.add(action);
     return statesIndex.containsKey(next) ? next : state;
   }
 
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
+  Scalar reward(Tensor state, Tensor next) {
     return Boole.of(!isTerminal(state) && isTerminal(next));
   }
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+    return new StepRecord(state, action, reward(state, next), next, isTerminal(next));
   }
 
-  // ---
   public boolean isTerminal(Tensor state) {
     return terminalIndex.containsKey(state);
   }
 
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return startStates;
-  }
-
-  // ---
   public Tensor image() {
     return image.copy();
   }

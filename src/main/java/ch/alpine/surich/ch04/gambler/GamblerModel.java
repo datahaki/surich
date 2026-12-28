@@ -15,6 +15,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.red.KroneckerDelta;
@@ -54,22 +55,22 @@ public class GamblerModel implements DiscreteModel, ActionValueInterface {
     return states;
   }
 
+  @Override
+  public Tensor startStates() {
+    return states.extract(1, states.length() - 1);
+  }
+
   /** @return possible stakes */
   @Override
   public Tensor actions(Tensor state) {
     if (isTerminal(state))
-      return Tensors.of(RealScalar.ZERO);
+      return Tensors.unmodifiableEmpty();
     // here we deviate from the book and the code by STZ:
     // we require that the bet=action is non-zero,
     // if the state is non-terminal, 0 < cash < 100.
     // otherwise the player can stall (the iteration) forever.
     Scalar stateS = (Scalar) state;
     return Range.of(1, Scalars.intValueExact(Min.of(stateS, last.subtract(stateS))) + 1);
-  }
-
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return states.extract(1, states.length() - 1);
   }
 
   // ---
@@ -81,11 +82,9 @@ public class GamblerModel implements DiscreteModel, ActionValueInterface {
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     Tensor next = move(state, action);
-    Scalar reward = isTerminal(state) //
-        ? RealScalar.ZERO
-        : KroneckerDelta.of(next, last);
-    return new StepRecord(state, action, reward, next, isTerminal(next));
+    return new StepRecord(state, action, KroneckerDelta.of(next, last), next, isTerminal(next));
   }
 
   @Override
@@ -98,15 +97,12 @@ public class GamblerModel implements DiscreteModel, ActionValueInterface {
         || state.equals(last);
   }
 
-  // ---
   @Override
   public List<SaResult> saResults(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     Tensor nwin = state.add(action);
-    Scalar reward = isTerminal(state) //
-        ? RealScalar.ZERO
-        : KroneckerDelta.of(nwin, last);
     return List.of( //
-        new SaResult(reward, nwin, P_win), //
+        new SaResult(KroneckerDelta.of(nwin, last), nwin, P_win), //
         new SaResult(RealScalar.ZERO, state.subtract(action), RealScalar.ONE.subtract(P_win)));
   }
 }

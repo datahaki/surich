@@ -117,6 +117,11 @@ public class Racetrack extends DeterministicDiscreteModel implements MoveModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return statesStart;
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
         ? actionsTerminal
@@ -192,12 +197,6 @@ public class Racetrack extends DeterministicDiscreteModel implements MoveModel {
 
   boolean isStart(Tensor state) {
     return statesStartIndex.containsKey(state);
-  }
-
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return statesStart;
   }
 
   public boolean isTerminal(Tensor state) {

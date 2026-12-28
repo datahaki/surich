@@ -4,31 +4,27 @@ package ch.alpine.surich;
 import java.util.HashSet;
 import java.util.Set;
 
+import ch.alpine.extern.DequeSet;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 
 public enum AllStatesBuilder {
   ;
   public static Set<Tensor> stateSet(DiscreteModel discreteModel) {
-    Set<Tensor> states = new HashSet<>();
-    Tensor next = discreteModel.startStates();
-    for (Tensor state : next)
-      states.add(state);
-    while (!Tensors.isEmpty(next)) {
-      Tensor prev = next;
-      next = Tensors.empty();
-      for (Tensor state : prev) {
+    DequeSet<Tensor> dequeSet = new DequeSet<>(discreteModel.startStates().stream().toList());
+    Set<Tensor> terminal = new HashSet<>();
+    while (!dequeSet.isEmpty()) {
+      Tensor state = dequeSet.poll();
+      if (!terminal.contains(state))
         for (Tensor action : discreteModel.actions(state)) {
           StepRecord stepRecord = discreteModel.sample(state, action);
-          states.add(stepRecord.nextState());
-          if (!stepRecord.isTerminal())
-            next.append(stepRecord.nextState());
+          dequeSet.digest(stepRecord.nextState());
+          if (stepRecord.isTerminal())
+            terminal.add(stepRecord.nextState());
         }
-      }
     }
-    return states;
+    return dequeSet.set();
   }
 
   public static Tensor allStates(DiscreteModel discreteModel) {

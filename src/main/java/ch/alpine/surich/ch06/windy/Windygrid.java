@@ -11,6 +11,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.sca.Clip;
@@ -69,6 +70,11 @@ public class Windygrid extends DeterministicDiscreteModel implements MoveModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensors.of(START);
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return stateActionMap.actions(state);
   }
@@ -85,6 +91,7 @@ public class Windygrid extends DeterministicDiscreteModel implements MoveModel {
         : NEGATIVE_ONE; // -1 until goal is reached
   }
 
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
@@ -101,17 +108,12 @@ public class Windygrid extends DeterministicDiscreteModel implements MoveModel {
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
   }
 
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensors.of(START);
-  }
-
-  private boolean isTerminal(Tensor state) {
+  private static boolean isTerminal(Tensor state) {
     return state.equals(GOAL);
   }
 }

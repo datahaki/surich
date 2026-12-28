@@ -107,7 +107,7 @@ public class Airport extends DeterministicDiscreteModel {
   }
 
   // ---
-  @Override // from MonteCarloInterface
+  @Override
   public Tensor startStates() {
     return states.extract(0, 1);
   }

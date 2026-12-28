@@ -9,6 +9,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.sca.Clip;
@@ -37,8 +38,15 @@ public class Ch04Gridworld extends DeterministicDiscreteModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensor.of(STATES.stream().filter(Predicate.not(this::isTerminal)));
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
-    return ACTIONS;
+    return isTerminal(state) //
+        ? Tensors.unmodifiableEmpty()
+        : ACTIONS;
   }
 
   @Override
@@ -46,29 +54,15 @@ public class Ch04Gridworld extends DeterministicDiscreteModel {
     return RealScalar.ONE;
   }
 
-  // ---
-  public Scalar reward(Tensor state, Tensor action, Tensor stateS) {
-    return isTerminal(state) //
-        ? RealScalar.ZERO
-        : NEGATIVE_ONE;
-  }
-
-  public Tensor move(Tensor state, Tensor action) {
-    return isTerminal(state) //
-        ? state
-        : state.add(action).maps(CLIP);
+  private static Tensor move(Tensor state, Tensor action) {
+    return state.add(action).maps(CLIP);
   }
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
-  }
-
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensor.of(STATES.stream().filter(Predicate.not(this::isTerminal)));
+    return new StepRecord(state, action, NEGATIVE_ONE, next, isTerminal(next));
   }
 
   private boolean isTerminal(Tensor state) {

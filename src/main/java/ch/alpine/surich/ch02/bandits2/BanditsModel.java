@@ -54,7 +54,7 @@ class BanditsModel implements DiscreteModel, ActionValueInterface {
   @Override // from StateActionModel
   public Tensor actions(Tensor state) {
     if (isTerminal(state))
-      return Tensors.vector(0);
+      return Tensors.empty();
     return actions;
   }
 
@@ -63,20 +63,17 @@ class BanditsModel implements DiscreteModel, ActionValueInterface {
     return state.equals(END);
   }
 
-  @Override // from MonteCarloInterface
+  @Override
   public Tensor startStates() {
     return Tensors.of(START);
   }
 
   @Override
   public StepRecord sample(Tensor state, Tensor action) {
-    Scalar reward;
     if (isTerminal(state))
-      reward = RealScalar.ZERO;
-    else {
-      int index = Scalars.intValueExact((Scalar) action);
-      reward = RandomVariate.of(distributions.get(index));
-    }
+      throw new IllegalStateException();
+    int index = Scalars.intValueExact((Scalar) action);
+    Scalar reward = RandomVariate.of(distributions.get(index));
     return new StepRecord(state, action, reward, END, true);
   }
 
@@ -88,13 +85,10 @@ class BanditsModel implements DiscreteModel, ActionValueInterface {
   // ---
   @Override
   public List<SaResult> saResults(Tensor state, Tensor action) {
-    Scalar reward;
     if (isTerminal(state))
-      reward = RealScalar.ZERO;
-    else {
-      int index = Scalars.intValueExact((Scalar) action);
-      reward = Mean.of(distributions.get(index));
-    }
+      throw new IllegalStateException();
+    int index = Scalars.intValueExact((Scalar) action);
+    Scalar reward = Mean.of(distributions.get(index));
     return List.of(new SaResult(reward, END, RealScalar.ONE));
   }
 }

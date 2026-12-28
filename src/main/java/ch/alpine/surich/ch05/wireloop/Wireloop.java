@@ -71,6 +71,11 @@ public class Wireloop extends DeterministicDiscreteModel {
   }
 
   @Override
+  public Tensor startStates() {
+    return Tensor.of(startStates.stream());
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
         ? ACTIONS_TERMINAL // list of actions {...} with only single action = {0, 0}
@@ -99,12 +104,6 @@ public class Wireloop extends DeterministicDiscreteModel {
   public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
-  }
-
-  // ---
-  @Override // from MonteCarloInterface
-  public Tensor startStates() {
-    return Tensor.of(startStates.stream());
   }
 
   public boolean isTerminal(Tensor state) {
