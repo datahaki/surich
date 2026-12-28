@@ -2,7 +2,6 @@
 package ch.alpine.surich.dql.ten;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -12,7 +11,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-class TenGrid extends DeterministicDiscreteModel implements SmallModel {
+class TenGrid extends DeterministicDiscreteModel {
   public static final Tensor STATES = Range.of(0, 10).unmodifiable(); // {0,1,...,9}
   public static final Clip CLIP_STATE = Clips.positive(9);
   private static final Scalar GAMMA = RealScalar.of(0.9);

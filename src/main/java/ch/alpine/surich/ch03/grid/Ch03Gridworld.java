@@ -2,7 +2,6 @@
 package ch.alpine.surich.ch03.grid;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -17,7 +16,7 @@ import ch.alpine.tensor.sca.Clips;
  * 
  * infinite task on 4x4 grid
  * expected reward only bounded because of discount factor gamma */
-public class Ch03Gridworld extends DeterministicDiscreteModel implements SmallModel {
+public class Ch03Gridworld extends DeterministicDiscreteModel {
   private static final Tensor WARP1_ANTE = Tensors.vector(0, 1); // A
   private static final Tensor WARP1_POST = Tensors.vector(4, 1); // A'
   private static final Tensor WARP2_ANTE = Tensors.vector(0, 3); // B

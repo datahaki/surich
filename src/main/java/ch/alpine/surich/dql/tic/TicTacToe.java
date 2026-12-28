@@ -65,6 +65,11 @@ class TicTacToe implements DiscreteModel {
   private static final Tensor ACTIONS = Range.of(0, 9).unmodifiable();
 
   @Override
+  public Tensor states() {
+    return null;
+  }
+
+  @Override
   public Tensor actions(Tensor state) {
     return Tensor.of(IntStream.range(0, 9) //
         .filter(i -> Scalars.isZero(state.Get(i))) //

@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 import ch.alpine.subare.api.DiscreteModel;
-import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -28,7 +27,7 @@ import ch.alpine.tensor.sca.Sign;
  * driven to another virtual station. The actions control the rebalancing of the taxis among the
  * virtual stations. The arrival time is approximated by a fluidic assumption of the vehicles traveling
  * in between (stochastic and linear to the amount of taxis traveling from virtual station i to j) */
-public class VirtualStations implements SmallModel {
+public class VirtualStations implements DiscreteModel {
   private static final int NVNODES = 3;
   private static final int VEHICLES = 30;
   private static final int VEHICLES_SENT = 3;

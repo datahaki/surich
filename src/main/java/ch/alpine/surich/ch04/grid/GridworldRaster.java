@@ -4,7 +4,7 @@ package ch.alpine.surich.ch04.grid;
 import java.awt.Dimension;
 import java.util.List;
 
-import ch.alpine.subare.api.SmallModel;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.math.Index;
 import ch.alpine.surich.util.gfx.IntPoint;
 import ch.alpine.surich.util.gfx.StateActionRaster;
@@ -25,7 +25,7 @@ class GridworldRaster implements StateRaster, StateActionRaster {
   }
 
   @Override
-  public SmallModel discreteModel() {
+  public DiscreteModel discreteModel() {
     return gridworld;
   }
 

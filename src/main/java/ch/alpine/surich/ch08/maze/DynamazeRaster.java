@@ -4,7 +4,7 @@ package ch.alpine.surich.ch08.maze;
 import java.awt.Dimension;
 import java.util.List;
 
-import ch.alpine.subare.api.SmallModel;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.surich.util.gfx.StateRaster;
 import ch.alpine.surich.util.gfx.StateRasters;
 import ch.alpine.tensor.RealScalar;
@@ -20,7 +20,7 @@ class DynamazeRaster implements StateRaster {
   }
 
   @Override
-  public SmallModel discreteModel() {
+  public DiscreteModel discreteModel() {
     return dynamaze;
   }
 

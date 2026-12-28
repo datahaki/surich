@@ -5,7 +5,7 @@ import java.awt.Dimension;
 import java.util.List;
 import java.util.Objects;
 
-import ch.alpine.subare.api.SmallModel;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.Loss;
 import ch.alpine.subare.val.DiscreteQsa;
@@ -34,7 +34,7 @@ public enum StateRasters {
    * @param vs scaled to contain values in the interval [0, 1]
    * @return */
   private static Tensor _render(StateRaster stateRaster, DiscreteVs vs) {
-    SmallModel discreteModel = stateRaster.discreteModel();
+    DiscreteModel discreteModel = stateRaster.discreteModel();
     Dimension dimension = stateRaster.dimensionStateRaster();
     Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, dimension.height, dimension.width);
     for (Tensor state : discreteModel.states()) {

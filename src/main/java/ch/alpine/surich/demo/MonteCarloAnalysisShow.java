@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.analysis.DiscreteModelErrorAnalysis;
@@ -12,7 +13,6 @@ import ch.alpine.subare.analysis.MonteCarloAlgorithms;
 import ch.alpine.subare.analysis.MonteCarloTrial;
 import ch.alpine.subare.analysis.SarsaMonteCarloTrial;
 import ch.alpine.subare.api.DiscreteModel;
-import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.pol.PolicyBase;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.pol.StateActionCounter;
@@ -40,11 +40,11 @@ enum MonteCarloAnalysisShow {
   }
 
   public static DiscreteQsa getOptimalQsa(DiscreteModel monteCarloInterface, int batches) {
-    if (!(monteCarloInterface instanceof SmallModel)) { // if no AVI is possible, try to approximate it
+    if (Objects.isNull(monteCarloInterface.states())) { // if no AVI is possible, try to approximate it
       System.out.println("Approximating optimal QSA because the model does not implement StandardModel!");
-      DiscreteQsa qsa = DiscreteQsa.build((SmallModel) monteCarloInterface);
+      DiscreteQsa qsa = DiscreteQsa.build(monteCarloInterface);
       StateActionCounter sac = new DiscreteStateActionCounter();
-      PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable((SmallModel) monteCarloInterface, qsa, sac);
+      PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(monteCarloInterface, qsa, sac);
       final MonteCarloTrial sarsa = SarsaMonteCarloTrial.of(monteCarloInterface, SarsaType.QLEARNING, //
           ConstantLearningRate.of(RealScalar.of(0.05)), qsa, sac, policy, 1);
       Timing timing = Timing.started();
@@ -54,7 +54,7 @@ enum MonteCarloAnalysisShow {
       return sarsa.qsa();
     }
     Timing timing = Timing.started();
-    DiscreteQsa optimalQsa = ActionValueIteration.solve((SmallModel) monteCarloInterface, Chop._04);
+    DiscreteQsa optimalQsa = ActionValueIteration.solve(monteCarloInterface, Chop._04);
     System.out.println("Time for AVI: " + timing.seconds() + "s");
     return optimalQsa;
   }

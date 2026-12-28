@@ -3,7 +3,7 @@ package ch.alpine.surich.ch05.blackjack;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-import ch.alpine.subare.api.SmallModel;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -17,7 +17,7 @@ import ch.alpine.tensor.sca.Sign;
 /** Example 5.1 p.101: Blackjack
  * 
  * Reference: Widrow, Gupta, and Maitra (1973) */
-public class Blackjack implements SmallModel {
+public class Blackjack implements DiscreteModel {
   private static final Tensor END_WIN = Tensors.vector(1);
   private static final Tensor END_DRAW = Tensors.vector(0);
   private static final Tensor END_LOSS = Tensors.vector(-1);

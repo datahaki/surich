@@ -2,7 +2,6 @@
 package ch.alpine.surich.ch06.cliff;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.SmallModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -18,7 +17,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Sign;
 
 /** Example 6.6 p. 132, cliff walking */
-public class Cliffwalk extends DeterministicDiscreteModel implements SmallModel {
+public class Cliffwalk extends DeterministicDiscreteModel {
   static final Scalar PRICE_CLIFF = RealScalar.of(-20);
   static final Scalar PRICE_MOVE = RealScalar.ONE.negate();
   // ---
