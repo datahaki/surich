@@ -27,25 +27,24 @@ import ch.alpine.tensor.sca.Chop;
 
 enum MonteCarloAnalysisShow {
   ;
-  public static void analyse(DiscreteModel monteCarloInterface, int trials, int batches, List<MonteCarloAlgorithms> algorithmList,
+  public static void analyse(DiscreteModel discreteModel, int trials, int batches, List<MonteCarloAlgorithms> algorithmList,
       List<DiscreteModelErrorAnalysis> errorAnalysisList) {
-    DiscreteQsa optimalQsa = getOptimalQsa(monteCarloInterface, batches);
+    DiscreteQsa optimalQsa = getOptimalQsa(discreteModel, batches);
     Map<String, Tensor> algorithmResults = new LinkedHashMap<>();
     // ---
     for (MonteCarloAlgorithms monteCarloAlgorithms : algorithmList)
-      algorithmResults.put(monteCarloAlgorithms.name(),
-          monteCarloAlgorithms.analyseNTimes(monteCarloInterface, batches, optimalQsa, errorAnalysisList, trials));
+      algorithmResults.put(monteCarloAlgorithms.name(), monteCarloAlgorithms.analyseNTimes(discreteModel, batches, optimalQsa, errorAnalysisList, trials));
     StaticHelper.createPlot(algorithmResults,
-        "Convergence_" + monteCarloInterface.getClass().getSimpleName().toString() + "_" + trials + "trials" + "_" + batches + "batches", errorAnalysisList);
+        "Convergence_" + discreteModel.getClass().getSimpleName().toString() + "_" + trials + "trials" + "_" + batches + "batches", errorAnalysisList);
   }
 
-  public static DiscreteQsa getOptimalQsa(DiscreteModel monteCarloInterface, int batches) {
-    if (Objects.isNull(monteCarloInterface.states())) { // if no AVI is possible, try to approximate it
+  public static DiscreteQsa getOptimalQsa(DiscreteModel discreteModel, int batches) {
+    if (Objects.isNull(discreteModel.allStates())) { // if no AVI is possible, try to approximate it
       System.out.println("Approximating optimal QSA because the model does not implement StandardModel!");
-      DiscreteQsa qsa = DiscreteQsa.build(monteCarloInterface);
+      DiscreteQsa qsa = DiscreteQsa.build(discreteModel);
       StateActionCounter sac = new DiscreteStateActionCounter();
-      PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(monteCarloInterface, qsa, sac);
-      final MonteCarloTrial sarsa = SarsaMonteCarloTrial.of(monteCarloInterface, SarsaType.QLEARNING, //
+      PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(discreteModel, qsa, sac);
+      final MonteCarloTrial sarsa = SarsaMonteCarloTrial.of(discreteModel, SarsaType.QLEARNING, //
           ConstantLearningRate.of(RealScalar.of(0.05)), qsa, sac, policy, 1);
       Timing timing = Timing.started();
       for (int index = 0; index < batches * 10; ++index)
@@ -54,13 +53,13 @@ enum MonteCarloAnalysisShow {
       return sarsa.qsa();
     }
     Timing timing = Timing.started();
-    DiscreteQsa optimalQsa = ActionValueIteration.solve(monteCarloInterface, Chop._04);
+    DiscreteQsa optimalQsa = ActionValueIteration.solve(discreteModel, Chop._04);
     System.out.println("Time for AVI: " + timing.seconds() + "s");
     return optimalQsa;
   }
 
   static void main() {
-    DiscreteModel monteCarloInterface = MonteCarloExamples.AIRPORT.get();
+    DiscreteModel discreteModel = MonteCarloExamples.AIRPORT.get();
     // ---
     List<MonteCarloAlgorithms> list = new ArrayList<>();
     // FIXME
@@ -82,6 +81,6 @@ enum MonteCarloAnalysisShow {
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_POLICY);
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_QSA);
     // ---
-    analyse(monteCarloInterface, 1, 10, list, errorAnalysis);
+    analyse(discreteModel, 1, 10, list, errorAnalysis);
   }
 }

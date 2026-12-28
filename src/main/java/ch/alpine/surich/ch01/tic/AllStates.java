@@ -9,6 +9,7 @@ import java.util.NavigableMap;
 import java.util.Set;
 import java.util.TreeMap;
 
+/** 3^9 == 19683 */
 class AllStates {
   public static final AllStates INSTANCE = new AllStates();
   // ---

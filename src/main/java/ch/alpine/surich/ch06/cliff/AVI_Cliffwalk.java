@@ -40,7 +40,7 @@ enum AVI_Cliffwalk {
     DiscreteVs vs = DiscreteUtils.createVs(cliffwalk, ref);
     DiscreteUtils.print(vs);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(cliffwalk, ref, null);
-    Policies.print(policy, cliffwalk.states());
+    Policies.print(policy, cliffwalk.allStates());
     AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }
 }

@@ -57,7 +57,7 @@ class Dynamaze extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 

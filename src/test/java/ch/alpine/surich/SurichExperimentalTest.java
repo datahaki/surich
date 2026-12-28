@@ -25,42 +25,42 @@ import ch.alpine.surich.ch04.rental.CarRental;
 import ch.alpine.tensor.sca.Chop;
 
 class SurichExperimentalTest {
-  static List<DiscreteModel> standardModels() {
+  static List<DiscreteModel> discreteModels() {
     return SurichExperimental.filter(DiscreteModel.class);
   }
 
   @ParameterizedTest
-  @MethodSource("standardModels")
-  void testValueIteration(DiscreteModel standardModel) {
-    if (standardModel instanceof CarRental) // TODO for some reason this doesnt work
+  @MethodSource("discreteModels")
+  void testValueIteration(DiscreteModel discreteModel) {
+    if (discreteModel instanceof CarRental) // TODO for some reason this doesnt work
       return;
-    assumeTrue(standardModel instanceof ActionValueInterface);
-    ValueIteration.solve(standardModel, Chop._04);
-    ActionValueIteration.solve(standardModel, Chop._04);
+    assumeTrue(discreteModel instanceof ActionValueInterface);
+    ValueIteration.solve(discreteModel, Chop._04);
+    ActionValueIteration.solve(discreteModel, Chop._04);
   }
 
   @ParameterizedTest
-  @MethodSource("standardModels")
-  void testIterativePolicyEvaluation(DiscreteModel standardModel) {
-    assumeFalse(standardModel instanceof CarRental); // FIXME
-    assumeTrue(standardModel instanceof ActionValueInterface);
+  @MethodSource("discreteModels")
+  void testIterativePolicyEvaluation(DiscreteModel discreteModel) {
+    assumeFalse(discreteModel instanceof CarRental); // FIXME
+    assumeTrue(discreteModel instanceof ActionValueInterface);
     IterativePolicyEvaluation ipe = new IterativePolicyEvaluation( //
-        standardModel, //
-        EquiprobablePolicy.create(standardModel));
+        discreteModel, //
+        EquiprobablePolicy.create(discreteModel));
     ipe.until(Chop._04);
   }
 
   @ParameterizedTest
-  @MethodSource("standardModels")
-  void testRandom1(DiscreteModel standardModel) {
-    DiscreteQsa qsa = DiscreteQsa.build(standardModel);
-    StepDigest stepDigest = Random1StepTabularQPlanning.of(standardModel, qsa, ConstantLearningRate.one());
+  @MethodSource("discreteModels")
+  void testRandom1(DiscreteModel discreteModel) {
+    DiscreteQsa qsa = DiscreteQsa.build(discreteModel);
+    StepDigest stepDigest = Random1StepTabularQPlanning.of(discreteModel, qsa, ConstantLearningRate.one());
     for (int index = 0; index < 20; ++index)
-      TabularSteps.batch(standardModel, stepDigest);
+      TabularSteps.batch(discreteModel, stepDigest);
   }
 
   @ParameterizedTest
-  @MethodSource("standardModels")
+  @MethodSource("discreteModels")
   void testFirstVisit(DiscreteModel discreteModel) {
     // TODO create random policy
     // Policy policy = PolicyType.GREEDY.bestEquiprobable(discreteModel, ref, null);

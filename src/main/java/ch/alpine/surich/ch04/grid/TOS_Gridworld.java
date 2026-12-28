@@ -58,7 +58,7 @@ class TOS_Gridworld implements ManipulateProvider {
       policy.setQsa(trueOnlineSarsa.qsaInterface());
       ExploringStarts.batch(gridworld, policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
-      // XYtoSarsa.append(Tensors.vector(RealScalar.of(index).number(), errorAnalysis.getError(monteCarloInterface, optimalQsa, toQsa).number()));
+      // XYtoSarsa.append(Tensors.vector(RealScalar.of(index).number(), errorAnalysis.getError(discreteModel, optimalQsa, toQsa).number()));
       DiscreteQsa qsa = trueOnlineSarsa.qsa();
       Infoline infoline = Infoline.of(gridworld, ref, qsa);
       tableBuilder.appendRow(infoline.indexedVector(batch));

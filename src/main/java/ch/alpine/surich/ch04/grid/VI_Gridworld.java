@@ -50,7 +50,7 @@ class VI_Gridworld extends ShowManipulate {
     vi.untilBelow(Chop._04);
     DiscreteUtils.print(vi.vs());
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gridworld, vi.vs(), null);
-    Policies.print(policy, gridworld.states());
+    Policies.print(policy, gridworld.allStates());
     Tensor tensor = StateRasters.vs(gridworldStateRaster, DiscreteValueFunctions.rescaled(vi.vs()));
     Show show = new Show();
     show.add(ImagePlot.of(ImageFormat.of(tensor), ImageResize.DEGREE_0));

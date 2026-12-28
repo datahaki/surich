@@ -5,43 +5,53 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Map;
+import java.util.Set;
+
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.surich.dql.tic.TicTacToe.Board;
+import ch.alpine.subare.alg.ActionValueIteration;
+import ch.alpine.surich.AllStatesBuilder;
 import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.ConstantArray;
+import ch.alpine.tensor.red.Tally;
+import ch.alpine.tensor.sca.Chop;
 
 class TicTacToeTest {
-  @Test
-  void test() {
-    Board board = new Board(Tensors.vector(0, 0, 0, 0, 0, 0, 0, 0, 0));
-    Tensor free = board.free();
-    assertEquals(free, ConstantArray.of(RealScalar.ONE, 9));
-    assertFalse(board.isWon());
-  }
-
-  @Test
-  void testD() {
-    Board board = new Board(Tensors.vector(1, 0, 0, 0, 1, 0, 0, 0, 1));
-    Tensor free = board.free();
-    assertEquals(free, Tensors.vector(0, 1, 1, 1, 0, 1, 1, 1, 0));
-    assertTrue(board.isWon());
-  }
-
   @Test
   void testTic() {
     TicTacToe ticTacToe = new TicTacToe();
     Tensor startStates = ticTacToe.startStates();
     assertEquals(startStates.length(), 1);
     Tensor first = startStates.ref(0);
-    Tensor move = ticTacToe.move(first, RealScalar.of(2));
+    Tensor actions2 = ticTacToe.actions(first);
+    assertEquals(actions2, Tensors.vector(0, 1, 4));
+    Tensor move = ticTacToe.move(first, RealScalar.of(4));
     assertFalse(ticTacToe.isTerminal(move));
-    assertEquals(move, Tensors.vector(0, 0, -1, 0, 0, 0, 0, 0, 0));
+    assertEquals(move, Tensors.vector(0, 0, 0, 0, -1, 0, 0, 0, 0));
     Tensor state = Tensors.vector(0, 1, 0, 0, 1, 0, 0, 1, 0);
     assertTrue(ticTacToe.isTerminal(state));
     Tensor actions = ticTacToe.actions(state);
-    assertEquals(actions, Tensors.vector(0, 2, 3, 5, 6, 8));
+    assertEquals(actions, Tensors.vector());
+  }
+
+  @Test
+  void testGroup() {
+    TicTacToe ticTacToe = new TicTacToe();
+    Set<Tensor> set = AllStatesBuilder.stateSet(new TicTacToe());
+    assertEquals(770, set.size());
+    long count = set.stream().filter(ticTacToe::isTerminal).count();
+    assertEquals(148, count);
+    Map<Scalar, Long> map = Tally.of(set.stream().map(TicTacToe::reward));
+    assertEquals(map.get(RealScalar.of(0)), 625);
+    // 133 vs 12 :: win to lose
+  }
+
+  @Test
+  void testAvi() {
+    TicTacToe ticTacToe = new TicTacToe();
+    ActionValueIteration.solve(ticTacToe, Chop._03);
   }
 }

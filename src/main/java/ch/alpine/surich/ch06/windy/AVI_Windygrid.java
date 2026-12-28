@@ -51,7 +51,7 @@ class AVI_Windygrid implements ManipulateProvider {
     DiscreteVs vs = DiscreteUtils.createVs(windygrid, ref);
     DiscreteUtils.print(vs);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(windygrid, ref, null);
-    Policies.print(policy, windygrid.states());
+    Policies.print(policy, windygrid.allStates());
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }
 

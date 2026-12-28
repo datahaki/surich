@@ -112,7 +112,7 @@ public class Racetrack extends DeterministicDiscreteModel implements MoveModel {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states.unmodifiable();
   }
 

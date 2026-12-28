@@ -39,7 +39,7 @@ class VI_Gambler extends ShowManipulate {
     Scalar diff = DiscreteValueFunctions.distance(vs, vr);
     System.out.println("error=" + N.DOUBLE.apply(diff));
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, ref, null);
-    Policies.print(policy, gamblerModel.states());
+    Policies.print(policy, gamblerModel.allStates());
     Show show = new Show();
     show.add(ListLinePlot.of(vi.tableBuilder().getColumns(0, 1)));
     return show;

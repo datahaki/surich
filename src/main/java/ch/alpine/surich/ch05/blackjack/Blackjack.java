@@ -44,7 +44,7 @@ public class Blackjack implements DiscreteModel {
   }
 
   @Override // from DiscreteModel
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 

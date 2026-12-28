@@ -17,7 +17,7 @@ class GamblerRaster implements StateActionRaster {
 
   public GamblerRaster(GamblerModel gamblerModel) {
     this.gamblerModel = gamblerModel;
-    offset = (gamblerModel.states().length() - 1) / 2;
+    offset = (gamblerModel.allStates().length() - 1) / 2;
   }
 
   @Override
@@ -27,7 +27,7 @@ class GamblerRaster implements StateActionRaster {
 
   @Override
   public Dimension dimensionStateActionRaster() {
-    int length = gamblerModel.states().length();
+    int length = gamblerModel.allStates().length();
     return new Dimension(length, (length + 1) / 2);
   }
 

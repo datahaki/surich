@@ -37,7 +37,7 @@ public enum StateRasters {
     DiscreteModel discreteModel = stateRaster.discreteModel();
     Dimension dimension = stateRaster.dimensionStateRaster();
     Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, dimension.height, dimension.width);
-    for (Tensor state : discreteModel.states()) {
+    for (Tensor state : discreteModel.allStates()) {
       List<Integer> point = stateRaster.point(state);
       if (Objects.nonNull(point))
         tensor.set(vs.value(state), point.get(1), point.get(0));

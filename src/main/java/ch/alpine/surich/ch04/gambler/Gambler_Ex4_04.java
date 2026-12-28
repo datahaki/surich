@@ -32,8 +32,8 @@ enum Gambler_Ex4_04 {
     MathematicaFormat.Put.of(path.resolve("ex403_values"), values);
     MathematicaFormat.Put.of(path.resolve("ex403_record"), record);
     PolicyBase policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, vi.vs(), null);
-    Policies.print(policy, gamblerModel.states());
-    Tensor greedy = Policies.flatten(policy, gamblerModel.states());
+    Policies.print(policy, gamblerModel.allStates());
+    Tensor greedy = Policies.flatten(policy, gamblerModel.allStates());
     MathematicaFormat.Put.of(path.resolve("ex403_greedy"), greedy);
   }
 }

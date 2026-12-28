@@ -22,10 +22,10 @@ class WireloopTest {
     RewardFunc rewardInterface = Wireloops.freeSteps();
     rewardInterface = Wireloops.constantCost();
     Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, rewardInterface);
-    assertEquals(Dimensions.of(wireloop.states()), List.of(297, 2));
-    assertEquals(wireloop.states().stream().reduce(Entrywise.max()).orElseThrow(), Tensors.vector(15, 23));
-    assertEquals(RealScalar.of(15), Max.of(wireloop.states().get(Tensor.ALL, 0)));
-    assertEquals(RealScalar.of(23), Max.of(wireloop.states().get(Tensor.ALL, 1)));
+    assertEquals(Dimensions.of(wireloop.allStates()), List.of(297, 2));
+    assertEquals(wireloop.allStates().stream().reduce(Entrywise.max()).orElseThrow(), Tensors.vector(15, 23));
+    assertEquals(RealScalar.of(15), Max.of(wireloop.allStates().get(Tensor.ALL, 0)));
+    assertEquals(RealScalar.of(23), Max.of(wireloop.allStates().get(Tensor.ALL, 1)));
     WireloopRaster wireloopRaster = new WireloopRaster(wireloop);
     Dimension dimension = wireloopRaster.dimensionStateRaster();
     assertEquals(dimension.width, 16);

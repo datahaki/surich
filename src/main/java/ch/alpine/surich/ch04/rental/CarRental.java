@@ -68,7 +68,7 @@ public class CarRental implements DiscreteModel, ActionValueInterface {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 
@@ -145,7 +145,7 @@ public class CarRental implements DiscreteModel, ActionValueInterface {
 
   Scalar _expectedReward(Tensor state, Tensor action) {
     Scalar sum = RealScalar.ZERO;
-    for (Tensor next : states())
+    for (Tensor next : allStates())
       // FIXME this is probably wrong since each "next" has the same weight !?
       sum = sum.add(expectedReward(state, action, next));
     return sum;
@@ -154,7 +154,7 @@ public class CarRental implements DiscreteModel, ActionValueInterface {
   @Override
   public List<SaResult> saResults(Tensor state, Tensor action) {
     List<SaResult> list = new ArrayList<>();
-    for (Tensor next : states()) {
+    for (Tensor next : allStates()) {
       Scalar reward = expectedReward(state, action, next);
       list.add(new SaResult(reward, next, _transitionProbability(state, action, next)));
     }

@@ -34,7 +34,7 @@ public class Maxbias implements DiscreteModel, ActionValueInterface {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 

@@ -25,7 +25,7 @@ public class InfiniteVariance implements DiscreteModel, ActionValueInterface {
   public static final InfiniteVariance INSTANCE = new InfiniteVariance();
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return STATES;
   }
 

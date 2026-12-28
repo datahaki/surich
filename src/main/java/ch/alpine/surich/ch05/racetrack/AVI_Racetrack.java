@@ -30,7 +30,7 @@ enum AVI_Racetrack {
     System.out.println(qsa.size());
     Racetrack racetrack = RacetrackHelper.create(name, 5);
     int c = 0;
-    for (Tensor state : racetrack.states())
+    for (Tensor state : racetrack.allStates())
       for (Tensor action : racetrack.actions(state))
         try {
           qsa.value(state, action);

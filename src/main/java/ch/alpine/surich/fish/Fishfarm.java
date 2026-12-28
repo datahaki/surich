@@ -35,7 +35,7 @@ class Fishfarm extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states.unmodifiable();
   }
 
@@ -97,7 +97,7 @@ class Fishfarm extends DeterministicDiscreteModel {
 
   @Override // from MonteCarloInterface
   public Tensor startStates() {
-    return Tensor.of(states().stream() //
+    return Tensor.of(allStates().stream() //
         .filter(state -> Scalars.isZero(state.Get(0))));
   }
 }

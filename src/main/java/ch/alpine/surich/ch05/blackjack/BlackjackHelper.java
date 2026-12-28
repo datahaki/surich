@@ -25,7 +25,7 @@ enum BlackjackHelper {
     BlackjackRaster blackjackRaster = new BlackjackRaster(blackjack);
     Dimension dimension = blackjackRaster.dimensionStateRaster();
     Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, dimension.height, dimension.width);
-    for (Tensor state : blackjack.states()) {
+    for (Tensor state : blackjack.allStates()) {
       List<Integer> point = blackjackRaster.point(state);
       if (Objects.nonNull(point)) {
         Tensor action = RealScalar.ZERO;

@@ -17,8 +17,8 @@ class VirtualStationsTest {
   @Test
   void testStateSize() {
     VirtualStations virtualStations = (VirtualStations) VirtualStations.INSTANCE;
-    virtualStations.states().forEach(v -> assertEquals(v.length(), virtualStations.getNVnodes() + 1));
-    assertEquals(virtualStations.states().length(), (int) ((virtualStations.getTimeIntervals() + 1) * Math.pow(2, virtualStations.getNVnodes())));
+    virtualStations.allStates().forEach(v -> assertEquals(v.length(), virtualStations.getNVnodes() + 1));
+    assertEquals(virtualStations.allStates().length(), (int) ((virtualStations.getTimeIntervals() + 1) * Math.pow(2, virtualStations.getNVnodes())));
   }
 
   // startStates all contain the lowest inveral number 0
@@ -32,7 +32,7 @@ class VirtualStationsTest {
   @Test
   void testActions() {
     VirtualStations virtualStations = (VirtualStations) VirtualStations.INSTANCE;
-    for (Tensor state : virtualStations.states()) {
+    for (Tensor state : virtualStations.allStates()) {
       Tensor actions = virtualStations.actions(state);
       if (virtualStations.isTerminal(state)) {
         assertEquals(actions.length(), 1);
@@ -48,7 +48,7 @@ class VirtualStationsTest {
   @Test
   void testTerminalStates() {
     VirtualStations virtualStations = (VirtualStations) VirtualStations.INSTANCE;
-    for (Tensor state : virtualStations.states()) {
+    for (Tensor state : virtualStations.allStates()) {
       assertEquals(virtualStations.isTerminal(state), state.Get(0).equals(RealScalar.of(virtualStations.getTimeIntervals())));
     }
   }

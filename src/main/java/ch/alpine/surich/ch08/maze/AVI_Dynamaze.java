@@ -45,7 +45,7 @@ class AVI_Dynamaze implements ManipulateProvider {
     DiscreteVs vs = DiscreteUtils.createVs(dynamaze, ref);
     DiscreteUtils.print(vs);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(dynamaze, ref, null);
-    Policies.print(policy, dynamaze.states());
+    Policies.print(policy, dynamaze.allStates());
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());
   }
 

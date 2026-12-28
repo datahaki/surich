@@ -33,7 +33,7 @@ class Randomwalk implements DiscreteModel {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 
@@ -69,7 +69,7 @@ class Randomwalk implements DiscreteModel {
   // ---
   @Override // from MonteCarloInterface
   public Tensor startStates() {
-    return Tensors.vector(states().length() / 2);
+    return Tensors.vector(allStates().length() / 2);
   }
 
   public boolean isTerminal(Tensor state) {

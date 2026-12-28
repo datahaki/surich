@@ -22,15 +22,15 @@ public class LiveLearn {
 
   public class Simulate {
     public Integer episodeMaxLen = 20;
-    private final DiscreteModel monteCarloInterface;
+    private final DiscreteModel discreteModel;
     private final NetModel netModel;
     private final NetLayer netLayer;
     private NetLayer netTarget;
     private final NetOptimizer netOptimizer;
     private int totalEpisodes = 0;
 
-    public Simulate(DiscreteModel monteCarloInterface, NetModel netModel, NetOptimizer netOptimizer) {
-      this.monteCarloInterface = monteCarloInterface;
+    public Simulate(DiscreteModel discreteModel, NetModel netModel, NetOptimizer netOptimizer) {
+      this.discreteModel = discreteModel;
       this.netModel = netModel;
       netLayer = netModel.netLayer();
       this.netOptimizer = netOptimizer;
@@ -45,17 +45,17 @@ public class LiveLearn {
       final Coinflip coinflipExplore = Coinflip.of(p_explore);
       for (int i = 0; i < episodeMaxLen; ++i) {
         Tensor Qs = netLayer.forward(s_prev);
-        Tensor actions = monteCarloInterface.actions(s_prev);
+        Tensor actions = discreteModel.actions(s_prev);
         int argmax = coinflipExplore.tossHead(random) //
             ? random.nextInt(actions.length())
             : ArgMax.of(Qs);
         Tensor action = actions.Get(argmax);
-        StepRecord saSample = monteCarloInterface.sample(s_prev, action);
+        StepRecord saSample = discreteModel.sample(s_prev, action);
         Tensor s_next = saSample.nextState();
         Scalar target = saSample.reward();
         boolean isTerminal = saSample.isTerminal();
         if (!isTerminal)
-          target = target.add(Max.of(netTarget.forward(s_next)).multiply(monteCarloInterface.gamma()));
+          target = target.add(Max.of(netTarget.forward(s_next)).multiply(discreteModel.gamma()));
         NetLoss netLoss = netModel.lossFunction().compute(Qs.Get(argmax), target);
         Scalar factor = (Scalar) netLoss.gradOutput();
         Tensor gradOutput = UnitVector.of(2, argmax).multiply(factor);

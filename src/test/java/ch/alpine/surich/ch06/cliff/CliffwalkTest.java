@@ -14,7 +14,7 @@ class CliffwalkTest {
   @Test
   void testStates() {
     Cliffwalk cliffwalk = new Cliffwalk(12, 4);
-    assertEquals(cliffwalk.states().length(), 12 * 3 + 2);
+    assertEquals(cliffwalk.allStates().length(), 12 * 3 + 2);
   }
 
   @Test

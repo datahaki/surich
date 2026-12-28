@@ -73,18 +73,18 @@ class AirportTest {
     StateActionCounter sac = new DiscreteStateActionCounter();
     Sarsa sarsa = SarsaType.ORIGINAL.sarsa(airport, ConstantLearningRate.of(RealScalar.ZERO), //
         qsa, sac, PolicyType.EGREEDY.bestEquiprobable(airport, qsa, sac));
-    for (Tensor state : airport.states()) {
+    for (Tensor state : airport.allStates()) {
       for (Tensor action : airport.actions(state)) {
         assertFalse(sarsa.sac().isEncountered(StateAction.key(state, action)));
         assertEquals(sarsa.sac().stateActionCount(StateAction.key(state, action)), 0);
         assertEquals(sarsa.sac().stateCount(state), 0);
       }
     }
-    Tensor state = airport.states().get(0);
+    Tensor state = airport.allStates().get(0);
     Tensor action = airport.actions(state).get(0);
     Tensor nextState = airport.move(state, action);
     sarsa.digest(new StepRecord(state, action, RealScalar.ZERO, nextState, false));
-    for (Tensor s : airport.states()) {
+    for (Tensor s : airport.allStates()) {
       for (Tensor a : airport.actions(state)) {
         if (state.equals(s)) {
           assertEquals(sarsa.sac().stateCount(s), 1);
@@ -110,18 +110,18 @@ class AirportTest {
     Sarsa sarsa = SarsaType.ORIGINAL.sarsa(airport, ConstantLearningRate.of(RealScalar.ZERO), //
         qsa, sac, PolicyType.EGREEDY.bestEquiprobable(airport, qsa, sac));
     DiscreteQsa ucbInQsa = UcbUtils.getUcbInQsa(airport, qsa, sarsa.sac());
-    for (Tensor state : airport.states()) {
+    for (Tensor state : airport.allStates()) {
       for (Tensor action : airport.actions(state)) {
         assertEquals(UcbUtils.getUpperConfidenceBound(state, action, qsa.value(state, action), sarsa.sac()), DoubleScalar.POSITIVE_INFINITY);
         assertEquals(ucbInQsa.value(state, action), DoubleScalar.POSITIVE_INFINITY);
       }
     }
-    Tensor state = airport.states().get(0);
+    Tensor state = airport.allStates().get(0);
     Tensor action = airport.actions(state).get(0);
     Tensor nextState = airport.move(state, action);
     sarsa.digest(new StepRecord(state, action, RealScalar.ZERO, nextState, false));
     ucbInQsa = UcbUtils.getUcbInQsa(airport, qsa, sarsa.sac());
-    for (Tensor s : airport.states()) {
+    for (Tensor s : airport.allStates()) {
       for (Tensor a : airport.actions(s)) {
         if (s.equals(state) && a.equals(action))
           assertEquals(ucbInQsa.value(s, a), RealScalar.ZERO);

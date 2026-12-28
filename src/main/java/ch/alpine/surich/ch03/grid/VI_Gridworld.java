@@ -52,7 +52,7 @@ class VI_Gridworld extends ShowManipulate {
     vi.untilBelow(Chop._04);
     DiscreteUtils.print(vi.vs(), DecimalForm._1);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gridworld, vi.vs(), null);
-    Policies.print(policy, gridworld.states());
+    Policies.print(policy, gridworld.allStates());
     Show show = new Show();
     show.add(ListLinePlot.of(vi.tableBuilder().getTable()));
     return show;

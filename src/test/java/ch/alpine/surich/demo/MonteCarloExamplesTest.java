@@ -46,9 +46,9 @@ class MonteCarloExamplesTest {
     List<DiscreteModelErrorAnalysis> errorAnalysis = new ArrayList<>();
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_POLICY);
     // ---
-    DiscreteModel monteCarloInterface = example.get();
+    DiscreteModel discreteModel = example.get();
     for (MonteCarloAlgorithms monteCarloAlgorithms : list)
-      monteCarloAlgorithms.analyseNTimes(monteCarloInterface, batches, optimalQsa, errorAnalysis, 1);
+      monteCarloAlgorithms.analyseNTimes(discreteModel, batches, optimalQsa, errorAnalysis, 1);
   }
 
   @Test
@@ -66,9 +66,9 @@ class MonteCarloExamplesTest {
     List<DiscreteModelErrorAnalysis> errorAnalysis = new ArrayList<>();
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_POLICY);
     // ---
-    DiscreteModel monteCarloInterface = example.get();
+    DiscreteModel discreteModel = example.get();
     for (MonteCarloAlgorithms monteCarloAlgorithms : list) {
-      monteCarloAlgorithms.analyseNTimes(monteCarloInterface, batches, optimalQsa, errorAnalysis, 10);
+      monteCarloAlgorithms.analyseNTimes(discreteModel, batches, optimalQsa, errorAnalysis, 10);
     }
   }
 
@@ -88,9 +88,9 @@ class MonteCarloExamplesTest {
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_POLICY);
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_QSA);
     // ---
-    DiscreteModel monteCarloInterface = example.get();
+    DiscreteModel discreteModel = example.get();
     for (MonteCarloAlgorithms monteCarloAlgorithms : list)
-      monteCarloAlgorithms.analyseNTimes(monteCarloInterface, batches, optimalQsa, errorAnalysis, 2);
+      monteCarloAlgorithms.analyseNTimes(discreteModel, batches, optimalQsa, errorAnalysis, 2);
   }
 
   @Test
@@ -113,9 +113,9 @@ class MonteCarloExamplesTest {
     List<DiscreteModelErrorAnalysis> errorAnalysis = new ArrayList<>();
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_POLICY);
     // ---
-    DiscreteModel monteCarloInterface = example.get();
+    DiscreteModel discreteModel = example.get();
     for (MonteCarloAlgorithms monteCarloAlgorithms : list)
-      monteCarloAlgorithms.analyseNTimes(monteCarloInterface, batches, optimalQsa, errorAnalysis, 1);
+      monteCarloAlgorithms.analyseNTimes(discreteModel, batches, optimalQsa, errorAnalysis, 1);
   }
 
   @Disabled
@@ -134,8 +134,8 @@ class MonteCarloExamplesTest {
     List<DiscreteModelErrorAnalysis> errorAnalysis = new ArrayList<>();
     errorAnalysis.add(DiscreteModelErrorAnalysis.LINEAR_POLICY);
     // ---
-    DiscreteModel monteCarloInterface = example.get();
+    DiscreteModel discreteModel = example.get();
     for (MonteCarloAlgorithms monteCarloAlgorithms : list)
-      monteCarloAlgorithms.analyseNTimes(monteCarloInterface, batches, optimalQsa, errorAnalysis, 1);
+      monteCarloAlgorithms.analyseNTimes(discreteModel, batches, optimalQsa, errorAnalysis, 1);
   }
 }

@@ -60,7 +60,7 @@ class TOS_Gambler implements ManipulateProvider {
       policy.setQsa(trueOnlineSarsa.qsaInterface());
       ExploringStarts.batch(gamblerModel, policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
-      // XYtoSarsa.append(Tensors.vector(RealScalar.of(index).number(), errorAnalysis.getError(monteCarloInterface, optimalQsa, toQsa).number()));
+      // XYtoSarsa.append(Tensors.vector(RealScalar.of(index).number(), errorAnalysis.getError(discreteModel, optimalQsa, toQsa).number()));
       DiscreteQsa qsaRef = trueOnlineSarsa.qsa();
       Infoline infoline = Infoline.of(gamblerModel, ref, qsaRef);
       tableBuilder.appendRow(infoline.indexedVector(batch));

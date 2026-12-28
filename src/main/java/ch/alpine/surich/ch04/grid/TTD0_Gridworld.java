@@ -46,7 +46,7 @@ class TTD0_Gridworld extends ShowManipulate {
   public Show getShow() {
     Ch04Gridworld gridWorld = new Ch04Gridworld();
     DiscreteVs sol = ValueIteration.solve(gridWorld, Chop._04);
-    DiscreteVs vs = DiscreteVs.build(gridWorld.states());
+    DiscreteVs vs = DiscreteVs.build(gridWorld.allStates());
     TabularTemporalDifference0 ttd0 = new TabularTemporalDifference0( //
         vs, gridWorld.gamma(), DefaultLearningRate.of(3, .6), new DiscreteStateActionCounter());
     Policy policy = EquiprobablePolicy.create(gridWorld);

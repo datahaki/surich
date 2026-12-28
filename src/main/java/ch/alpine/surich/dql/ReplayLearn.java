@@ -31,7 +31,7 @@ public class ReplayLearn {
   public Integer batchSize = 40;
 
   public class Simulate {
-    private final DiscreteModel monteCarloInterface;
+    private final DiscreteModel discreteModel;
     private final NetModel netModel;
     private final NetLayer netLayer;
     private final NetOptimizer netOptimizer;
@@ -39,8 +39,8 @@ public class ReplayLearn {
     private NetLayer netTarget;
     private int totalUpdates = 0;
 
-    public Simulate(DiscreteModel monteCarloInterface, NetModel netModel, NetOptimizer netOptimizer) {
-      this.monteCarloInterface = monteCarloInterface;
+    public Simulate(DiscreteModel discreteModel, NetModel netModel, NetOptimizer netOptimizer) {
+      this.discreteModel = discreteModel;
       this.netModel = netModel;
       this.netLayer = netModel.netLayer();
       this.netOptimizer = netOptimizer;
@@ -55,12 +55,12 @@ public class ReplayLearn {
       final Coinflip coinflipExplore = Coinflip.of(p_explore);
       for (int i = 0; i < episodeMaxLen; ++i) {
         Tensor Qs = netLayer.forward(s_prev);
-        Tensor actions = monteCarloInterface.actions(s_prev);
+        Tensor actions = discreteModel.actions(s_prev);
         int argmax = coinflipExplore.tossHead(random) //
             ? random.nextInt(actions.length())
             : ArgMax.of(Qs.extract(0, actions.length()));
         Tensor action = actions.Get(argmax);
-        StepRecord saSample = monteCarloInterface.sample(s_prev, action);
+        StepRecord saSample = discreteModel.sample(s_prev, action);
         Tensor s_next = saSample.nextState();
         Scalar reward = saSample.reward();
         boolean isTerminal = saSample.isTerminal();
@@ -87,14 +87,14 @@ public class ReplayLearn {
             StepRecord stepRecord = ringBuffer.get(random.nextInt(ringBuffer.size()));
             Tensor prevState = stepRecord.prevState();
             xdata.append(prevState);
-            final Tensor actions = monteCarloInterface.actions(prevState);
+            final Tensor actions = discreteModel.actions(prevState);
             b_action[c] = FirstPosition.of(actions, stepRecord.action()).getAsInt();
             Scalar target = stepRecord.reward();
             if (!stepRecord.isTerminal()) {
               // Double DQN: action selection via netLayer, value evaluation via netTarget.
               int bestNext = ArgMax.of(netLayer.forward(stepRecord.nextState()));
               Scalar nextQ = netTarget.forward(stepRecord.nextState()).Get(bestNext);
-              target = target.add(nextQ.multiply(monteCarloInterface.gamma()));
+              target = target.add(nextQ.multiply(discreteModel.gamma()));
             }
             targets.append(target);
             stepRecords[c] = stepRecord;

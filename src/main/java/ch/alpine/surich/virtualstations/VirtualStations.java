@@ -103,7 +103,7 @@ public class VirtualStations implements DiscreteModel {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 

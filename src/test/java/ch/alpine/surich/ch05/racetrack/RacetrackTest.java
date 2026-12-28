@@ -21,7 +21,7 @@ class RacetrackTest {
   @Test
   void testStartAction() {
     Racetrack racetrack = new Racetrack(Import.of("ch/alpine/surich/ch05/track0.png"), 3);
-    Index statesIndex = Index.build(racetrack.states());
+    Index statesIndex = Index.build(racetrack.allStates());
     assertEquals(statesIndex.size(), 724);
     assertEquals(racetrack.statesStart, Tensors.fromString("{{1, 0, 0, 0}, {2, 0, 0, 0}, {3, 0, 0, 0}}"));
     assertEquals(racetrack.statesTerminal.length() % 3, 1);
@@ -44,7 +44,7 @@ class RacetrackTest {
   @Test
   void testSome() {
     Racetrack racetrack = new Racetrack(Import.of("ch/alpine/surich/ch05/track0.png"), 3);
-    for (Tensor state : racetrack.states())
+    for (Tensor state : racetrack.allStates())
       racetrack.actions(state);
   }
 

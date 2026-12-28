@@ -50,7 +50,7 @@ public class GamblerModel implements DiscreteModel, ActionValueInterface {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 

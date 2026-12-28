@@ -66,7 +66,7 @@ public class Wireloop extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 

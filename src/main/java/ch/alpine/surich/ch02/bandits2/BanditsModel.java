@@ -47,7 +47,7 @@ class BanditsModel implements DiscreteModel, ActionValueInterface {
   }
 
   @Override // from StateActionModel
-  public Tensor states() {
+  public Tensor allStates() {
     return Tensors.of(START, END);
   }
 

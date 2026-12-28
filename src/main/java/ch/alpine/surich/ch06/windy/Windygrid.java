@@ -64,7 +64,7 @@ public class Windygrid extends DeterministicDiscreteModel implements MoveModel {
   }
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return states;
   }
 

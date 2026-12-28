@@ -32,7 +32,7 @@ public class Ch04Gridworld extends DeterministicDiscreteModel {
   private static final Tensor STATES = Flatten.of(Array.of(Tensors::vector, NX, NY), 1).unmodifiable();
 
   @Override
-  public Tensor states() {
+  public Tensor allStates() {
     return STATES;
   }
 

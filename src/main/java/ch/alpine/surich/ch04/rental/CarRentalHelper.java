@@ -25,7 +25,7 @@ enum CarRentalHelper {
     // TODO use createRaster
     final Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, 21, 21);
     DiscreteVs scaled = vs.create(Rescale.of(vs.values()).stream());
-    for (Tensor state : carRental.states()) {
+    for (Tensor state : carRental.allStates()) {
       Scalar sca = scaled.value(state);
       int x = Scalars.intValueExact(state.Get(0));
       int y = Scalars.intValueExact(state.Get(1));
@@ -37,7 +37,7 @@ enum CarRentalHelper {
   public static Tensor render(CarRental carRental, Policy policy) {
     final Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, 21, 21);
     PolicyWrap policyWrap = new PolicyWrap(policy);
-    for (Tensor state : carRental.states()) {
+    for (Tensor state : carRental.allStates()) {
       Tensor action = policyWrap.next(state, carRental.actions(state));
       int x = Scalars.intValueExact(state.Get(0));
       int y = Scalars.intValueExact(state.Get(1));

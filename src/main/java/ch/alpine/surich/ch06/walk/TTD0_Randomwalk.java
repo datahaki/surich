@@ -40,7 +40,7 @@ enum TTD0_Randomwalk {
 
   static void main() {
     Randomwalk randomwalk = new Randomwalk(5);
-    some(randomwalk, DiscreteVs.build(randomwalk.states()));
+    some(randomwalk, DiscreteVs.build(randomwalk.allStates()));
     int order = 2;
     some(randomwalk, //
         LinearApproximationVs.create(new PolynomialBasis(order, Clips.positive(6)), Array.zeros(order)));

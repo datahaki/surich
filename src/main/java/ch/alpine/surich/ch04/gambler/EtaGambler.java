@@ -30,7 +30,7 @@ class EtaGambler implements VoidProvider {
     values = NormalizeTotal.FUNCTION.apply(values);
     Scalar scalar = Total.ofVector(values);
     System.out.println("sum=" + scalar);
-    DiscreteVs vs = DiscreteVs.build(gamblerModel.states(), values);
+    DiscreteVs vs = DiscreteVs.build(gamblerModel.allStates(), values);
     for (int count = 0; count < 10; ++count) {
       vs = opsd.iterate(vs);
       System.out.println(vs.values());
