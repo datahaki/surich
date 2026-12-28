@@ -3,9 +3,10 @@ package ch.alpine.surich.dql.tic;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import ch.alpine.subare.api.DiscreteModel;
+import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.surich.AllStatesBuilder;
 import ch.alpine.tensor.RealScalar;
@@ -14,18 +15,19 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
+import ch.alpine.tensor.alg.ArrayReshape;
 import ch.alpine.tensor.sca.Chop;
 
 /** For Tic-Tac-Toe, I recommend a fully connected network with two hidden layers, each containing 32–64 neurons.
  * I'd start with a network of just 9 → 64 → 64 → 9. */
-class TicTacToe implements DiscreteModel {
-  private volatile Tensor allStates = null;
+class TicTacToe extends DeterministicDiscreteModel {
+  private static volatile Tensor ALL_STATES = null;
 
   @Override
-  public Tensor allStates() {
-    if (allStates == null)
-      allStates = AllStatesBuilder.allStates(this);
-    return allStates;
+  public synchronized Tensor allStates() {
+    if (ALL_STATES == null)
+      ALL_STATES = AllStatesBuilder.allStates(this);
+    return ALL_STATES;
   }
 
   @Override
@@ -65,23 +67,23 @@ class TicTacToe implements DiscreteModel {
   private static final Tensor ONES = Tensors.vector(1, 1, 1);
   private static final Tensor NEGA = ONES.negate();
 
-  public static Scalar reward(Tensor state) {
+  static Scalar reward(Tensor state) {
     for (int i = 0; i < 3; ++i) {
       final int fi = i;
       Tensor row = state.extract(0, 3);
       Tensor col = Tensor.of(IntStream.of(0, 3, 6).map(j -> j + fi).mapToObj(state::Get), 3);
       if (row.equals(ONES) || col.equals(ONES))
-        return RealScalar.ONE;
-      if (row.equals(NEGA) || col.equals(NEGA))
         return RealScalar.ONE.negate();
+      if (row.equals(NEGA) || col.equals(NEGA))
+        return RealScalar.ONE;
     }
     {
       Tensor row = Tensor.of(IntStream.of(0, 4, 8).mapToObj(state::Get), 3);
       Tensor col = Tensor.of(IntStream.of(2, 4, 7).mapToObj(state::Get), 3);
       if (row.equals(ONES) || col.equals(ONES))
-        return RealScalar.ONE;
-      if (row.equals(NEGA) || col.equals(NEGA))
         return RealScalar.ONE.negate();
+      if (row.equals(NEGA) || col.equals(NEGA))
+        return RealScalar.ONE;
     }
     return RealScalar.ZERO;
   }
@@ -100,5 +102,12 @@ class TicTacToe implements DiscreteModel {
   public boolean isTerminal(Tensor state) {
     return Scalars.nonZero(reward(state)) //
         || freePos(state).count() == 0;
+  }
+
+  private static final String[] LABEL = { "\u00b7", "x", "o" };
+
+  public static String toString(Tensor state) {
+    return ArrayReshape.of(state, 3, 3).stream().map(row -> row.stream().map(Scalar.class::cast) //
+        .map(s -> LABEL[Math.floorMod(s.number().intValue(), 3)]).collect(Collectors.joining("", "|", "|"))).collect(Collectors.joining("\n"));
   }
 }

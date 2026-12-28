@@ -5,12 +5,19 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import ch.alpine.subare.alg.ActionValueIteration;
+import ch.alpine.subare.analysis.DiscreteModelErrorAnalysis;
+import ch.alpine.subare.analysis.MonteCarloAlgorithms;
+import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.surich.AllStatesBuilder;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -20,6 +27,14 @@ import ch.alpine.tensor.red.Tally;
 import ch.alpine.tensor.sca.Chop;
 
 class TicTacToeTest {
+  static DiscreteQsa optionalQsa;
+
+  @BeforeAll
+  static void here() {
+    TicTacToe ticTacToe = new TicTacToe();
+    optionalQsa = ActionValueIteration.solve(ticTacToe, Chop._03);
+  }
+
   @Test
   void testTic() {
     TicTacToe ticTacToe = new TicTacToe();
@@ -41,17 +56,18 @@ class TicTacToeTest {
   void testGroup() {
     TicTacToe ticTacToe = new TicTacToe();
     Set<Tensor> set = AllStatesBuilder.stateSet(new TicTacToe());
-    assertEquals(770, set.size());
+    assertEquals(771, set.size());
     long count = set.stream().filter(ticTacToe::isTerminal).count();
     assertEquals(148, count);
     Map<Scalar, Long> map = Tally.of(set.stream().map(TicTacToe::reward));
-    assertEquals(map.get(RealScalar.of(0)), 625);
+    assertEquals(map.get(RealScalar.of(0)), 626);
     // 133 vs 12 :: win to lose
   }
 
-  @Test
-  void testAvi() {
+  @ParameterizedTest
+  @EnumSource
+  void testMethod(MonteCarloAlgorithms mca) {
     TicTacToe ticTacToe = new TicTacToe();
-    ActionValueIteration.solve(ticTacToe, Chop._03);
+    mca.analyseNTimes(ticTacToe, 10, optionalQsa, List.of(DiscreteModelErrorAnalysis.SQUARE_QSA), 1);
   }
 }

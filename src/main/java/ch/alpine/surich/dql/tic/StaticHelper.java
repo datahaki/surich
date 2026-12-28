@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.surich.dql.tic;
 
 import ch.alpine.tensor.alg.TensorComparator;

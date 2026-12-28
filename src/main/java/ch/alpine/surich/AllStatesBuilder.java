@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.surich;
 
 import java.util.HashSet;
@@ -13,6 +14,8 @@ public enum AllStatesBuilder {
   public static Set<Tensor> stateSet(DiscreteModel discreteModel) {
     Set<Tensor> states = new HashSet<>();
     Tensor next = discreteModel.startStates();
+    for (Tensor state : next)
+      states.add(state);
     while (!Tensors.isEmpty(next)) {
       Tensor prev = next;
       next = Tensors.empty();
