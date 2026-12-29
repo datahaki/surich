@@ -5,12 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-import ch.alpine.surich.d.pd.Agent;
-import ch.alpine.surich.d.pd.EGreedyAgent;
-import ch.alpine.surich.d.pd.GradientAgent;
-import ch.alpine.surich.d.pd.OptimistAgent;
-import ch.alpine.surich.d.pd.RandomAgent;
-import ch.alpine.surich.d.pd.UCBAgent;
+import ch.alpine.surich.ag.Agent;
+import ch.alpine.surich.ag.EGreedyAgent;
+import ch.alpine.surich.ag.GradientAgent;
+import ch.alpine.surich.ag.OptimistAgent;
+import ch.alpine.surich.ag.RandomAgent;
+import ch.alpine.surich.ag.UCBAgent;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;

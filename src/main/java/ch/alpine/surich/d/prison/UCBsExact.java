@@ -6,8 +6,8 @@ import java.nio.file.Path;
 import java.util.function.Supplier;
 
 import ch.alpine.extern.HomeDirectory;
-import ch.alpine.surich.d.pd.Agent;
-import ch.alpine.surich.d.pd.UCBAgent;
+import ch.alpine.surich.ag.Agent;
+import ch.alpine.surich.ag.UCBAgent;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;

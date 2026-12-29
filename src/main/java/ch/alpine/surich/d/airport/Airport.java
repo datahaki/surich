@@ -60,7 +60,7 @@ public class Airport extends DeterministicDiscreteModel {
   @Override
   public Tensor actions(Tensor state) {
     if (isTerminal(state))
-      return Tensors.of(Tensors.of(RealScalar.ZERO));
+      return Tensors.unmodifiableEmpty();
     Tensor actions = Tensors.empty();
     int c1 = Scalars.intValueExact(state.Get(1));
     int c2 = Scalars.intValueExact(state.Get(2));

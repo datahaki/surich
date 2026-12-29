@@ -110,7 +110,7 @@ public class VirtualStations implements DiscreteModel {
   @Override
   public Tensor actions(Tensor state) {
     if (isTerminal(state))
-      return Tensors.of(Tensors.of(RealScalar.ZERO));
+      return Tensors.unmodifiableEmpty();
     // ---
     Tensor prefix = Tensors.empty();
     for (int i = 0; i < NVNODES; ++i)

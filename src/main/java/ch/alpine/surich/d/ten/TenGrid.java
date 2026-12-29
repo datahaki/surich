@@ -37,7 +37,7 @@ class TenGrid extends DeterministicDiscreteModel {
   @Override
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
-        ? Tensors.empty()
+        ? Tensors.unmodifiableEmpty()
         : ACTIONS; // left, right
   }
 

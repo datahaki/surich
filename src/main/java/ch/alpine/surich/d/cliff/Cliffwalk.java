@@ -8,6 +8,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.nrm.Vector1Norm;
@@ -68,7 +69,9 @@ public class Cliffwalk extends DeterministicDiscreteModel {
 
   @Override
   public Tensor actions(Tensor state) {
-    return ACTIONS;
+    return isTerminal(state) //
+        ? Tensors.unmodifiableEmpty()
+        : ACTIONS;
   }
 
   @Override
@@ -86,8 +89,7 @@ public class Cliffwalk extends DeterministicDiscreteModel {
   }
 
   public Tensor move(Tensor state, Tensor action) {
-    if (isTerminal(state))
-      return GOAL;
+    Throw.unless(!isTerminal(state));
     Tensor next = state.add(action);
     next.set(CLIP_X, 0);
     next.set(CLIP_Y, 1);

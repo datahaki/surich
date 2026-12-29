@@ -9,8 +9,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import ch.alpine.extern.HomeDirectory;
-import ch.alpine.surich.d.pd.Agent;
-import ch.alpine.surich.d.pd.OptimistAgent;
+import ch.alpine.surich.ag.Agent;
+import ch.alpine.surich.ag.OptimistAgent;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;

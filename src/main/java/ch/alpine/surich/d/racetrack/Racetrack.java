@@ -64,7 +64,6 @@ public class Racetrack extends DeterministicDiscreteModel implements MoveModel {
   /** memo map is populated and reused in {@link #move(Tensor, Tensor)} */
   private final Map<Tensor, Boolean> memo_freeSpace = new HashMap<>();
   private final Tensor image;
-  private final Tensor actionsTerminal = Tensors.vector(0); // do nothing
 
   public Racetrack(Tensor image, int maxSpeed) {
     Tensor blue = image.get(Tensor.ALL, Tensor.ALL, 2);
@@ -124,7 +123,7 @@ public class Racetrack extends DeterministicDiscreteModel implements MoveModel {
   @Override
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
-        ? actionsTerminal
+        ? Tensors.unmodifiableEmpty()
         : stateActionMap.actions(state);
   }
 

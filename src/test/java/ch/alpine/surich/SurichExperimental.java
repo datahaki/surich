@@ -6,8 +6,8 @@ import java.util.List;
 
 import ch.alpine.surich.d.blackjack.Blackjack;
 import ch.alpine.surich.d.gambler.GamblerModel;
-import ch.alpine.surich.d.grid.Ch03Gridworld;
-import ch.alpine.surich.d.grid2.Ch04Gridworld;
+import ch.alpine.surich.d.grid3.Ch03Gridworld;
+import ch.alpine.surich.d.grid4.Ch04Gridworld;
 import ch.alpine.surich.d.infvar.InfiniteVariance;
 import ch.alpine.surich.d.racetrack.Racetracks;
 import ch.alpine.surich.d.rental.CarRental;

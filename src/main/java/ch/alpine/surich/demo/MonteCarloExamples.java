@@ -7,7 +7,7 @@ import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.surich.d.airport.Airport;
 import ch.alpine.surich.d.cliff.Cliffwalk;
 import ch.alpine.surich.d.gambler.GamblerModel;
-import ch.alpine.surich.d.grid2.Ch04Gridworld;
+import ch.alpine.surich.d.grid4.Ch04Gridworld;
 import ch.alpine.surich.d.infvar.InfiniteVariance;
 import ch.alpine.surich.d.maxbias.Maxbias;
 import ch.alpine.surich.d.maze.DynamazeHelper;

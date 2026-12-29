@@ -33,9 +33,9 @@ record PigModel(Scalar p_win) implements DiscreteModel, ActionValueInterface {
 
   @Override
   public Tensor actions(Tensor state) {
-    if (isTerminal(state))
-      return Tensors.unmodifiableEmpty();
-    return Tensors.vector(0, 1);
+    return isTerminal(state) //
+        ? Tensors.unmodifiableEmpty()
+        : Tensors.vector(0, 1);
   }
 
   @Override

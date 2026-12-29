@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import ch.alpine.extern.HomeDirectory;
-import ch.alpine.surich.d.pd.Agent;
+import ch.alpine.surich.ag.Agent;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 enum AllPairsExport {

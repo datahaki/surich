@@ -43,7 +43,9 @@ class Charger extends DeterministicDiscreteModel {
 
   @Override
   public Tensor actions(Tensor state) {
-    return actions;
+    return isTerminal(state) //
+        ? Tensors.unmodifiableEmpty()
+        : actions;
   }
 
   @Override

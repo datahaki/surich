@@ -10,6 +10,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.Tuples;
 import ch.alpine.tensor.sca.Sign;
@@ -29,7 +30,6 @@ public class Blackjack implements DiscreteModel {
   private final Tensor states;
   private final Tensor startStates;
   private final Tensor actions = Tensors.vector(0, 1); // stay, or hit
-  private final Tensor actionsTerminal = Tensors.vector(0); // do nothing
 
   public Blackjack() {
     Tensor v_ace = Tensors.vector(0, 1);
@@ -51,7 +51,7 @@ public class Blackjack implements DiscreteModel {
   @Override // from DiscreteModel
   public Tensor actions(Tensor state) {
     return isTerminal(state) //
-        ? actionsTerminal
+        ? Tensors.unmodifiableEmpty()
         : actions;
   }
 
@@ -62,8 +62,7 @@ public class Blackjack implements DiscreteModel {
 
   // ---
   public Tensor move(Tensor state, Tensor action) {
-    if (isTerminal(state))
-      return state;
+    Throw.unless(!isTerminal(state));
     // player stays, the next state is terminal
     if (Scalars.isZero((Scalar) action)) { // stay
       // TODO natural: ACE+10-card

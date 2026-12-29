@@ -11,6 +11,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
@@ -60,7 +61,8 @@ public class Maxbias implements DiscreteModel, ActionValueInterface {
   }
 
   // ---
-  public Tensor move(Tensor state, Tensor action) {
+  Tensor move(Tensor state, Tensor action) {
+    Throw.unless(!isTerminal(state));
     if (state.equals(STATE_A))
       return state.add(action);
     if (state.equals(STATE_B))

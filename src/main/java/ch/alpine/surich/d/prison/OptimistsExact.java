@@ -3,7 +3,7 @@ package ch.alpine.surich.d.prison;
 
 import java.util.function.Supplier;
 
-import ch.alpine.surich.d.pd.Agent;
+import ch.alpine.surich.ag.Agent;
 
 class OptimistsExact extends AbstractExact {
   public OptimistsExact(Supplier<Agent> sup1, Supplier<Agent> sup2) {

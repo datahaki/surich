@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.surich.d.prison;
 
-import ch.alpine.surich.d.pd.Agent;
+import ch.alpine.surich.ag.Agent;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.sca.Chop;

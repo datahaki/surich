@@ -45,7 +45,9 @@ class Randomwalk implements DiscreteModel {
 
   @Override
   public Tensor actions(Tensor state) {
-    return Tensors.vector(0);
+    return isTerminal(state) //
+        ? Tensors.unmodifiableEmpty()
+        : Tensors.vector(0);
   }
 
   @Override

@@ -1,0 +1,37 @@
+// code by jph
+package ch.alpine.surich.ag;
+
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.nrm.AveragingWeights;
+
+/** the random agent picks any action equally likely
+ * the policy is a constant vector of pi(a)=1/n */
+public class RandomAgent extends Agent {
+  final int n;
+
+  public RandomAgent(int n) {
+    this.n = n;
+  }
+
+  @Override
+  public int protected_takeAction() {
+    notifyAboutRandomizedDecision();
+    return RANDOM.nextInt(n);
+  }
+
+  @Override
+  protected void protected_feedback(int a, Scalar value) {
+    // ---
+  }
+
+  @Override
+  protected Tensor protected_QValues() {
+    return AveragingWeights.of(n);
+  }
+
+  @Override
+  public String getDescription() {
+    return "";
+  }
+}

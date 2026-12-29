@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import ch.alpine.extern.Integers;
-import ch.alpine.surich.d.pd.Agent;
+import ch.alpine.surich.ag.Agent;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;

@@ -76,7 +76,9 @@ public class Windygrid extends DeterministicDiscreteModel implements MoveModel {
 
   @Override
   public Tensor actions(Tensor state) {
-    return stateActionMap.actions(state);
+    return isTerminal(state) //
+        ? Tensors.unmodifiableEmpty()
+        : stateActionMap.actions(state);
   }
 
   @Override

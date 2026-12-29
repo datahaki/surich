@@ -54,9 +54,9 @@ class BanditsModel implements DiscreteModel, ActionValueInterface {
 
   @Override // from StateActionModel
   public Tensor actions(Tensor state) {
-    if (isTerminal(state))
-      return Tensors.empty();
-    return actions;
+    return isTerminal(state) //
+        ? Tensors.unmodifiableEmpty()
+        : actions;
   }
 
   // ---
