@@ -39,8 +39,10 @@ class TicTacToe extends DeterministicDiscreteModel {
 
   @Override
   public Tensor actions(Tensor state) {
+    // check isTerminal is needed because somebody may have won
+    // even if freePos != {}
     if (isTerminal(state))
-      return Tensors.empty();
+      return Tensors.unmodifiableEmpty();
     Set<Tensor> set = new HashSet<>();
     Tensor actions = Tensors.reserve(9);
     freePos(state).forEach(i -> {
@@ -98,12 +100,14 @@ class TicTacToe extends DeterministicDiscreteModel {
     return new StepRecord(state, action, reward(next), next, isTerminal(next));
   }
 
-  public IntStream freePos(Tensor state) {
+  @PackageTestAccess
+  static IntStream freePos(Tensor state) {
     return IntStream.range(0, 9) //
         .filter(i -> Scalars.isZero(state.Get(i)));
   }
 
-  public boolean isTerminal(Tensor state) {
+  @PackageTestAccess
+  boolean isTerminal(Tensor state) {
     return Scalars.nonZero(reward(state)) //
         || freePos(state).count() == 0;
   }
