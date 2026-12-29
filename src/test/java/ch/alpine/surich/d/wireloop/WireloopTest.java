@@ -1,0 +1,34 @@
+// code by jph
+package ch.alpine.surich.d.wireloop;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.awt.Dimension;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Dimensions;
+import ch.alpine.tensor.red.Entrywise;
+import ch.alpine.tensor.red.Max;
+
+class WireloopTest {
+  @Test
+  void testSimple() {
+    String name = "wirec";
+    RewardFunc rewardInterface = Wireloops.freeSteps();
+    rewardInterface = Wireloops.constantCost();
+    Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x, rewardInterface);
+    assertEquals(Dimensions.of(wireloop.allStates()), List.of(297, 2));
+    assertEquals(wireloop.allStates().stream().reduce(Entrywise.max()).orElseThrow(), Tensors.vector(15, 23));
+    assertEquals(RealScalar.of(15), Max.of(wireloop.allStates().get(Tensor.ALL, 0)));
+    assertEquals(RealScalar.of(23), Max.of(wireloop.allStates().get(Tensor.ALL, 1)));
+    WireloopRaster wireloopRaster = new WireloopRaster(wireloop);
+    Dimension dimension = wireloopRaster.dimensionStateRaster();
+    assertEquals(dimension.width, 16);
+    assertEquals(dimension.height, 24);
+  }
+}

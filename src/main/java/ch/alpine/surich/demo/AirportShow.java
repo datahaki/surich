@@ -23,7 +23,7 @@ import ch.alpine.subare.util.ExploringStarts;
 import ch.alpine.subare.util.FeatureWeight;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.FeatureMapper;
-import ch.alpine.surich.airport.Airport;
+import ch.alpine.surich.d.airport.Airport;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;

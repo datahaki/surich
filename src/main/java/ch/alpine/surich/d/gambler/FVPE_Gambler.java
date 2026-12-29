@@ -1,0 +1,29 @@
+// code by jph
+package ch.alpine.surich.d.gambler;
+
+import ch.alpine.subare.mc.FirstVisitPolicyEvaluation;
+import ch.alpine.subare.pol.Policy;
+import ch.alpine.subare.pol.PolicyType;
+import ch.alpine.subare.util.ExploringStarts;
+import ch.alpine.subare.val.DiscreteValueFunctions;
+import ch.alpine.subare.val.DiscreteVs;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.sca.N;
+
+/** FirstVisitPolicyEvaluation of optimal greedy policy */
+enum FVPE_Gambler {
+  ;
+  static void main() {
+    GamblerModel gamblerModel = GamblerModel.createDefault();
+    DiscreteVs ref = GamblerHelper.getOptimalVs(gamblerModel);
+    Policy policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, ref, null);
+    FirstVisitPolicyEvaluation fvpe = new FirstVisitPolicyEvaluation( //
+        gamblerModel, null);
+    for (int count = 0; count < 100; ++count) {
+      ExploringStarts.batch(gamblerModel, policy, fvpe);
+      DiscreteVs vs = fvpe.vs();
+      Scalar diff = DiscreteValueFunctions.distance(vs, ref);
+      IO.println(count + " " + N.DOUBLE.apply(diff));
+    }
+  }
+}

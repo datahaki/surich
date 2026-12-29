@@ -4,19 +4,19 @@ package ch.alpine.surich.demo;
 import java.util.function.Supplier;
 
 import ch.alpine.subare.api.DiscreteModel;
-import ch.alpine.surich.airport.Airport;
-import ch.alpine.surich.ch04.gambler.GamblerModel;
-import ch.alpine.surich.ch04.grid.Ch04Gridworld;
-import ch.alpine.surich.ch05.infvar.InfiniteVariance;
-import ch.alpine.surich.ch05.racetrack.RacetrackHelper;
-import ch.alpine.surich.ch05.wireloop.RewardFunc;
-import ch.alpine.surich.ch05.wireloop.WireloopHelper;
-import ch.alpine.surich.ch05.wireloop.Wireloops;
-import ch.alpine.surich.ch06.cliff.Cliffwalk;
-import ch.alpine.surich.ch06.maxbias.Maxbias;
-import ch.alpine.surich.ch06.windy.Windygrid;
-import ch.alpine.surich.ch08.maze.DynamazeHelper;
-import ch.alpine.surich.virtualstations.VirtualStations;
+import ch.alpine.surich.d.airport.Airport;
+import ch.alpine.surich.d.cliff.Cliffwalk;
+import ch.alpine.surich.d.gambler.GamblerModel;
+import ch.alpine.surich.d.grid2.Ch04Gridworld;
+import ch.alpine.surich.d.infvar.InfiniteVariance;
+import ch.alpine.surich.d.maxbias.Maxbias;
+import ch.alpine.surich.d.maze.DynamazeHelper;
+import ch.alpine.surich.d.racetrack.RacetrackHelper;
+import ch.alpine.surich.d.vs.VirtualStations;
+import ch.alpine.surich.d.windy.Windygrid;
+import ch.alpine.surich.d.wireloop.RewardFunc;
+import ch.alpine.surich.d.wireloop.WireloopHelper;
+import ch.alpine.surich.d.wireloop.Wireloops;
 import ch.alpine.tensor.Rational;
 
 public enum MonteCarloExamples implements Supplier<DiscreteModel> {

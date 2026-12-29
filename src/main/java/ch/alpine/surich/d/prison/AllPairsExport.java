@@ -1,0 +1,21 @@
+// code by jph
+package ch.alpine.surich.d.prison;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.function.Supplier;
+
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.surich.d.pd.Agent;
+import ch.alpine.tensor.io.MathematicaFormat;
+
+enum AllPairsExport {
+  ;
+  static void main() throws IOException {
+    // List<Supplier<Agent>> list = AgentSupplier.getOptimists(.01, .8, 30);
+    // List<Supplier<Agent>> list = AgentSupplier.getUCBs(0, 6, 30);
+    List<Supplier<Agent>> list = AgentSupplier.getEgreedyC(0.1, .8, 20);
+    MathematicaFormat.Put.of(HomeDirectory.Ephemeral.resolve("egreedyc"), AllPairs.performance(list, 20, 500));
+    IO.println("done.");
+  }
+}

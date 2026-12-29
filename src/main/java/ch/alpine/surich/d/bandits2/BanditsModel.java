@@ -1,0 +1,94 @@
+// code by jph
+package ch.alpine.surich.d.bandits2;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import ch.alpine.subare.api.ActionValueInterface;
+import ch.alpine.subare.api.DiscreteModel;
+import ch.alpine.subare.api.SaResult;
+import ch.alpine.subare.api.StepRecord;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Range;
+import ch.alpine.tensor.api.TensorUnaryOperator;
+import ch.alpine.tensor.nrm.Normalize;
+import ch.alpine.tensor.pdf.Distribution;
+import ch.alpine.tensor.pdf.RandomVariate;
+import ch.alpine.tensor.pdf.c.NormalDistribution;
+import ch.alpine.tensor.red.Mean;
+import ch.alpine.tensor.red.StandardDeviation;
+
+/** "A k-armed Bandit Problem"
+ * Section 2.1 p.28 */
+class BanditsModel implements DiscreteModel, ActionValueInterface {
+  private static final TensorUnaryOperator NORMALIZE = Normalize.with(StandardDeviation::ofVector);
+  /** state before choosing bandit */
+  static final Tensor START = RealScalar.ZERO;
+  /** terminal state after choosing bandit */
+  static final Tensor END = RealScalar.ONE;
+  // ---
+  private final List<Distribution> distributions;
+  private final Tensor actions;
+
+  /** @param k number of arms of bandit */
+  public BanditsModel(int k) {
+    Tensor data = RandomVariate.of(NormalDistribution.standard(), k);
+    Scalar mean = (Scalar) Mean.of(data);
+    Tensor prep = NORMALIZE.apply(data.maps(x -> x.subtract(mean)));
+    distributions = prep.stream() //
+        .map(Scalar.class::cast) //
+        .map(scalar -> NormalDistribution.of(scalar, RealScalar.ONE)) //
+        .collect(Collectors.toList());
+    actions = Range.of(0, k).unmodifiable();
+  }
+
+  @Override // from StateActionModel
+  public Tensor allStates() {
+    return Tensors.of(START, END);
+  }
+
+  @Override // from StateActionModel
+  public Tensor actions(Tensor state) {
+    if (isTerminal(state))
+      return Tensors.empty();
+    return actions;
+  }
+
+  // ---
+  private static boolean isTerminal(Tensor state) {
+    return state.equals(END);
+  }
+
+  @Override
+  public Tensor startStates() {
+    return Tensors.of(START);
+  }
+
+  @Override
+  public StepRecord sample(Tensor state, Tensor action) {
+    if (isTerminal(state))
+      throw new IllegalStateException();
+    int index = Scalars.intValueExact((Scalar) action);
+    Scalar reward = RandomVariate.of(distributions.get(index));
+    return new StepRecord(state, action, reward, END, true);
+  }
+
+  @Override // from DiscreteModel
+  public Scalar gamma() {
+    return RealScalar.ONE;
+  }
+
+  // ---
+  @Override
+  public List<SaResult> saResults(Tensor state, Tensor action) {
+    if (isTerminal(state))
+      throw new IllegalStateException();
+    int index = Scalars.intValueExact((Scalar) action);
+    Scalar reward = Mean.of(distributions.get(index));
+    return List.of(new SaResult(reward, END, RealScalar.ONE));
+  }
+}

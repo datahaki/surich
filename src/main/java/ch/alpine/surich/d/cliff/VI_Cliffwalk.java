@@ -1,0 +1,52 @@
+// code by jph
+// inspired by Shangtong Zhang
+package ch.alpine.surich.d.cliff;
+
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.subare.alg.ValueIteration;
+import ch.alpine.subare.api.StepRecord;
+import ch.alpine.subare.epi.EpisodeInterface;
+import ch.alpine.subare.pol.Policy;
+import ch.alpine.subare.pol.PolicyType;
+import ch.alpine.subare.util.DiscreteUtils;
+import ch.alpine.subare.util.EpisodeKickoff;
+import ch.alpine.subare.val.DiscreteQsa;
+import ch.alpine.subare.val.DiscreteValueFunctions;
+import ch.alpine.subare.val.DiscreteVs;
+import ch.alpine.surich.util.gfx.StateRasters;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.io.Export;
+import ch.alpine.tensor.sca.Chop;
+
+/** value iteration for cliffwalk */
+enum VI_Cliffwalk {
+  ;
+  static void main() throws Exception {
+    Cliffwalk cliffwalk = new Cliffwalk(12, 4);
+    CliffwalkRaster cliffwalkRaster = new CliffwalkRaster(cliffwalk);
+    DiscreteQsa ref = CliffwalkHelper.getOptimalQsa(cliffwalk);
+    ValueIteration vi = new ValueIteration(cliffwalk);
+    vi.untilBelow(Chop._04);
+    DiscreteVs vs = vi.vs();
+    DiscreteVs vr = DiscreteUtils.createVs(cliffwalk, ref);
+    Scalar error = DiscreteValueFunctions.distance(vs, vr);
+    IO.println("error=" + error);
+    Export.of(HomeDirectory.Pictures.resolve("cliffwalk_qsa_vi.png"), //
+        StateRasters.vs_rescale(cliffwalkRaster, vi.vs()));
+    // GreedyPolicy greedyPolicy = GreedyPolicy.bestEquiprobableGreedy(cliffWalk, values);
+    // greedyPolicy.print(cliffWalk.states());
+    // Index statesIndex = Index.build(cliffWalk.states());
+    // for (int stateI = 0; stateI < statesIndex.size(); ++stateI) {
+    // Tensor state = statesIndex.get(stateI);
+    // IO.println(state + " " + values.get(stateI).map(ROUND));
+    // }
+    Policy policy = PolicyType.GREEDY.bestEquiprobable(cliffwalk, ref, null);
+    EpisodeInterface mce = EpisodeKickoff.single(cliffwalk, policy);
+    while (mce.hasNext()) {
+      StepRecord stepRecord = mce.step();
+      Tensor state = stepRecord.prevState();
+      IO.println(state + " then " + stepRecord.action());
+    }
+  }
+}

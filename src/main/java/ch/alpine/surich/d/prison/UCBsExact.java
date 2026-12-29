@@ -1,0 +1,69 @@
+// code by jph
+package ch.alpine.surich.d.prison;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.function.Supplier;
+
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.surich.d.pd.Agent;
+import ch.alpine.surich.d.pd.UCBAgent;
+import ch.alpine.tensor.Rational;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Array;
+import ch.alpine.tensor.alg.Join;
+import ch.alpine.tensor.alg.Rescale;
+import ch.alpine.tensor.alg.Subdivide;
+import ch.alpine.tensor.col.ColorDataGradients;
+import ch.alpine.tensor.img.Raster;
+import ch.alpine.tensor.io.Export;
+import ch.alpine.tensor.io.MathematicaFormat;
+
+// FIXME crashes
+class UCBsExact extends AbstractExact {
+  public UCBsExact(Supplier<Agent> sup1, Supplier<Agent> sup2) {
+    super(sup1, sup2);
+    // ---
+    contribute(new Integer[] { 0 }, new Integer[] { 0 });
+    contribute(new Integer[] { 0 }, new Integer[] { 1 });
+    contribute(new Integer[] { 1 }, new Integer[] { 0 });
+    contribute(new Integer[] { 1 }, new Integer[] { 1 });
+  }
+
+  public static void showOne() {
+    Supplier<Agent> sup1 = () -> new UCBAgent(2, Rational.of(10, 10));
+    Supplier<Agent> sup2 = () -> new UCBAgent(2, Rational.of(8, 10));
+    UCBsExact exact = new UCBsExact(sup1, sup2);
+    IO.println(exact.getExpectedRewards());
+  }
+
+  static void main() throws IOException {
+    Path path = HomeDirectory.Ephemeral.mk_dirs(UCBsExact.class.getSimpleName());
+    Tensor init = Subdivide.of(Rational.of(3, 5), Rational.of(3, 2), 240);
+    Tensor expectedRewards = Array.zeros(init.length(), init.length());
+    int px = 0;
+    Tensor res = Tensors.empty();
+    for (Tensor c0 : init) {
+      Tensor row = Tensors.empty();
+      int py = 0;
+      for (Tensor c1 : init) {
+        Supplier<Agent> sup1 = () -> new UCBAgent(2, (Scalar) c0);
+        Supplier<Agent> sup2 = () -> new UCBAgent(2, (Scalar) c1);
+        UCBsExact exact = new UCBsExact(sup1, sup2);
+        row.append(Join.of(Tensors.of(c0, c1), exact.getExpectedRewards()));
+        expectedRewards.set(exact.getExpectedRewards(), px, py);
+        ++py;
+      }
+      res.append(row);
+      ++px;
+    }
+    {
+      Tensor rescale = Rescale.of(expectedRewards.get(Tensor.ALL, Tensor.ALL, 0));
+      Tensor image = Raster.of(rescale, ColorDataGradients.CLASSIC);
+      Export.of(path.resolve("ucbs.png"), image);
+    }
+    MathematicaFormat.Put.of(path.resolve("ucb"), res);
+  }
+}

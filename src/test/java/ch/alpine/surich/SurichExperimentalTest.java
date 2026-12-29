@@ -21,7 +21,7 @@ import ch.alpine.subare.pol.StepDigest;
 import ch.alpine.subare.rate.ConstantLearningRate;
 import ch.alpine.subare.util.TabularSteps;
 import ch.alpine.subare.val.DiscreteQsa;
-import ch.alpine.surich.ch04.rental.CarRental;
+import ch.alpine.surich.d.rental.CarRental;
 import ch.alpine.tensor.sca.Chop;
 
 class SurichExperimentalTest {

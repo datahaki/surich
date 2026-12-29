@@ -4,13 +4,13 @@ package ch.alpine.surich;
 import java.util.Arrays;
 import java.util.List;
 
-import ch.alpine.surich.ch03.grid.Ch03Gridworld;
-import ch.alpine.surich.ch04.gambler.GamblerModel;
-import ch.alpine.surich.ch04.grid.Ch04Gridworld;
-import ch.alpine.surich.ch04.rental.CarRental;
-import ch.alpine.surich.ch05.blackjack.Blackjack;
-import ch.alpine.surich.ch05.infvar.InfiniteVariance;
-import ch.alpine.surich.ch05.racetrack.Racetracks;
+import ch.alpine.surich.d.blackjack.Blackjack;
+import ch.alpine.surich.d.gambler.GamblerModel;
+import ch.alpine.surich.d.grid.Ch03Gridworld;
+import ch.alpine.surich.d.grid2.Ch04Gridworld;
+import ch.alpine.surich.d.infvar.InfiniteVariance;
+import ch.alpine.surich.d.racetrack.Racetracks;
+import ch.alpine.surich.d.rental.CarRental;
 import ch.alpine.tensor.Rational;
 
 public enum SurichExperimental {

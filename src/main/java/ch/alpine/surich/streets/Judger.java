@@ -3,9 +3,9 @@ package ch.alpine.surich.streets;
 
 import java.util.List;
 
-import ch.alpine.surich.ch02.Agent;
-import ch.alpine.surich.ch02.FairArgAgent;
-import ch.alpine.surich.ch02.OptimistAgent;
+import ch.alpine.surich.d.pd.Agent;
+import ch.alpine.surich.d.pd.FairArgAgent;
+import ch.alpine.surich.d.pd.OptimistAgent;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;

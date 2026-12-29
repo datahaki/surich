@@ -1,0 +1,49 @@
+// code by jph
+package ch.alpine.surich.d.racetrack;
+
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.subare.alg.ActionValueIteration;
+import ch.alpine.subare.val.DiscreteQsa;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.io.Export;
+import ch.alpine.tensor.io.Import;
+import ch.alpine.tensor.red.Tally;
+import ch.alpine.tensor.sca.Chop;
+
+/** action value iteration for gambler's dilemma */
+enum AVI_Racetrack {
+  ;
+  static void precompute(String name) throws Exception {
+    Racetrack racetrack = RacetrackHelper.create(name, 5);
+    ActionValueIteration avi = ActionValueIteration.of(racetrack);
+    avi.untilBelow(Chop._03, 2);
+    // avi.qsa().print();
+    IO.println(Tally.sorted(avi.qsa().values()));
+    Export.object(HomeDirectory.Ephemeral.resolve(name + ".object"), avi.qsa());
+  }
+
+  static void main() throws Exception {
+    String name = "track2";
+    precompute(name);
+    DiscreteQsa qsa = Import.object(HomeDirectory.Ephemeral.resolve(name + ".object"));
+    IO.println(qsa.size());
+    Racetrack racetrack = RacetrackHelper.create(name, 5);
+    int c = 0;
+    for (Tensor state : racetrack.allStates())
+      for (Tensor action : racetrack.actions(state))
+        try {
+          qsa.value(state, action);
+          ++c;
+        } catch (Exception exception) {
+          // ---
+        }
+    IO.println(c + " / " + qsa.size());
+    Export.of(HomeDirectory.Pictures.resolve("racetrack_qsa_avi_21_11.png"), //
+        RacetrackHelper.render(racetrack, qsa, Tensors.vector(2, 1), Tensors.vector(1, 1)));
+    Export.of(HomeDirectory.Pictures.resolve("racetrack_qsa_avi_21_10.png"), //
+        RacetrackHelper.render(racetrack, qsa, Tensors.vector(2, 1), Tensors.vector(1, 0)));
+    Export.of(HomeDirectory.Pictures.resolve("racetrack_qsa_avi_21_01.png"), //
+        RacetrackHelper.render(racetrack, qsa, Tensors.vector(2, 1), Tensors.vector(0, 1)));
+  }
+}

@@ -1,0 +1,26 @@
+// code by jph
+package ch.alpine.surich.d.racetrack;
+
+import java.io.IOException;
+import java.nio.file.Path;
+
+import ch.alpine.subare.alg.IterativePolicyEvaluation;
+import ch.alpine.subare.pol.EquiprobablePolicy;
+import ch.alpine.subare.pol.Policy;
+import ch.alpine.subare.util.DiscreteUtils;
+import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.io.DecimalForm;
+import ch.alpine.tensor.io.Import;
+import ch.alpine.tensor.sca.Chop;
+
+enum IPE_RaceTrack {
+  ;
+  static void main() throws IOException {
+    Path path = Unprotect.resourcePath("ch/alpine/surich/ch05/track0.png");
+    Racetrack racetrack = new Racetrack(Import.of(path), 3);
+    Policy policy = EquiprobablePolicy.create(racetrack);
+    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(racetrack, policy);
+    ipe.until(Chop._01);
+    DiscreteUtils.print(ipe.vs(), DecimalForm._1);
+  }
+}

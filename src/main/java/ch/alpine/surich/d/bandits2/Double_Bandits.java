@@ -1,0 +1,22 @@
+// code by jph
+package ch.alpine.surich.d.bandits2;
+
+import ch.alpine.bridge.pro.VoidProvider;
+import ch.alpine.subare.td.SarsaType;
+
+/** Double Sarsa for maximization bias */
+class Double_Bandits implements VoidProvider {
+  @Override
+  public Void runStandalone() {
+    BanditsModel banditsModel = new BanditsModel(20);
+    BanditsTrain sarsa_Bandits = new BanditsTrain(banditsModel);
+    sarsa_Bandits.handle(SarsaType.QLEARNING, 1);
+    sarsa_Bandits.handle(SarsaType.EXPECTED, 3);
+    sarsa_Bandits.handle(SarsaType.QLEARNING, 2);
+    return null;
+  }
+
+  static void main() {
+    new Double_Bandits().runStandalone();
+  }
+}
