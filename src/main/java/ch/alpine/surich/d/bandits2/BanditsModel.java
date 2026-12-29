@@ -13,6 +13,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.nrm.Normalize;
@@ -85,8 +86,7 @@ class BanditsModel implements DiscreteModel, ActionValueInterface {
   // ---
   @Override
   public List<SaResult> saResults(Tensor state, Tensor action) {
-    if (isTerminal(state))
-      throw new IllegalStateException();
+    Throw.unless(!isTerminal(state));
     int index = Scalars.intValueExact((Scalar) action);
     Scalar reward = Mean.of(distributions.get(index));
     return List.of(new SaResult(reward, END, RealScalar.ONE));
