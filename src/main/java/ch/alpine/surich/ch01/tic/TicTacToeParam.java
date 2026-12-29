@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.surich.dql.tic;
+package ch.alpine.surich.ch01.tic;
 
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.cicada.lay.NetChains;

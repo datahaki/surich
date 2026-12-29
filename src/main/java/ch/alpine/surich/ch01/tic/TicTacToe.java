@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.surich.dql.tic;
+package ch.alpine.surich.ch01.tic;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -9,6 +9,7 @@ import java.util.stream.IntStream;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.surich.AllStatesBuilder;
+import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -53,7 +54,7 @@ class TicTacToe extends DeterministicDiscreteModel {
 
   @Override
   public Scalar gamma() {
-    return RealScalar.of(-0.99);
+    return Rational.of(-9, 10);
   }
 
   public Tensor move(Tensor state, Tensor action) {

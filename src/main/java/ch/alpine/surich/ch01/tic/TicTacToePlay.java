@@ -1,7 +1,6 @@
 // code by jph
-package ch.alpine.surich.dql.tic;
+package ch.alpine.surich.ch01.tic;
 
-import java.util.Random;
 import java.util.Scanner;
 
 import ch.alpine.subare.alg.ActionValueIteration;
@@ -23,11 +22,20 @@ enum TicTacToePlay {
   private final TicTacToe ticTacToe = new TicTacToe();
   private final DiscreteQsa optimalQsa = ActionValueIteration.solve(ticTacToe, Chop._03);
 
+  public void printInfo(Tensor state) {
+    IO.println(TicTacToe.toString(state.negate()));
+    Tensor actions = ticTacToe.actions(state);
+    IO.println("actions = " + actions);
+    for (Tensor action : actions) {
+      Scalar value = optimalQsa.value(state, action);
+      IO.println("Qs(" + action + ") = " + value);
+    }
+  }
+
   public void runStandalone() {
     StateActionCounter sac = new DiscreteStateActionCounter();
     PolicyBase policyType = PolicyType.GREEDY.bestEquiprobable(ticTacToe, optimalQsa, sac);
     Tensor state = ticTacToe.startStates().get(0);
-    Random random = new Random();
     try (Scanner scanner = new Scanner(System.in)) {
       boolean pcbegin = false;
       {
@@ -40,17 +48,10 @@ enum TicTacToePlay {
         if (pcbegin) {
           IO.println("\u2012".repeat(30));
           {
-            IO.println(TicTacToe.toString(state.negate()));
-            {
-              Tensor actions = ticTacToe.actions(state);
-              for (Tensor action : actions) {
-                Scalar value = optimalQsa.value(state, action);
-                IO.println("Qs(" + action + ") = " + value);
-              }
-            }
-            Tensor actions = policyType.getBestActions(state);
-            IO.println("best actions " + actions);
-            Tensor action = actions.get(random.nextInt(actions.length()));
+            printInfo(state);
+            Tensor pdf = policyType.pdf(state);
+            IO.println("policy " + pdf);
+            Tensor action = policyType.sample(state);
             IO.println("computer chooses " + action);
             StepRecord stepRecord = ticTacToe.sample(state, action);
             state = stepRecord.nextState();
@@ -66,16 +67,8 @@ enum TicTacToePlay {
         pcbegin = true;
         IO.println("\u2012".repeat(30));
         {
-          IO.println(TicTacToe.toString(state));
-          {
-            Tensor actions = ticTacToe.actions(state);
-            for (Tensor action : actions) {
-              Scalar value = optimalQsa.value(state, action);
-              IO.println("Qs(" + action + ") = " + value);
-            }
-          }
-          Tensor actions = ticTacToe.actions(state);
-          IO.println("Please enter an integer : " + actions);
+          printInfo(state);
+          IO.println("Enter action:");
           int intValue = scanner.nextInt();
           Tensor action = RealScalar.of(intValue);
           StepRecord stepRecord = ticTacToe.sample(state, action);

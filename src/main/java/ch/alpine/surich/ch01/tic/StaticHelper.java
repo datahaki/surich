@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.surich.dql.tic;
+package ch.alpine.surich.ch01.tic;
 
 import ch.alpine.extern.Cache;
 import ch.alpine.tensor.Tensor;
