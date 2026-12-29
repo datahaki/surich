@@ -35,7 +35,7 @@ class CarRentalTest {
     CarRental carRental = new CarRental(20);
     AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(2, 3);
-    Tensor action = RealScalar.of(-1);
+    Tensor action = RealScalar.MINUS_ONE;
     Tensor next = Tensors.vector(3, 2);
     Scalar prob = aviUtil.transitionProbability(state, action, next);
     Chop._03.requireClose(prob, RealScalar.of(0.01849));
@@ -46,7 +46,7 @@ class CarRentalTest {
     CarRental carRental = new CarRental(20);
     AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(2, 3);
-    Tensor action = RealScalar.of(-1);
+    Tensor action = RealScalar.MINUS_ONE;
     Tensor next = Tensors.vector(10, 10);
     Scalar prob = aviUtil.transitionProbability(state, action, next);
     Chop._09.requireClose(prob, RealScalar.of(2.053630315535358E-7));

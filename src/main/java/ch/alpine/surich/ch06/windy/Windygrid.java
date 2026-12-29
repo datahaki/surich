@@ -21,7 +21,7 @@ import ch.alpine.tensor.sca.Clips;
  * 
  * Credit: Tom Kalt */
 public class Windygrid extends DeterministicDiscreteModel implements MoveModel {
-  static final Scalar NEGATIVE_ONE = RealScalar.ONE.negate();
+  static final Scalar NEGATIVE_ONE = RealScalar.MINUS_ONE;
   static final int NX = 10;
   static final int NY = 7;
   static final Tensor START = Tensors.vector(0, 3);

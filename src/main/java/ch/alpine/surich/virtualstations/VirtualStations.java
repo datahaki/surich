@@ -35,7 +35,7 @@ public class VirtualStations implements DiscreteModel {
   private static final int TOTAL_TIME = 24;
   private static final int INTERVAL_TIME = TOTAL_TIME / TIME_INTERVALS;
   // ---
-  private static final Scalar REBALANCE_COST = RealScalar.of(-1);
+  private static final Scalar REBALANCE_COST = RealScalar.MINUS_ONE;
   private static final Scalar AVAILABILITY_COST = RealScalar.of(-10);
   private static final Scalar TAXI_ARRIVAL_PROB = RealScalar.of(0.5); // assuming a fluidic model
   private static final Scalar CUSTOMER_ARRIVAL_RATE = RealScalar.of(0.5);

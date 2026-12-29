@@ -44,7 +44,7 @@ public class Racetrack extends DeterministicDiscreteModel implements MoveModel {
   static final Tensor RED = Tensors.vector(255, 0, 0, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);
   static final Tensor BLACK = Tensors.vector(0, 0, 0, 255);
-  static final Scalar MINUS_ONE = RealScalar.ONE.negate();
+  static final Scalar MINUS_ONE = RealScalar.MINUS_ONE;
   // ---
   private static final Tensor STATE_COLLISION = Tensors.vector(9999);
   // ---

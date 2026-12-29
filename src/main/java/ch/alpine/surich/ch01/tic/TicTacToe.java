@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.surich.AllStatesBuilder;
@@ -54,14 +55,16 @@ class TicTacToe extends DeterministicDiscreteModel {
 
   @Override
   public Scalar gamma() {
+    // any number in the inverval (-1, 0)
     return Rational.of(-9, 10);
   }
 
-  public Tensor move(Tensor state, Tensor action) {
+  @PackageTestAccess
+  Tensor move(Tensor state, Tensor action) {
     int a = ((Scalar) action).number().intValue();
     Tensor next = state.negate();
-    Chop.NONE.requireZero(next.Get(a));
-    next.set(RealScalar.of(-1), a);
+    Chop.NONE.requireZero(next.Get(a)); // check that slot is vacant
+    next.set(RealScalar.MINUS_ONE, a);
     return StaticHelper.MIN.apply(next);
   }
 
@@ -74,7 +77,7 @@ class TicTacToe extends DeterministicDiscreteModel {
       Tensor row = state.extract(0, 3);
       Tensor col = Tensor.of(IntStream.of(0, 3, 6).map(j -> j + fi).mapToObj(state::Get), 3);
       if (row.equals(ONES) || col.equals(ONES))
-        return RealScalar.ONE.negate();
+        return RealScalar.MINUS_ONE;
       if (row.equals(NEGA) || col.equals(NEGA))
         return RealScalar.ONE;
     }
@@ -82,7 +85,7 @@ class TicTacToe extends DeterministicDiscreteModel {
       Tensor row = Tensor.of(IntStream.of(0, 4, 8).mapToObj(state::Get), 3);
       Tensor col = Tensor.of(IntStream.of(2, 4, 6).mapToObj(state::Get), 3);
       if (row.equals(ONES) || col.equals(ONES))
-        return RealScalar.ONE.negate();
+        return RealScalar.MINUS_ONE;
       if (row.equals(NEGA) || col.equals(NEGA))
         return RealScalar.ONE;
     }

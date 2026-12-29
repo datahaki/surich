@@ -60,7 +60,7 @@ public class Ch03Gridworld extends DeterministicDiscreteModel {
     Tensor effective = state.add(action);
     return effective.maps(CLIP).equals(effective) //
         ? RealScalar.ZERO
-        : RealScalar.ONE.negate();
+        : RealScalar.MINUS_ONE;
   }
 
   public Tensor move(Tensor state, Tensor action) {

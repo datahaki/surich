@@ -23,7 +23,7 @@ class GridworldTest {
     // vs.print();
     assertEquals(vs.value(Tensors.vector(0, 2)), RealScalar.of(-2));
     assertEquals(vs.value(Tensors.vector(2, 1)), RealScalar.of(-3));
-    assertEquals(vs.value(Tensors.vector(2, 3)), RealScalar.of(-1));
+    assertEquals(vs.value(Tensors.vector(2, 3)), RealScalar.MINUS_ONE);
     assertEquals(vs.value(Tensors.vector(3, 3)), RealScalar.of(0));
   }
 
