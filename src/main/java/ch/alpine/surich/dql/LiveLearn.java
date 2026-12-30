@@ -44,11 +44,11 @@ public class LiveLearn {
     }
 
     public void episode(Tensor s_prev, Scalar p_explore, RandomGenerator random) {
-      final Cointoss coinflipExplore = Cointoss.of(p_explore);
+      final Cointoss cointossExplore = Cointoss.of(p_explore);
       for (int i = 0; i < episodeMaxLen; ++i) {
         Tensor Qs = netLayer.forward(s_prev);
         Tensor actions = discreteModel.actions(s_prev);
-        int argmax = coinflipExplore.isHead(random) //
+        int argmax = cointossExplore.isHead(random) //
             ? random.nextInt(actions.length())
             : ArgMax.of(Qs);
         Tensor action = actions.Get(argmax);
