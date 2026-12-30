@@ -2,9 +2,11 @@
 package ch.alpine.surich.d.vs;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import ch.alpine.subare.api.DiscreteModel;
+import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -178,6 +180,11 @@ public class VirtualStations implements DiscreteModel {
   public StepRecord sample(Tensor state, Tensor action) {
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+  }
+
+  @Override
+  public List<SaResult> saResults(Tensor state, Tensor action) {
+    throw new UnsupportedOperationException();
   }
 
   public boolean isTerminal(Tensor state) {

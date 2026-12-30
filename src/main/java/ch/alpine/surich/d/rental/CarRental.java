@@ -5,7 +5,6 @@ package ch.alpine.surich.d.rental;
 import java.util.ArrayList;
 import java.util.List;
 
-import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StepRecord;
@@ -38,7 +37,7 @@ import ch.alpine.tensor.sca.Sign;
  * the action is encoded as a 2-vector {+n, -n}
  * 
  * [no further references are provided in the book] */
-public class CarRental implements DiscreteModel, ActionValueInterface {
+public class CarRental implements DiscreteModel {
   private static final int MAX_MOVE_OF_CARS = 5;
   private static final int RENTAL_REQUEST_FIRST_LOC = 3;
   private static final int RENTAL_REQUEST_SECOND_LOC = 4;

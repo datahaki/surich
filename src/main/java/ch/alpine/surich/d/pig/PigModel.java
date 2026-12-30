@@ -2,7 +2,6 @@ package ch.alpine.surich.d.pig;
 
 import java.util.List;
 
-import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StepRecord;
@@ -17,7 +16,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Clips;
 
 /** game idea taken from gemini */
-record PigModel(Scalar p_win) implements DiscreteModel, ActionValueInterface {
+record PigModel(Scalar p_win) implements DiscreteModel {
   private static final int MAX = 10;
   private static final Scalar TERMINAL = RealScalar.MINUS_ONE;
 

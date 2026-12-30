@@ -9,7 +9,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.subare.api.ActionValueInterface;
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -23,7 +23,7 @@ class CarRentalTest {
    * @param action
    * @param next
    * @return probability to reach next as a result of taking action in given state */
-  public static Scalar transitionProbability(ActionValueInterface actionValueInterface, Tensor state, Tensor action, Tensor next) {
+  public static Scalar transitionProbability(DiscreteModel actionValueInterface, Tensor state, Tensor action, Tensor next) {
     return actionValueInterface.saResults(state, action).stream() //
         .filter(sar -> sar.nextState().equals(next)) //
         .map(SaResult::probability) //

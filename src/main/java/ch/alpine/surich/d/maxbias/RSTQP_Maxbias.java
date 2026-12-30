@@ -27,7 +27,8 @@ enum RSTQP_Maxbias {
       TabularSteps.batch(maxbias, rstqp, avs);
     Infoline.of(maxbias, ref, qsa);
     IO.println("---");
-    ActionValueIteration avi = ActionValueIteration.of(maxbias, avs);
+    // FIXME avs instead of null !! WHAT IS THIS
+    ActionValueIteration avi = ActionValueIteration.of(maxbias, null);
     avi.untilBelow(Chop._04);
     DiscreteUtils.print(avi.qsa());
     {

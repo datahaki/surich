@@ -45,7 +45,8 @@ class AVS_Blackjack implements ManipulateProvider {
       for (int count = 0; count < batches; ++count) {
         episodes += ExploringStarts.batchWithReplay(blackjack, policy, mces, avs);
       }
-      ActionValueIteration avi = ActionValueIteration.of(blackjack, avs);
+      // FIXME avs instead of null !! WHAT IS THIS
+      ActionValueIteration avi = ActionValueIteration.of(blackjack, null);
       avi.untilBelow(Chop._04, 3);
       imageIconRecorder.write( //
           Join.of( //

@@ -2,7 +2,6 @@
 package ch.alpine.surich;
 
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.util.List;
 
@@ -13,7 +12,6 @@ import ch.alpine.subare.alg.ActionValueIteration;
 import ch.alpine.subare.alg.IterativePolicyEvaluation;
 import ch.alpine.subare.alg.Random1StepTabularQPlanning;
 import ch.alpine.subare.alg.ValueIteration;
-import ch.alpine.subare.api.ActionValueInterface;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.mc.FirstVisitPolicyEvaluation;
 import ch.alpine.subare.pol.EquiprobablePolicy;
@@ -34,7 +32,6 @@ class SurichExperimentalTest {
   void testValueIteration(DiscreteModel discreteModel) {
     if (discreteModel instanceof CarRental) // TODO for some reason this doesnt work
       return;
-    assumeTrue(discreteModel instanceof ActionValueInterface);
     ValueIteration.solve(discreteModel, Chop._04);
     ActionValueIteration.solve(discreteModel, Chop._04);
   }
@@ -43,7 +40,6 @@ class SurichExperimentalTest {
   @MethodSource("discreteModels")
   void testIterativePolicyEvaluation(DiscreteModel discreteModel) {
     assumeFalse(discreteModel instanceof CarRental); // FIXME
-    assumeTrue(discreteModel instanceof ActionValueInterface);
     IterativePolicyEvaluation ipe = new IterativePolicyEvaluation( //
         discreteModel, //
         EquiprobablePolicy.create(discreteModel));
