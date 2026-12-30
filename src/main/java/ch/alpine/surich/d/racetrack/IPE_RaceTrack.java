@@ -19,7 +19,7 @@ enum IPE_RaceTrack {
     Path path = Unprotect.resourcePath("ch/alpine/surich/ch05/track0.png");
     Racetrack racetrack = new Racetrack(Import.of(path), 3);
     Policy policy = EquiprobablePolicy.create(racetrack);
-    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(racetrack, policy);
+    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(policy);
     ipe.until(Chop._01);
     DiscreteUtils.print(ipe.vs(), DecimalForm._1);
   }

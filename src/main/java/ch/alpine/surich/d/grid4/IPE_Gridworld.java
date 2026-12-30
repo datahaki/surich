@@ -38,7 +38,7 @@ class IPE_Gridworld extends ShowManipulate {
   @Override
   public Show getShow() {
     Ch04Gridworld gridworld = new Ch04Gridworld();
-    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(gridworld, EquiprobablePolicy.create(gridworld));
+    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(EquiprobablePolicy.create(gridworld));
     ipe.until(Chop._04);
     IO.println(ipe.iterations());
     DiscreteUtils.print(ipe.vs(), DecimalForm._1);

@@ -40,9 +40,7 @@ class SurichExperimentalTest {
   @MethodSource("discreteModels")
   void testIterativePolicyEvaluation(DiscreteModel discreteModel) {
     assumeFalse(discreteModel instanceof CarRental); // FIXME
-    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation( //
-        discreteModel, //
-        EquiprobablePolicy.create(discreteModel));
+    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(EquiprobablePolicy.create(discreteModel));
     ipe.until(Chop._04);
   }
 

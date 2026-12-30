@@ -21,8 +21,7 @@ class IPE_Wireloop implements ManipulateProvider {
     Wireloop wireloop = WireloopHelper.create(name, Wireloops::id_x);
     WireloopRaster wireloopRaster = new WireloopRaster(wireloop);
     Policy policy = EquiprobablePolicy.create(wireloop);
-    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation( //
-        wireloop, policy);
+    IterativePolicyEvaluation ipe = new IterativePolicyEvaluation(policy);
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(200));
     for (int count = 0; count < 20; ++count) {
       imageIconRecorder.write(StateRasters.vs_rescale(wireloopRaster, ipe.vs()));
