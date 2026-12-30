@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.surich.d.tic;
 
 import java.util.List;
