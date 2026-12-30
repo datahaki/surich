@@ -61,8 +61,8 @@ class TicTacToe extends DeterministicDiscreteModel {
     return Rational.of(-9, 10);
   }
 
-  @PackageTestAccess
-  Tensor move(Tensor state, Tensor action) {
+  @Override
+  public Tensor move(Tensor state, Tensor action) {
     int a = ((Scalar) action).number().intValue();
     Tensor next = state.negate();
     Chop.NONE.requireZero(next.Get(a)); // check that slot is vacant

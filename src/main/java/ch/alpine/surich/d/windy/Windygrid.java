@@ -3,9 +3,8 @@ package ch.alpine.surich.d.windy;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.util.MoveModel;
-import ch.alpine.subare.util.StateActionMap;
-import ch.alpine.subare.util.StateActionMaps;
+import ch.alpine.surich.StateActionMap;
+import ch.alpine.surich.StateActionMaps;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -20,7 +19,7 @@ import ch.alpine.tensor.sca.Clips;
 /** Example 6.5 p.130: Windy Gridworld
  * 
  * Credit: Tom Kalt */
-public class Windygrid extends DeterministicDiscreteModel implements MoveModel {
+public class Windygrid extends DeterministicDiscreteModel {
   static final Scalar NEGATIVE_ONE = RealScalar.MINUS_ONE;
   static final int NX = 10;
   static final int NY = 7;

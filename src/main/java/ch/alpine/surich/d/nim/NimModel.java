@@ -74,8 +74,8 @@ class NimModel extends DeterministicDiscreteModel {
     return RealScalar.of(-0.99);
   }
 
-  @PackageTestAccess
-  Tensor move(Tensor state, Tensor action) {
+  @Override
+  public Tensor move(Tensor state, Tensor action) {
     int i = action.Get(0).number().intValue();
     int j = action.Get(1).number().intValue();
     Tensor next = state.copy();

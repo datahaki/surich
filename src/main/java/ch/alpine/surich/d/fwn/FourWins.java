@@ -78,8 +78,8 @@ class FourWins extends DeterministicDiscreteModel {
     return RealScalar.of(-0.99);
   }
 
-  @PackageTestAccess
-  Tensor move(Tensor state, Tensor action) {
+  @Override
+  public Tensor move(Tensor state, Tensor action) {
     int i = ((Scalar) action).number().intValue();
     OptionalInt optionalInt = freePos(state, i);
     if (optionalInt.isEmpty()) {

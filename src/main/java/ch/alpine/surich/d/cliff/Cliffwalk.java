@@ -88,7 +88,8 @@ public class Cliffwalk extends DeterministicDiscreteModel {
     return PRICE_MOVE; // -1 until goal is reached
   }
 
-  Tensor move(Tensor state, Tensor action) {
+  @Override
+  public Tensor move(Tensor state, Tensor action) {
     Throw.unless(!isTerminal(state));
     Tensor next = state.add(action);
     next.set(CLIP_X, 0);

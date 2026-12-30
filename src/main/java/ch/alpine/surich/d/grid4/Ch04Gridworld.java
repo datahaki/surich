@@ -54,7 +54,8 @@ public class Ch04Gridworld extends DeterministicDiscreteModel {
     return RealScalar.ONE;
   }
 
-  private static Tensor move(Tensor state, Tensor action) {
+  @Override
+  public Tensor move(Tensor state, Tensor action) {
     return state.add(action).maps(CLIP);
   }
 

@@ -13,12 +13,12 @@ import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.pol.StateActionCounter;
+import ch.alpine.subare.pol.UcbPolicy;
 import ch.alpine.subare.rate.ConstantLearningRate;
 import ch.alpine.subare.td.Sarsa;
 import ch.alpine.subare.td.SarsaType;
 import ch.alpine.subare.util.DiscreteStateActionCounter;
 import ch.alpine.subare.util.StateAction;
-import ch.alpine.subare.util.UcbUtils;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.subare.val.QsaInterface;
 import ch.alpine.tensor.DoubleScalar;
@@ -107,7 +107,7 @@ class AirportTest {
     DiscreteQsa qsaWithUcb = DiscreteQsa.build(discreteModel);
     for (Tensor state : discreteModel.allStates())
       for (Tensor action : discreteModel.actions(state))
-        qsaWithUcb.assign(state, action, UcbUtils.getUpperConfidenceBound(state, action, qsa.value(state, action), sac));
+        qsaWithUcb.assign(state, action, UcbPolicy.getUpperConfidenceBound(state, action, qsa.value(state, action), sac));
     return qsaWithUcb;
   }
 
@@ -121,7 +121,7 @@ class AirportTest {
     DiscreteQsa ucbInQsa = getUcbInQsa(airport, qsa, sarsa.sac());
     for (Tensor state : airport.allStates()) {
       for (Tensor action : airport.actions(state)) {
-        assertEquals(UcbUtils.getUpperConfidenceBound(state, action, qsa.value(state, action), sarsa.sac()), DoubleScalar.POSITIVE_INFINITY);
+        assertEquals(UcbPolicy.getUpperConfidenceBound(state, action, qsa.value(state, action), sarsa.sac()), DoubleScalar.POSITIVE_INFINITY);
         assertEquals(ucbInQsa.value(state, action), DoubleScalar.POSITIVE_INFINITY);
       }
     }

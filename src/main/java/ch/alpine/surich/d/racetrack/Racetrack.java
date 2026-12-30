@@ -8,9 +8,8 @@ import java.util.Map;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Index;
-import ch.alpine.subare.util.MoveModel;
-import ch.alpine.subare.util.StateActionMap;
-import ch.alpine.subare.util.StateActionMaps;
+import ch.alpine.surich.StateActionMap;
+import ch.alpine.surich.StateActionMaps;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -39,7 +38,7 @@ import ch.alpine.tensor.sca.Clips;
  * References:
  * Barto, Bradtke, and Singh (1995)
  * Gardner (1973) */
-public class Racetrack extends DeterministicDiscreteModel implements MoveModel {
+public class Racetrack extends DeterministicDiscreteModel {
   static final Tensor WHITE = Tensors.vector(255, 255, 255, 255);
   static final Tensor RED = Tensors.vector(255, 0, 0, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);

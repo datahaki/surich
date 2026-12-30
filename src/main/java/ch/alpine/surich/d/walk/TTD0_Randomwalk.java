@@ -9,7 +9,6 @@ import ch.alpine.subare.td.TabularTemporalDifference0;
 import ch.alpine.subare.util.DiscreteStateActionCounter;
 import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.util.ExploringStarts;
-import ch.alpine.subare.util.LinearApproximationVs;
 import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.subare.val.VsInterface;
 import ch.alpine.tensor.alg.Array;
