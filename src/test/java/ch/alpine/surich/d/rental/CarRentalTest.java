@@ -9,7 +9,8 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.subare.api.AviUtil;
+import ch.alpine.subare.api.ActionValueInterface;
+import ch.alpine.subare.api.SaResult;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -18,6 +19,18 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Chop;
 
 class CarRentalTest {
+  /** @param state
+   * @param action
+   * @param next
+   * @return probability to reach next as a result of taking action in given state */
+  public static Scalar transitionProbability(ActionValueInterface actionValueInterface, Tensor state, Tensor action, Tensor next) {
+    return actionValueInterface.saResults(state, action).stream() //
+        .filter(sar -> sar.nextState().equals(next)) //
+        .map(SaResult::probability) //
+        .reduce(Scalar::add) //
+        .orElse(RealScalar.ZERO);
+  }
+
   @Test
   void testActions() {
     CarRental carRental = new CarRental(20);
@@ -33,35 +46,32 @@ class CarRentalTest {
   @Test
   void testTransitionProb() {
     CarRental carRental = new CarRental(20);
-    AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(2, 3);
     Tensor action = RealScalar.MINUS_ONE;
     Tensor next = Tensors.vector(3, 2);
-    Scalar prob = aviUtil.transitionProbability(state, action, next);
+    Scalar prob = transitionProbability(carRental, state, action, next);
     Chop._03.requireClose(prob, RealScalar.of(0.01849));
   }
 
   @Test
   void testTransitionProb1() {
     CarRental carRental = new CarRental(20);
-    AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(2, 3);
     Tensor action = RealScalar.MINUS_ONE;
     Tensor next = Tensors.vector(10, 10);
-    Scalar prob = aviUtil.transitionProbability(state, action, next);
+    Scalar prob = transitionProbability(carRental, state, action, next);
     Chop._09.requireClose(prob, RealScalar.of(2.053630315535358E-7));
   }
 
   @Test
   void testTransitionsProb() {
     CarRental carRental = new CarRental(10);
-    AviUtil aviUtil = new AviUtil(carRental);
     Tensor state = Tensors.vector(3, 2);
     Tensor action = RealScalar.of(0);
     Scalar sum = RealScalar.ZERO;
     for (Tensor next : carRental.allStates()) {
       // IO.println("reaching next=" + next);
-      Scalar prob = aviUtil.transitionProbability(state, action, next);
+      Scalar prob = transitionProbability(carRental, state, action, next);
       sum = sum.add(prob);
     }
     // IO.println("sum=" + sum);

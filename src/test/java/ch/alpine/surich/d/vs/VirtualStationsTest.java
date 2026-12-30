@@ -35,7 +35,7 @@ class VirtualStationsTest {
     for (Tensor state : virtualStations.allStates()) {
       Tensor actions = virtualStations.actions(state);
       if (virtualStations.isTerminal(state)) {
-        assertEquals(actions.length(), 1);
+        assertEquals(actions.length(), 0);
       } else {
         Scalar expected = Power.of(RealScalar.of(2),
             Total.ofVector(state.extract(1, state.length())).multiply(RealScalar.of(virtualStations.getNVnodes() - 1)));

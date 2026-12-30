@@ -18,7 +18,7 @@ class ChargerTest {
     TripProfile tripProfile = new ConstantDrawTrip(16, 2);
     Charger charger = new Charger(tripProfile, 7);
     assertTrue(charger.isTerminal(Tensors.vector(15, 2)));
-    Tensor actions = charger.actions(RealScalar.of(0));
+    Tensor actions = charger.actions(Tensors.vector(0, 0));
     assertEquals(actions.length(), 5);
   }
 

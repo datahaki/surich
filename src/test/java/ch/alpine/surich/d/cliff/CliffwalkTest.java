@@ -3,6 +3,7 @@ package ch.alpine.surich.d.cliff;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,7 @@ class CliffwalkTest {
     assertEquals(cliffwalk.move(Tensors.vector(0, 0), Tensors.vector(0, 1)), Tensors.vector(0, 1));
     assertEquals(cliffwalk.move(Tensors.vector(0, 3), Tensors.vector(0, 1)), Tensors.vector(0, 3));
     assertEquals(cliffwalk.move(Tensors.vector(0, 3), Tensors.vector(0, -1)), Tensors.vector(0, 2));
-    assertEquals(cliffwalk.move(Tensors.vector(11, 3), Tensors.vector(0, -1)), Tensors.vector(11, 3));
+    assertThrows(Exception.class, () -> cliffwalk.move(Tensors.vector(11, 3), Tensors.vector(0, -1)));
   }
 
   @Test
