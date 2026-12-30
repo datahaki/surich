@@ -49,7 +49,7 @@ class Sarsa_Fishfarm implements ManipulateProvider {
       // if (batches - 10 < index)
       Infoline infoline = Infoline.of(fishfarm, ref, qsa);
       // sarsa.supplyPolicy(() -> policy);
-      ExploringStarts.batch(fishfarm, policy, nstep, sarsa);
+      ExploringStarts.batch(policy, nstep, sarsa);
       imageIconRecorder.write(StateRasters.qsaLossRef(fishfarmRaster, qsa, ref));
       if (infoline.isLossfree())
         break;

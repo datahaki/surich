@@ -38,7 +38,7 @@ enum Sarsa_Blackjack {
       IO.println(index + " " + epsilon.Get(index).maps(DecimalForm._2));
       // sarsa.supplyPolicy(() -> policy);
       for (int count = 0; count < 10; ++count)
-        ExploringStarts.batch(blackjack, policy, sarsa);
+        ExploringStarts.batch(policy, sarsa);
       imageIconRecorder.write(BlackjackHelper.joinAll(blackjack, qsa));
     }
     AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());

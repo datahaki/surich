@@ -52,7 +52,6 @@ class Double_Gridworld implements ManipulateProvider {
     EGreedyPolicy policy2 = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(gridworld, qsa2, sac2);
     policy2.setExplorationRate(LinearExplorationRate.of(batches, 0.1, 0.01));
     DoubleSarsa doubleSarsa = sarsaType.doubleSarsa( //
-        gridworld, //
         DefaultLearningRate.of(5, .51), //
         qsa1, qsa2, sac1, sac2, policy1, policy2);
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
@@ -61,7 +60,7 @@ class Double_Gridworld implements ManipulateProvider {
         Infoline.of(gridworld, ref, qsa1);
       policy.setQsa(doubleSarsa.qsa());
       policy.setSac(sac);
-      ExploringStarts.batch(gridworld, policy, nstep, doubleSarsa);
+      ExploringStarts.batch(policy, nstep, doubleSarsa);
       imageIconRecorder.write(StateActionRasters.qsaLossRef(new GridworldRaster(gridworld), qsa1, ref));
     }
     // qsa.print(Round.toMultipleOf(DecimalScalar.of(.01)));

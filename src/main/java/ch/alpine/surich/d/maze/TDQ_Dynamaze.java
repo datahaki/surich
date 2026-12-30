@@ -48,7 +48,7 @@ class TDQ_Dynamaze implements ManipulateProvider {
       // if (EPISODES - 10 < index)
       Infoline.of(dynamaze, ref, qsa);
       // for (int count = 0; count < 5; ++count)
-      ExploringStarts.batch(dynamaze, policy, tabularDynaQ);
+      ExploringStarts.batch(policy, tabularDynaQ);
       imageIconRecorder.write(StateRasters.vs_rescale(dynamazeRaster, qsa));
     }
     return AwtUtil.iconAsLabel(imageIconRecorder.getIconImage());

@@ -49,14 +49,14 @@ class TOS_Gridworld implements ManipulateProvider {
     StateActionCounter sac = new DiscreteStateActionCounter();
     PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(gridworld, DiscreteQsa.build(gridworld), sac);
     // LearningRate learningRate = ConstantLearningRate.of(RealScalar.of(0.3), false); // the case without warmStart
-    TrueOnlineSarsa trueOnlineSarsa = sarsaType.trueOnline(gridworld, LAMBDA, mapper, learningRate, w, sac, policy);
+    TrueOnlineSarsa trueOnlineSarsa = sarsaType.trueOnline(LAMBDA, mapper, learningRate, w, sac, policy);
     Timing timing = Timing.started();
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     TableBuilder tableBuilder = new TableBuilder();
     for (int batch = 0; batch < 100; ++batch) {
       // IO.println("starting batch " + (index + 1) + " of " + batches);
       policy.setQsa(trueOnlineSarsa.qsaInterface());
-      ExploringStarts.batch(gridworld, policy, trueOnlineSarsa);
+      ExploringStarts.batch(policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
       // XYtoSarsa.append(Tensors.vector(RealScalar.of(index).number(), errorAnalysis.getError(discreteModel, optimalQsa, toQsa).number()));
       DiscreteQsa qsa = trueOnlineSarsa.qsa();

@@ -65,7 +65,7 @@ class AirportShow extends ShowManipulate {
       for (int index = 0; index < batches; ++index) {
         EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(airport, sarsa.qsa(), sarsa.sac());
         policy.setExplorationRate(ConstantExplorationRate.of(0.1));
-        ExploringStarts.batch(airport, policy, 1, sarsa);
+        ExploringStarts.batch(policy, 1, sarsa);
         XYsarsa.append(Tensors.of(RealScalar.of(index), DiscreteModelErrorAnalysis.LINEAR_POLICY.getError(airport, optimalQsa, sarsa.qsa())));
       }
       IO.println("time for Sarsa: " + timing.seconds() + "s");
@@ -75,14 +75,15 @@ class AirportShow extends ShowManipulate {
     FeatureMapper mapper = ExactFeatureMapper.of(airport);
     FeatureWeight w = new FeatureWeight(mapper);
     StateActionCounter toSac = new DiscreteStateActionCounter();
-    TrueOnlineSarsa toSarsa = SarsaType.ORIGINAL.trueOnline(airport, RealScalar.of(0.7), mapper, learningRate, w, toSac,
+    TrueOnlineSarsa toSarsa = SarsaType.ORIGINAL.trueOnline( //
+        RealScalar.of(0.7), mapper, learningRate, w, toSac, //
         PolicyType.EGREEDY.bestEquiprobable(airport, DiscreteQsa.build(airport), toSac));
     {
       Timing timing = Timing.started();
       for (int index = 0; index < batches; ++index) {
         EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(airport, toSarsa.qsa(), toSarsa.sac());
         policy.setExplorationRate(ConstantExplorationRate.of(0.1));
-        ExploringStarts.batch(airport, policy, toSarsa);
+        ExploringStarts.batch(policy, toSarsa);
         DiscreteQsa toQsa = toSarsa.qsa();
         XYtoSarsa.append(Tensors.of(RealScalar.of(index), DiscreteModelErrorAnalysis.LINEAR_POLICY.getError(airport, optimalQsa, toQsa)));
       }

@@ -44,14 +44,14 @@ enum TOS_Wireloop {
     StateActionCounter sac = new DiscreteStateActionCounter();
     PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(wireloop, DiscreteQsa.build(wireloop), sac);
     // LearningRate learningRate = ConstantLearningRate.of(RealScalar.of(0.3), false); // the case without warmStart
-    TrueOnlineSarsa trueOnlineSarsa = sarsaType.trueOnline(wireloop, LAMBDA, mapper, learningRate, w, sac, policy);
+    TrueOnlineSarsa trueOnlineSarsa = sarsaType.trueOnline(LAMBDA, mapper, learningRate, w, sac, policy);
     final String algo = sarsaType.name().toLowerCase();
     Timing timing = Timing.started();
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     for (int batch = 0; batch < 20; ++batch) {
       // IO.println("batch " + batch);
       policy.setQsa(trueOnlineSarsa.qsaInterface());
-      ExploringStarts.batch(wireloop, policy, trueOnlineSarsa);
+      ExploringStarts.batch(policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
       // XYtoSarsa.append(Tensors.vector(RealScalar.of(index).number(), errorAnalysis.getError(discreteModel, optimalQsa, toQsa).number()));
       DiscreteQsa qsa = trueOnlineSarsa.qsa();

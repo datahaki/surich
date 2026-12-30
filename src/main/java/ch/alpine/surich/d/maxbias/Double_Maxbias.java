@@ -39,12 +39,12 @@ enum Double_Maxbias {
     EGreedyPolicy policy2 = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(maxbias, qsa2, sac2);
     policy1.setExplorationRate(LinearExplorationRate.of(batches, 0.1, 0.01));
     DoubleSarsa doubleSarsa = sarsaType.doubleSarsa( //
-        maxbias, DefaultLearningRate.of(5, .51), //
+        DefaultLearningRate.of(5, .51), //
         qsa1, qsa2, sac1, sac2, policy1, policy2);
     for (int index = 0; index < batches; ++index) {
       if (batches - 10 < index)
         Infoline.of(maxbias, ref, qsa1);
-      ExploringStarts.batch(maxbias, doubleSarsa.getPolicy(), n, doubleSarsa);
+      ExploringStarts.batch(doubleSarsa.getPolicy(), n, doubleSarsa);
     }
     // qsa.print(Round.toMultipleOf(DecimalScalar.of(.01)));
     IO.println("---");

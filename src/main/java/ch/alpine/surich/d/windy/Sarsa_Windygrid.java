@@ -43,7 +43,7 @@ class Sarsa_Windygrid implements ManipulateProvider {
       Infoline infoline = Infoline.of(windygrid, ref, qsa);
       // sarsa.supplyPolicy(() -> policy);
       for (int count = 0; count < 10; ++count) // because there is only 1 start state
-        ExploringStarts.batch(windygrid, policy, sarsa);
+        ExploringStarts.batch(policy, sarsa);
       imageIconRecorder.write(StateActionRasters.qsaLossRef(windygridRaster, qsa, ref));
       if (infoline.isLossfree())
         break;

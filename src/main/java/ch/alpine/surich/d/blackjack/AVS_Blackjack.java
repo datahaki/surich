@@ -43,7 +43,7 @@ class AVS_Blackjack implements ManipulateProvider {
     for (int index = 0; index < batches; ++index) {
       IO.println(index + " " + epsilon.Get(index));
       for (int count = 0; count < batches; ++count) {
-        episodes += ExploringStarts.batchWithReplay(blackjack, policy, mces, avs);
+        episodes += ExploringStarts.batchWithReplay(policy, mces, avs);
       }
       // FIXME avs instead of null !! WHAT IS THIS
       ActionValueIteration avi = ActionValueIteration.of(blackjack, null);

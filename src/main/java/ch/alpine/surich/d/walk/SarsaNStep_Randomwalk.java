@@ -57,7 +57,7 @@ enum SarsaNStep_Randomwalk {
     Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     Policy policyEqui = EquiprobablePolicy.create(randomwalk);
     for (int count = 0; count < 1000; ++count)
-      ExploringStarts.batch(randomwalk, policyEqui, nstep, sarsa);
+      ExploringStarts.batch(policyEqui, nstep, sarsa);
     DiscreteUtils.print(qsa, DecimalForm._2);
   }
 

@@ -50,7 +50,7 @@ class BanditsTrain {
       Scalar error1 = Loss.accumulation(banditsModel, ref, qsa);
       error1.zero();
       // IO.println(index + " " + epsilon.Get(index).map(Round._2) + " " + error1.map(Round._3));
-      ExploringStarts.batch(banditsModel, policy, 1, sarsa);
+      ExploringStarts.batch(policy, 1, sarsa);
     }
     return qsa;
   }
@@ -69,7 +69,6 @@ class BanditsTrain {
     EGreedyPolicy policy2 = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(banditsModel, qsa2, sac2);
     policy2.setExplorationRate(LinearExplorationRate.of(batches, 0.3, 0.01));
     DoubleSarsa doubleSarsa = sarsaType.doubleSarsa( //
-        banditsModel, //
         DefaultLearningRate.of(15, 1.31), //
         qsa1, qsa2, sac1, sac2, policy1, policy2);
     for (int index = 0; index < batches; ++index) {
@@ -78,7 +77,7 @@ class BanditsTrain {
         IO.println(index + " " + epsilon.Get(index).maps(DecimalForm._2) + " " + error.maps(DecimalForm._3));
       policy.setQsa(doubleSarsa.qsa());
       policy.setSac(doubleSarsa.sac());
-      ExploringStarts.batch(banditsModel, policy, n, doubleSarsa);
+      ExploringStarts.batch(policy, n, doubleSarsa);
     }
     IO.println("---");
     IO.println("true state values:");

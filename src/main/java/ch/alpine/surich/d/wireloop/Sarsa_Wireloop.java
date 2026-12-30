@@ -42,7 +42,7 @@ class Sarsa_Wireloop implements ManipulateProvider {
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     for (int index = 0; index < batches; ++index) {
       Infoline infoline = Infoline.of(wireloop, ref, qsa);
-      ExploringStarts.batch(wireloop, policy, nstep, sarsa);
+      ExploringStarts.batch(policy, nstep, sarsa);
       imageIconRecorder.write(WireloopHelper.render(wireloopRaster, ref, qsa));
       if (infoline.isLossfree())
         break;

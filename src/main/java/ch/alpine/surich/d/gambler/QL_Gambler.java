@@ -50,7 +50,7 @@ class QL_Gambler implements ManipulateProvider {
     for (int index = 0; index < batches; ++index) {
       Infoline.of(gamblerModel, ref, qsa);
       for (int count = 0; count < 1; ++count) {
-        ExploringStarts.batch(gamblerModel, policy, 1, stepDigest);
+        ExploringStarts.batch(policy, 1, stepDigest);
       }
       imageIconRecorder.write(StateActionRasters.qsaPolicyRef(new GamblerRaster(gamblerModel), qsa, ref));
     }

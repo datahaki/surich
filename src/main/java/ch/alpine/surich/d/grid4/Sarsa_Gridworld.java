@@ -53,7 +53,7 @@ class Sarsa_Gridworld implements ManipulateProvider {
       imageIconRecorder.write(StateActionRasters.qsaLossRef(new GridworldRaster(gridworld), qsa, ref));
       Infoline.of(gridworld, ref, qsa);
       // sarsa.supplyPolicy(() -> policy);
-      ExploringStarts.batch(gridworld, policy, nstep, sarsa);
+      ExploringStarts.batch(policy, nstep, sarsa);
     }
     // qsa.print(Round.toMultipleOf(DecimalScalar.of(.01)));
     IO.println("---");

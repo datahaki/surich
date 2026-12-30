@@ -51,7 +51,7 @@ class Sarsa_Gambler implements ManipulateProvider {
     Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     for (int index = 0; index < batches; ++index) {
       Infoline.of(gamblerModel, ref, qsa);
-      ExploringStarts.batch(gamblerModel, policy, 1, sarsa);
+      ExploringStarts.batch(policy, 1, sarsa);
       // ---
       imageIconRecorder1.write(StateActionRasters.qsaPolicyRef(gamblerRaster, qsa, ref));
       imageIconRecorder2.write(StateActionRasters.qsa( //

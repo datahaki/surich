@@ -39,7 +39,7 @@ enum Sarsa_Cliffwalk {
     for (int index = 0; index < batches; ++index) {
       // if (batches - 10 < index)
       Infoline infoline = Infoline.of(cliffwalk, ref, qsa);
-      ExploringStarts.batch(cliffwalk, policy, nstep, sarsa);
+      ExploringStarts.batch(policy, nstep, sarsa);
       imageIconRecorder.write(StateActionRasters.qsaLossRef(cliffwalkRaster, qsa, ref));
       if (infoline.isLossfree())
         break;

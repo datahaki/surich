@@ -60,7 +60,7 @@ class GamblerModelTest {
     DiscreteModel discreteModel = new GamblerModel(10, Rational.HALF);
     FeatureMapper featureMapper = ExactFeatureMapper.of(discreteModel);
     FeatureWeight w = new FeatureWeight(featureMapper);
-    assertThrows(Exception.class, () -> SarsaType.ORIGINAL.trueOnline(null, RealScalar.of(0.9), featureMapper, //
+    assertThrows(Exception.class, () -> SarsaType.ORIGINAL.trueOnline(RealScalar.of(0.9), featureMapper, //
         learningRate, w, new DiscreteStateActionCounter(), null));
   }
 

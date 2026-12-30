@@ -34,7 +34,7 @@ enum TTD0_Randomwalk {
         vs, randomwalk.gamma(), DefaultLearningRate.of(3, .6), new DiscreteStateActionCounter());
     Policy policy = EquiprobablePolicy.create(randomwalk);
     for (int count = 0; count < 1000; ++count)
-      ExploringStarts.batch(randomwalk, policy, ttd0);
+      ExploringStarts.batch(policy, ttd0);
     DiscreteUtils.print(randomwalk, vs, DecimalForm._2);
   }
 

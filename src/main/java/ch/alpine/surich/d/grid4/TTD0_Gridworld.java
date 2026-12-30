@@ -52,7 +52,7 @@ class TTD0_Gridworld extends ShowManipulate {
     Policy policy = EquiprobablePolicy.create(gridWorld);
     TableBuilder tableBuilder = new TableBuilder();
     for (int count = 0; count < 300; ++count) {
-      ExploringStarts.batch(gridWorld, policy, ttd0);
+      ExploringStarts.batch(policy, ttd0);
       Scalar diff = DiscreteValueFunctions.distance(sol, vs);
       tableBuilder.appendRow(RealScalar.of(count), diff);
     }

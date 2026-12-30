@@ -48,7 +48,7 @@ class Sarsa_Dynamaze implements ManipulateProvider {
       Infoline infoline = Infoline.of(dynamaze, ref, qsa);
       // sarsa.supplyPolicy(() -> policy);
       // for (int count = 0; count < 5; ++count)
-      ExploringStarts.batch(dynamaze, policy, nstep, sarsa);
+      ExploringStarts.batch(policy, nstep, sarsa);
       imageIconRecorder.write(StateRasters.vs_rescale(dynamazeRaster, qsa));
       if (infoline.isLossfree())
         break;

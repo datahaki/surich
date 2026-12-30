@@ -51,14 +51,14 @@ class TOS_Gambler implements ManipulateProvider {
     EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(gamblerModel, qsa, sac);
     LearningRate learningRate = DefaultLearningRate.of(RealScalar.of(3), RealScalar.of(0.81));
     // LearningRate learningRate = ConstantLearningRate.of(RealScalar.of(0.3), false); // the case without warmStart
-    TrueOnlineSarsa trueOnlineSarsa = sarsaType.trueOnline(gamblerModel, LAMBDA, mapper, learningRate, w, sac, policy);
+    TrueOnlineSarsa trueOnlineSarsa = sarsaType.trueOnline(LAMBDA, mapper, learningRate, w, sac, policy);
     Timing timing = Timing.started();
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     TableBuilder tableBuilder = new TableBuilder();
     for (int batch = 0; batch < batches; ++batch) {
       // IO.println("batch " + batch);
       policy.setQsa(trueOnlineSarsa.qsaInterface());
-      ExploringStarts.batch(gamblerModel, policy, trueOnlineSarsa);
+      ExploringStarts.batch(policy, trueOnlineSarsa);
       // DiscreteQsa toQsa = trueOnlineSarsa.getQsa();
       // XYtoSarsa.append(Tensors.vector(RealScalar.of(index).number(), errorAnalysis.getError(discreteModel, optimalQsa, toQsa).number()));
       DiscreteQsa qsaRef = trueOnlineSarsa.qsa();

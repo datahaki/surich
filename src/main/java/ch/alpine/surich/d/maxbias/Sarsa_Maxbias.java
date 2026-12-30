@@ -36,7 +36,7 @@ enum Sarsa_Maxbias {
       if (batches - 10 < index)
         Infoline.of(maxbias, ref, qsa);
       // sarsa.supplyPolicy(() -> policy);
-      ExploringStarts.batch(maxbias, policy, nstep, sarsa, avs);
+      ExploringStarts.batch(policy, nstep, sarsa, avs);
     }
     DiscreteVs vs = DiscreteUtils.createVs(maxbias, qsa);
     DiscreteUtils.print(vs, DecimalForm._3);

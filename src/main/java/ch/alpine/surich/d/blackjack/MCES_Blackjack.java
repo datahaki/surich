@@ -34,7 +34,7 @@ enum MCES_Blackjack {
     for (int index = 0; index < batches; ++index) {
       IO.println(index + " " + epsilon.Get(index));
       for (int count = 0; count < batches; ++count) {
-        episodes += ExploringStarts.batchWithReplay(blackjack, policy, mces);
+        episodes += ExploringStarts.batchWithReplay(policy, mces);
       }
       imageIconRecorder.write(BlackjackHelper.joinAll(blackjack, mces.qsa()));
       IO.println(episodes);
