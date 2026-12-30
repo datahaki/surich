@@ -36,7 +36,7 @@ enum MCES_Randomwalk {
         if (!equals)
           throw new RuntimeException();
       }
-      ExploringStarts.batch(randomwalk, policy, mces);
+      ExploringStarts.batch(policy, mces);
     }
     DiscreteQsa qsa = mces.qsa();
     DiscreteUtils.print(qsa, DecimalForm._2);

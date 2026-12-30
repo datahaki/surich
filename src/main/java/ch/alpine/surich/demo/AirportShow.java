@@ -49,7 +49,7 @@ class AirportShow extends ShowManipulate {
       for (int index = 0; index < batches; ++index) {
         EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(airport, mces.qsa(), mces.sac());
         policy.setExplorationRate(ConstantExplorationRate.of(0.1));
-        ExploringStarts.batch(airport, policy, mces);
+        ExploringStarts.batch(policy, mces);
         XYmc.append(Tensors.of(RealScalar.of(index), DiscreteModelErrorAnalysis.LINEAR_POLICY.getError(airport, optimalQsa, mces.qsa())));
       }
       IO.println("time for MonteCarlo: " + timing.seconds() + "s");

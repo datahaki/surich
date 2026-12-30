@@ -44,8 +44,8 @@ enum MonteCarloAnalysisShow {
       DiscreteQsa qsa = DiscreteQsa.build(discreteModel);
       StateActionCounter sac = new DiscreteStateActionCounter();
       PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(discreteModel, qsa, sac);
-      final MonteCarloTrial sarsa = SarsaMonteCarloTrial.of(discreteModel, SarsaType.QLEARNING, //
-          ConstantLearningRate.of(RealScalar.of(0.05)), qsa, sac, policy, 1);
+      final MonteCarloTrial sarsa = SarsaMonteCarloTrial.of( //
+          SarsaType.QLEARNING, ConstantLearningRate.of(RealScalar.of(0.05)), qsa, sac, policy, 1);
       Timing timing = Timing.started();
       for (int index = 0; index < batches * 10; ++index)
         sarsa.executeBatch();

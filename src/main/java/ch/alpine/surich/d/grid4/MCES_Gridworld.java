@@ -36,7 +36,7 @@ class MCES_Gridworld implements ManipulateProvider {
     for (int index = 0; index < batches; ++index) {
       Infoline.of(gridworld, ref, mces.qsa());
       for (int count = 0; count < 1; ++count) {
-        ExploringStarts.batch(gridworld, policy, mces);
+        ExploringStarts.batch(policy, mces);
       }
       imageIconRecorder.write(StateActionRasters.qsaLossRef(new GridworldRaster(gridworld), mces.qsa(), ref));
     }

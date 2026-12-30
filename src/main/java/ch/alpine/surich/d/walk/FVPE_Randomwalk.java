@@ -29,7 +29,7 @@ class FVPE_Randomwalk implements VoidProvider {
         randomwalk, null);
     Policy policy = EquiprobablePolicy.create(randomwalk);
     for (int count = 0; count < 100; ++count)
-      ExploringStarts.batch(randomwalk, policy, fvpe);
+      ExploringStarts.batch(policy, fvpe);
     DiscreteVs vs = fvpe.vs();
     DiscreteUtils.print(vs, DecimalForm._2);
     return null;

@@ -35,7 +35,7 @@ class CAMC_Gridworld implements ManipulateProvider {
       for (int count = 0; count < 20; ++count) {
         Policy policy = EquiprobablePolicy.create(gridworld);
         // EGreedyPolicy.bestEquiprobable(gridworld, camc.vs(), epsilon.Get(index));
-        ExploringStarts.batch(gridworld, policy, camc);
+        ExploringStarts.batch(policy, camc);
       }
       imageIconRecorder.write(StateRasters.vs(gridworldRaster, DiscreteValueFunctions.rescaled(camc.vs())));
     }

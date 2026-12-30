@@ -20,7 +20,7 @@ enum FVPE_Gambler {
     FirstVisitPolicyEvaluation fvpe = new FirstVisitPolicyEvaluation( //
         gamblerModel, null);
     for (int count = 0; count < 100; ++count) {
-      ExploringStarts.batch(gamblerModel, policy, fvpe);
+      ExploringStarts.batch(policy, fvpe);
       DiscreteVs vs = fvpe.vs();
       Scalar diff = DiscreteValueFunctions.distance(vs, ref);
       IO.println(count + " " + N.DOUBLE.apply(diff));

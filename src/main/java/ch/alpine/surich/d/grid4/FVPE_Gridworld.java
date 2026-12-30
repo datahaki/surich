@@ -35,7 +35,7 @@ enum FVPE_Gridworld {
     FirstVisitPolicyEvaluation fvpe = new FirstVisitPolicyEvaluation( //
         gridworld, null);
     Policy policy = EquiprobablePolicy.create(gridworld);
-    ExploringStarts.batch(gridworld, policy, fvpe);
+    ExploringStarts.batch(policy, fvpe);
     DiscreteVs vs = fvpe.vs();
     DiscreteUtils.print(vs, DecimalForm._1);
   }

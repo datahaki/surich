@@ -31,7 +31,7 @@ enum MCES_Cliffwalk {
       for (int count = 0; count < 10; ++count) {
         StateActionCounter sac = new DiscreteStateActionCounter();
         PolicyBase policy = PolicyType.EGREEDY.bestEquiprobable(cliffwalk, mces.qsa(), sac);
-        ExploringStarts.batch(cliffwalk, policy, mces);
+        ExploringStarts.batch(policy, mces);
       }
       imageIconRecorder.write(StateActionRasters.qsaLossRef(cliffwalkRaster, mces.qsa(), ref));
     }

@@ -16,7 +16,7 @@ class MCES_InfiniteVariance implements VoidProvider {
     MonteCarloExploringStarts mces = new MonteCarloExploringStarts(infiniteVariance);
     Policy policy = EquiprobablePolicy.create(infiniteVariance);
     for (int c = 0; c < 100; ++c)
-      ExploringStarts.batch(infiniteVariance, policy, mces);
+      ExploringStarts.batch(policy, mces);
     DiscreteQsa qsa = mces.qsa();
     DiscreteUtils.print(qsa);
     return null;

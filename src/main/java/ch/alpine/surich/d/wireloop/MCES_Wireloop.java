@@ -36,7 +36,7 @@ class MCES_Wireloop implements ManipulateProvider {
     for (int index = 0; index < batches; ++index) {
       Infoline infoline = Infoline.of(wireloop, ref, mces.qsa());
       for (int count = 0; count < 4; ++count)
-        ExploringStarts.batch(wireloop, policy, mces);
+        ExploringStarts.batch(policy, mces);
       imageIconRecorder.write(WireloopHelper.render(wireloopRaster, ref, mces.qsa()));
       if (infoline.isLossfree())
         break;

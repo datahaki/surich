@@ -37,7 +37,7 @@ class MCES_Gambler implements ManipulateProvider {
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     for (int index = 0; index < batches; ++index) {
       Infoline.of(gambler, ref, mces.qsa());
-      ExploringStarts.batch(gambler, policy, mces);
+      ExploringStarts.batch(policy, mces);
       Tensor tensor = StateActionRasters.qsaPolicyRef(gamblerRaster, mces.qsa(), ref);
       imageIconRecorder.write(tensor);
     }

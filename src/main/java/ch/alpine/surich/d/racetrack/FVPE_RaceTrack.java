@@ -18,7 +18,7 @@ enum FVPE_RaceTrack {
         racetrack, null);
     Policy policy = EquiprobablePolicy.create(racetrack);
     for (int count = 0; count < 10; ++count)
-      ExploringStarts.batch(racetrack, policy, fvpe);
+      ExploringStarts.batch(policy, fvpe);
     DiscreteVs vs = fvpe.vs();
     DiscreteUtils.print(vs, DecimalForm._1);
   }
