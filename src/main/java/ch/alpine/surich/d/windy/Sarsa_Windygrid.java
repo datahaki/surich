@@ -37,7 +37,7 @@ class Sarsa_Windygrid implements ManipulateProvider {
     LearningRate learningRate = DefaultLearningRate.of(3, 0.51);
     StateActionCounter sac = new DiscreteStateActionCounter();
     EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(windygrid, qsa, sac);
-    Sarsa sarsa = sarsaType.sarsa(windygrid, learningRate, qsa, sac, policy);
+    Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     for (int index = 0; index < batches; ++index) {
       Infoline infoline = Infoline.of(windygrid, ref, qsa);

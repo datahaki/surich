@@ -48,7 +48,7 @@ class Sarsa_Gambler implements ManipulateProvider {
     // ---
     ImageIconRecorder imageIconRecorder1 = ImageIconRecorder.loop(Duration.ofMillis(250));
     ImageIconRecorder imageIconRecorder2 = ImageIconRecorder.loop(Duration.ofMillis(250));
-    Sarsa sarsa = sarsaType.sarsa(gamblerModel, learningRate, qsa, sac, policy);
+    Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     for (int index = 0; index < batches; ++index) {
       Infoline.of(gamblerModel, ref, qsa);
       ExploringStarts.batch(gamblerModel, policy, 1, sarsa);

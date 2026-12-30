@@ -46,7 +46,7 @@ class QL_Gambler implements ManipulateProvider {
     // IO.println(qsa.size());
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     LearningRate learningRate = DefaultLearningRate.of(2, 0.51);
-    Sarsa stepDigest = sarsaType.sarsa(gamblerModel, learningRate, qsa, sac, policyEGreedy);
+    Sarsa stepDigest = sarsaType.sarsa(learningRate, qsa, sac, policyEGreedy);
     for (int index = 0; index < batches; ++index) {
       Infoline.of(gamblerModel, ref, qsa);
       for (int count = 0; count < 1; ++count) {

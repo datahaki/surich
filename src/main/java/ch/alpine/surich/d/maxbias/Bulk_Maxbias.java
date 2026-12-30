@@ -59,7 +59,7 @@ enum Bulk_Maxbias implements ManipulateProvider {
         StateActionCounter sac = new DiscreteStateActionCounter();
         EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(maxbias, qsa, sac);
         policy.setExplorationRate(LinearExplorationRate.of(100, 0.2, 0.01));
-        Sarsa sarsa = sarsaType.sarsa(maxbias, DefaultLearningRate.of((Scalar) factor, (Scalar) exponent), qsa, sac, policy);
+        Sarsa sarsa = sarsaType.sarsa(DefaultLearningRate.of((Scalar) factor, (Scalar) exponent), qsa, sac, policy);
         LearningContender learningContender = LearningContender.sarsa(maxbias, sarsa);
         learningCompetition.put(new IntPoint(x, y), learningContender);
         ++y;

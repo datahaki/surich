@@ -49,7 +49,7 @@ class Bulk_Gridworld implements ManipulateProvider {
         StateActionCounter sac = new DiscreteStateActionCounter();
         EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(gambler, qsa, sac);
         policy.setExplorationRate(LinearExplorationRate.of(100, 0.1, 0.01));
-        Sarsa sarsa = sarsaType.sarsa(gambler, DefaultLearningRate.of((Scalar) factor, (Scalar) exponent), qsa, sac, policy);
+        Sarsa sarsa = sarsaType.sarsa(DefaultLearningRate.of((Scalar) factor, (Scalar) exponent), qsa, sac, policy);
         LearningContender learningContender = LearningContender.sarsa(gambler, sarsa);
         learningCompetition.put(new IntPoint(x, y), learningContender);
         ++y;

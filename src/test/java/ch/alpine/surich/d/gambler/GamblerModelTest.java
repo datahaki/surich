@@ -70,7 +70,7 @@ class GamblerModelTest {
     GamblerModel gamblerModel = new GamblerModel(100, RealScalar.of(0.4));
     QsaInterface qsa = DiscreteQsa.build(gamblerModel);
     StateActionCounter sac = new DiscreteStateActionCounter();
-    Sarsa sarsa = SarsaType.ORIGINAL.sarsa(gamblerModel, learningRate, qsa, sac, PolicyType.EGREEDY.bestEquiprobable(gamblerModel, qsa, sac));
+    Sarsa sarsa = SarsaType.ORIGINAL.sarsa(learningRate, qsa, sac, PolicyType.EGREEDY.bestEquiprobable(gamblerModel, qsa, sac));
     Tensor state = Tensors.vector(1);
     Tensor action = Tensors.vector(0);
     Scalar first = learningRate.alpha(new StepRecord(state, action, RealScalar.ZERO, state, false), sarsa.sac());

@@ -43,7 +43,7 @@ class BanditsTrain {
     EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(banditsModel, qsa, sac);
     policy.setExplorationRate(LinearExplorationRate.of(batches, 0.6, 0.01));
     // ---
-    final Sarsa sarsa = sarsaType.sarsa(banditsModel, learningRate, qsa, sac, policy);
+    final Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     // ---
     for (int index = 0; index < batches; ++index) {
       IO.println("" + index);

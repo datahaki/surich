@@ -50,7 +50,7 @@ class Bulk_Gambler implements ManipulateProvider {
         StateActionCounter sac = new DiscreteStateActionCounter();
         EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(gamblerModel, qsa, sac);
         policy.setExplorationRate(LinearExplorationRate.of(100, 0.2, 0.01));
-        Sarsa sarsa = sarsaType.sarsa(gamblerModel, DefaultLearningRate.of((Scalar) factor, (Scalar) exponent), qsa, sac, policy);
+        Sarsa sarsa = sarsaType.sarsa(DefaultLearningRate.of((Scalar) factor, (Scalar) exponent), qsa, sac, policy);
         LearningContender learningContender = LearningContender.sarsa(gamblerModel, sarsa);
         learningCompetition.put(new IntPoint(x, y), learningContender);
         ++y;

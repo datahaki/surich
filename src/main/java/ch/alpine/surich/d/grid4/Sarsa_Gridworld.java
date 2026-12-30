@@ -48,7 +48,7 @@ class Sarsa_Gridworld implements ManipulateProvider {
     policy.setExplorationRate(LinearExplorationRate.of(batches, 0.2, 0.01));
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     LearningRate learningRate = DefaultLearningRate.of(2, 0.6);
-    Sarsa sarsa = sarsaType.sarsa(gridworld, learningRate, qsa, sac, policy);
+    Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     for (int index = 0; index < batches; ++index) {
       imageIconRecorder.write(StateActionRasters.qsaLossRef(new GridworldRaster(gridworld), qsa, ref));
       Infoline.of(gridworld, ref, qsa);

@@ -43,7 +43,7 @@ class PS_Dynamaze implements ManipulateProvider {
     StateActionCounter sac = new DiscreteStateActionCounter();
     EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(dynamaze, qsa, sac);
     policy.setExplorationRate(LinearExplorationRate.of(batches, 0.1, 0.01));
-    Sarsa sarsa = sarsaType.sarsa(dynamaze, learningRate, qsa, sac, policy);
+    Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     PrioritizedSweeping prioritizedSweeping = new PrioritizedSweeping(sarsa, 10, RealScalar.ZERO);
     StepExploringStarts stepExploringStarts = //
         new StepExploringStarts(dynamaze, prioritizedSweeping) {

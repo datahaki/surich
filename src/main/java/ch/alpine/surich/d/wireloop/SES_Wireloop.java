@@ -32,7 +32,7 @@ enum SES_Wireloop {
     StateActionCounter sac = new DiscreteStateActionCounter();
     EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(wireloop, qsa, sac);
     policy.setExplorationRate(LinearExplorationRate.of(batches, 0.1, 0.01));
-    Sarsa sarsa = sarsaType.sarsa(wireloop, DefaultLearningRate.of(7, 1.11), qsa, sac, policy);
+    Sarsa sarsa = sarsaType.sarsa(DefaultLearningRate.of(7, 1.11), qsa, sac, policy);
     DequeExploringStarts exploringStartsStream = new DequeExploringStarts(wireloop, nstep, sarsa) {
       @Override
       public Policy batchPolicy(int batch) {

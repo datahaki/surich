@@ -9,6 +9,7 @@ import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.pol.StateActionCounter;
@@ -19,6 +20,7 @@ import ch.alpine.subare.util.DiscreteStateActionCounter;
 import ch.alpine.subare.util.StateAction;
 import ch.alpine.subare.util.UcbUtils;
 import ch.alpine.subare.val.DiscreteQsa;
+import ch.alpine.subare.val.QsaInterface;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -70,7 +72,7 @@ class AirportTest {
     Airport airport = Airport.INSTANCE;
     DiscreteQsa qsa = DiscreteQsa.build(airport);
     StateActionCounter sac = new DiscreteStateActionCounter();
-    Sarsa sarsa = SarsaType.ORIGINAL.sarsa(airport, ConstantLearningRate.of(RealScalar.ZERO), //
+    Sarsa sarsa = SarsaType.ORIGINAL.sarsa(ConstantLearningRate.of(RealScalar.ZERO), //
         qsa, sac, PolicyType.EGREEDY.bestEquiprobable(airport, qsa, sac));
     for (Tensor state : airport.allStates()) {
       for (Tensor action : airport.actions(state)) {
@@ -101,14 +103,22 @@ class AirportTest {
     }
   }
 
+  public static DiscreteQsa getUcbInQsa(DiscreteModel discreteModel, QsaInterface qsa, StateActionCounter sac) {
+    DiscreteQsa qsaWithUcb = DiscreteQsa.build(discreteModel);
+    for (Tensor state : discreteModel.allStates())
+      for (Tensor action : discreteModel.actions(state))
+        qsaWithUcb.assign(state, action, UcbUtils.getUpperConfidenceBound(state, action, qsa.value(state, action), sac));
+    return qsaWithUcb;
+  }
+
   @Test
   void testUcb() {
     Airport airport = Airport.INSTANCE;
     DiscreteQsa qsa = DiscreteQsa.build(airport);
     StateActionCounter sac = new DiscreteStateActionCounter();
-    Sarsa sarsa = SarsaType.ORIGINAL.sarsa(airport, ConstantLearningRate.of(RealScalar.ZERO), //
+    Sarsa sarsa = SarsaType.ORIGINAL.sarsa(ConstantLearningRate.of(RealScalar.ZERO), //
         qsa, sac, PolicyType.EGREEDY.bestEquiprobable(airport, qsa, sac));
-    DiscreteQsa ucbInQsa = UcbUtils.getUcbInQsa(airport, qsa, sarsa.sac());
+    DiscreteQsa ucbInQsa = getUcbInQsa(airport, qsa, sarsa.sac());
     for (Tensor state : airport.allStates()) {
       for (Tensor action : airport.actions(state)) {
         assertEquals(UcbUtils.getUpperConfidenceBound(state, action, qsa.value(state, action), sarsa.sac()), DoubleScalar.POSITIVE_INFINITY);
@@ -119,7 +129,7 @@ class AirportTest {
     Tensor action = airport.actions(state).get(0);
     Tensor nextState = airport.move(state, action);
     sarsa.digest(new StepRecord(state, action, RealScalar.ZERO, nextState, false));
-    ucbInQsa = UcbUtils.getUcbInQsa(airport, qsa, sarsa.sac());
+    ucbInQsa = getUcbInQsa(airport, qsa, sarsa.sac());
     for (Tensor s : airport.allStates()) {
       for (Tensor a : airport.actions(s)) {
         if (s.equals(state) && a.equals(action))

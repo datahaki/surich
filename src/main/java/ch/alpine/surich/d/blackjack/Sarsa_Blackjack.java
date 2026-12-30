@@ -32,7 +32,7 @@ enum Sarsa_Blackjack {
     EGreedyPolicy policy = (EGreedyPolicy) PolicyType.EGREEDY.bestEquiprobable(blackjack, qsa, sac);
     policy.setExplorationRate(LinearExplorationRate.of(batches, 0.1, 0.01));
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
-    Sarsa sarsa = sarsaType.sarsa(blackjack, DefaultLearningRate.of(2, 0.6), qsa, sac, policy);
+    Sarsa sarsa = sarsaType.sarsa(DefaultLearningRate.of(2, 0.6), qsa, sac, policy);
     for (int index = 0; index < batches; ++index) {
       // Scalar error = DiscreteQsas.distance(qsa, ref);
       IO.println(index + " " + epsilon.Get(index).maps(DecimalForm._2));

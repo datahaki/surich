@@ -47,7 +47,7 @@ class SES_Gridworld implements ManipulateProvider {
     policy.setExplorationRate(LinearExplorationRate.of(batches, 0.2, 0.01));
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(250));
     LearningRate learningRate = DefaultLearningRate.of(5, 1.1);
-    Sarsa sarsa = sarsaType.sarsa(gridworld, learningRate, qsa, sac, policy);
+    Sarsa sarsa = sarsaType.sarsa(learningRate, qsa, sac, policy);
     DequeExploringStarts exploringStartsStream = new DequeExploringStarts(gridworld, nstep, sarsa) {
       @Override
       public Policy batchPolicy(int batch) {

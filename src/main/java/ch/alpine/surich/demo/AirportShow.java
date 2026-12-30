@@ -58,7 +58,7 @@ class AirportShow extends ShowManipulate {
     DiscreteQsa qsaSarsa = DiscreteQsa.build(airport); // q-function for training, initialized to 0
     SarsaType sarsaType = SarsaType.ORIGINAL;
     StateActionCounter sac = new DiscreteStateActionCounter();
-    final Sarsa sarsa = sarsaType.sarsa(airport, ConstantLearningRate.of(RealScalar.of(0.05)), qsaSarsa, sac,
+    final Sarsa sarsa = sarsaType.sarsa(ConstantLearningRate.of(RealScalar.of(0.05)), qsaSarsa, sac,
         PolicyType.EGREEDY.bestEquiprobable(airport, qsaSarsa, sac));
     {
       Timing timing = Timing.started();
