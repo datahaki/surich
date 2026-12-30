@@ -8,9 +8,7 @@ import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.fig.plt.ArrayPlot;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
-import ch.alpine.subare.util.DiscreteUtils;
 import ch.alpine.subare.val.DiscreteQsa;
-import ch.alpine.subare.val.DiscreteVs;
 import ch.alpine.surich.util.gfx.StateActionRasters;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
@@ -24,7 +22,7 @@ import ch.alpine.tensor.col.ColorDataGradients;
 public class AVI_Gambler implements ManipulateProvider {
   public Integer max = 100;
   public Scalar P_win = Rational.THIRD;
-  public ColorDataGradients cdg = ColorDataGradients.CLASSIC;
+  public ColorDataGradients cdg = ColorDataGradients.TEMPERATURE_WEATHER;
 
   @Override
   public JComponent getContainer() {
@@ -37,7 +35,6 @@ public class AVI_Gambler implements ManipulateProvider {
     Tensor qsaPolicy = StateActionRasters._render2(gamblerRaster, ref);
     Show show2 = new Show();
     show2.add(ArrayPlot.of(qsaPolicy, cdg));
-    DiscreteVs vs = DiscreteUtils.createVs(gamblerModel, ref);
     return ShowGridComponent.of(show1, show2);
   }
 

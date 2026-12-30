@@ -4,6 +4,7 @@ package ch.alpine.surich.d.nim;
 import java.util.HashSet;
 import java.util.Set;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
 import ch.alpine.subare.api.StepRecord;
@@ -13,7 +14,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.TensorComparator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.num.Boole;
@@ -25,15 +25,13 @@ import ch.alpine.tensor.sca.Chop;
 class NimModel extends DeterministicDiscreteModel {
   private final TensorUnaryOperator MIN;
   private volatile Tensor ALL_STATES = null;
-  private final int n;
-  private final int height;
+  private final Tensor start;
 
-  /** @param n
-   * @param height */
-  public NimModel(int n, int height) {
+  /** @param start */
+  public NimModel(Tensor start) {
+    this.start = start;
+    int n = start.length();
     MIN = SymmetricGroup.of(n).minimum(n, TensorComparator.INSTANCE);
-    this.n = n;
-    this.height = height;
   }
 
   @Override
@@ -46,7 +44,7 @@ class NimModel extends DeterministicDiscreteModel {
 
   @Override
   public Tensor startStates() {
-    return ConstantArray.of(RealScalar.of(height), 1, n);
+    return Tensor.wrap(start);
   }
 
   @Override
@@ -55,6 +53,7 @@ class NimModel extends DeterministicDiscreteModel {
       return Tensors.unmodifiableEmpty();
     Set<Tensor> set = new HashSet<>();
     Tensor actions = Tensors.empty();
+    int n = Integers.requireEquals(start.length(), state.length());
     for (int i = 0; i < n; ++i) {
       int free = state.Get(i).number().intValue();
       for (int j = 1; j <= free; ++j) {

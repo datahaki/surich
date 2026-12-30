@@ -17,8 +17,7 @@ enum FVPE_Gambler {
     GamblerModel gamblerModel = GamblerModel.createDefault();
     DiscreteVs ref = GamblerHelper.getOptimalVs(gamblerModel);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, ref, null);
-    FirstVisitPolicyEvaluation fvpe = new FirstVisitPolicyEvaluation( //
-        gamblerModel, null);
+    FirstVisitPolicyEvaluation fvpe = new FirstVisitPolicyEvaluation(gamblerModel, null);
     for (int count = 0; count < 100; ++count) {
       ExploringStarts.batch(policy, fvpe);
       DiscreteVs vs = fvpe.vs();
