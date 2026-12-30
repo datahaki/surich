@@ -23,8 +23,8 @@ class CarRentalTest {
    * @param action
    * @param next
    * @return probability to reach next as a result of taking action in given state */
-  public static Scalar transitionProbability(DiscreteModel actionValueInterface, Tensor state, Tensor action, Tensor next) {
-    return actionValueInterface.saResults(state, action).stream() //
+  public static Scalar transitionProbability(DiscreteModel discreteModel, Tensor state, Tensor action, Tensor next) {
+    return discreteModel.saResults(state, action).stream() //
         .filter(sar -> sar.nextState().equals(next)) //
         .map(SaResult::probability) //
         .reduce(Scalar::add) //
