@@ -6,7 +6,7 @@ import java.util.List;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.math.Coinflip;
+import ch.alpine.subare.math.Cointoss;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -42,7 +42,7 @@ record PigModel(Scalar p_win) implements DiscreteModel {
   public StepRecord sample(Tensor state, Tensor action) {
     Throw.unless(!isTerminal(state));
     if (action.equals(RealScalar.ZERO)) {
-      if (Coinflip.of(p_win).tossHead()) {
+      if (Cointoss.of(p_win).isHead()) {
         Scalar next = Clips.positive(MAX).apply(RealScalar.ONE.add(state));
         return new StepRecord(state, action, RealScalar.ZERO, next, false);
       }

@@ -12,7 +12,7 @@ import ch.alpine.extern.ArgMax;
 import ch.alpine.extern.Serialization;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.math.Coinflip;
+import ch.alpine.subare.math.Cointoss;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.UnitVector;
@@ -44,11 +44,11 @@ public class LiveLearn {
     }
 
     public void episode(Tensor s_prev, Scalar p_explore, RandomGenerator random) {
-      final Coinflip coinflipExplore = Coinflip.of(p_explore);
+      final Cointoss coinflipExplore = Cointoss.of(p_explore);
       for (int i = 0; i < episodeMaxLen; ++i) {
         Tensor Qs = netLayer.forward(s_prev);
         Tensor actions = discreteModel.actions(s_prev);
-        int argmax = coinflipExplore.tossHead(random) //
+        int argmax = coinflipExplore.isHead(random) //
             ? random.nextInt(actions.length())
             : ArgMax.of(Qs);
         Tensor action = actions.Get(argmax);

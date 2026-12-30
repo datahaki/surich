@@ -3,7 +3,7 @@ package ch.alpine.surich.d.walk;
 
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.math.Coinflip;
+import ch.alpine.subare.math.Cointoss;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -16,7 +16,7 @@ import ch.alpine.tensor.num.Boole;
 
 /** Example 6.2: Random Walk, p.133 */
 class Randomwalk implements DiscreteModel {
-  private static final Coinflip COINFLIP = Coinflip.of(Rational.HALF);
+  private static final Cointoss COINFLIP = Cointoss.of(Rational.HALF);
   // ---
   private static final Tensor TERMINATE1 = RealScalar.ZERO; // A
   // ---
@@ -63,7 +63,7 @@ class Randomwalk implements DiscreteModel {
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;
-    return COINFLIP.tossHead() //
+    return COINFLIP.isHead() //
         ? state.add(RealScalar.ONE)
         : state.subtract(RealScalar.ONE);
   }

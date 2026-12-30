@@ -7,7 +7,7 @@ import java.util.List;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.math.Coinflip;
+import ch.alpine.subare.math.Cointoss;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -30,7 +30,7 @@ public class GamblerModel implements DiscreteModel {
   private final Tensor states;
   private final Scalar last;
   private final Scalar P_win;
-  private final Coinflip coinflip;
+  private final Cointoss coinflip;
 
   public static GamblerModel createDefault() {
     return new GamblerModel(100, Rational.of(4, 10));
@@ -42,7 +42,7 @@ public class GamblerModel implements DiscreteModel {
     states = Range.of(0, max + 1).unmodifiable();
     last = Last.of(states);
     this.P_win = P_win;
-    coinflip = Coinflip.of(P_win);
+    coinflip = Cointoss.of(P_win);
   }
 
   public GamblerModel(int max, Number P_win) {
@@ -74,7 +74,7 @@ public class GamblerModel implements DiscreteModel {
 
   // ---
   private Tensor move(Tensor state, Tensor action) { // non-deterministic
-    if (coinflip.tossHead()) // win
+    if (coinflip.isHead()) // win
       return state.add(action);
     return state.subtract(action);
   }

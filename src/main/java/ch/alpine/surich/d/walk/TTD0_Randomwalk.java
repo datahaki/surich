@@ -1,7 +1,6 @@
 // code by jph
 package ch.alpine.surich.d.walk;
 
-import ch.alpine.subare.math.PolynomialBasis;
 import ch.alpine.subare.pol.EquiprobablePolicy;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.rate.DefaultLearningRate;

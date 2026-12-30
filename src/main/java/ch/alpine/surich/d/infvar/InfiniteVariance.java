@@ -6,7 +6,7 @@ import java.util.List;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StepRecord;
-import ch.alpine.subare.math.Coinflip;
+import ch.alpine.subare.math.Cointoss;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -21,7 +21,7 @@ public class InfiniteVariance implements DiscreteModel {
   static final Scalar END_PROB = RealScalar.of(0.1);
   private static final Tensor STATES = Tensors.of(BACK, END).unmodifiable();
   private static final Tensor ACTIONS = Tensors.of(BACK, END).unmodifiable(); // increment
-  private static final Coinflip COINFLIP = Coinflip.of(END_PROB);
+  private static final Cointoss COINFLIP = Cointoss.of(END_PROB);
   public static final InfiniteVariance INSTANCE = new InfiniteVariance();
 
   @Override
@@ -55,7 +55,7 @@ public class InfiniteVariance implements DiscreteModel {
       return state;
     if (action.equals(END))
       return END; // END is used as state
-    if (COINFLIP.tossHead())
+    if (COINFLIP.isHead())
       return END; // END is used as state
     return BACK; // BACK is used as state
   }
