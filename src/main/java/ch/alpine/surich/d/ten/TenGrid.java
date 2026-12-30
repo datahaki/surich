@@ -46,6 +46,7 @@ class TenGrid extends DeterministicDiscreteModel {
     return GAMMA;
   }
 
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     Throw.unless(!isTerminal(state));
     return state.add(action).maps(CLIP_STATE);

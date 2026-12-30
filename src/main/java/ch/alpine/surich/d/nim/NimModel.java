@@ -16,8 +16,8 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.TensorComparator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
+import ch.alpine.tensor.grp.SymmetricGroup;
 import ch.alpine.tensor.num.Boole;
-import ch.alpine.tensor.num.SymmetricGroup;
 import ch.alpine.tensor.sca.Chop;
 
 /** For Tic-Tac-Toe, I recommend a fully connected network with two hidden layers, each containing 32–64 neurons.

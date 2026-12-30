@@ -6,9 +6,9 @@ import java.util.stream.IntStream;
 import ch.alpine.extern.Integers;
 import ch.alpine.tensor.alg.TensorComparator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.num.Cycles;
-import ch.alpine.tensor.num.PermutationCycles;
-import ch.alpine.tensor.num.PermutationGroup;
+import ch.alpine.tensor.grp.Cycles;
+import ch.alpine.tensor.grp.PermutationCycles;
+import ch.alpine.tensor.grp.PermutationGroup;
 
 enum StaticHelper {
   ;

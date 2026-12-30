@@ -53,6 +53,7 @@ class Charger extends DeterministicDiscreteModel {
     return RealScalar.ONE;
   }
 
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
       return state;

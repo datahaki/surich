@@ -88,6 +88,7 @@ public class Wireloop extends DeterministicDiscreteModel {
   }
 
   // ---
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     return state.add(action);
   }

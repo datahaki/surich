@@ -63,6 +63,7 @@ public class Ch03Gridworld extends DeterministicDiscreteModel {
         : RealScalar.MINUS_ONE;
   }
 
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (state.equals(WARP1_ANTE))
       return WARP1_POST;

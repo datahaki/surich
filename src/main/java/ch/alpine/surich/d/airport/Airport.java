@@ -82,6 +82,7 @@ public class Airport extends DeterministicDiscreteModel {
     return new StepRecord(state, action, reward, next, isTerminal(next));
   }
 
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state)) {
       Chop.NONE.requireClose(action, Tensors.of(RealScalar.ZERO));

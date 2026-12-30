@@ -80,6 +80,7 @@ class Dynamaze extends DeterministicDiscreteModel {
     return RealScalar.of(0.95);
   }
 
+  @Override
   public Tensor move(Tensor state, Tensor action) {
     Tensor next = state.add(action);
     return statesIndex.containsKey(next) ? next : state;
