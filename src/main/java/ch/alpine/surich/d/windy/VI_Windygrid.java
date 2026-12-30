@@ -29,7 +29,7 @@ enum VI_Windygrid implements VoidProvider {
     final Tensor values = vi.vs().values();
     IO.println(values);
     Policy policy = PolicyType.GREEDY.bestEquiprobable(windygrid, vi.vs(), null);
-    EpisodeInterface episodeInterface = EpisodeKickoff.single(windygrid, policy);
+    EpisodeInterface episodeInterface = EpisodeKickoff.single(policy);
     while (episodeInterface.hasNext()) {
       StepRecord stepRecord = episodeInterface.step();
       IO.println(stepRecord.prevState() + " + " + stepRecord.action() + " -> " + stepRecord.nextState());

@@ -56,7 +56,7 @@ class QL_Gambler implements ManipulateProvider {
     }
     // DiscreteUtils.print(qsa, Round._2);
     // IO.println("---");
-    EpisodeInterface mce = EpisodeKickoff.single(gamblerModel, policy);
+    EpisodeInterface mce = EpisodeKickoff.single(policy);
     while (mce.hasNext()) {
       StepRecord stepRecord = mce.step();
       Tensor state = stepRecord.prevState();

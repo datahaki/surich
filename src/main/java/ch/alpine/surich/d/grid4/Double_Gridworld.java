@@ -68,7 +68,7 @@ class Double_Gridworld implements ManipulateProvider {
     IO.println("---");
     DiscreteVs vs = DiscreteUtils.createVs(gridworld, doubleSarsa.qsa());
     Policy policyVs = PolicyType.GREEDY.bestEquiprobable(gridworld, vs, null);
-    EpisodeInterface ei = EpisodeKickoff.single(gridworld, policyVs);
+    EpisodeInterface ei = EpisodeKickoff.single(policyVs);
     while (ei.hasNext()) {
       StepRecord stepRecord = ei.step();
       Tensor state = stepRecord.prevState();

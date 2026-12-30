@@ -29,7 +29,7 @@ class BlackjackEpisodeLength implements ManipulateProvider {
     Policy policy = EquiprobablePolicy.create(blackjack);
     Map<Integer, Integer> counts = new TreeMap<>();
     for (int episode = 0; episode < episodes; ++episode) {
-      EpisodeInterface episodeInterface = EpisodeKickoff.single(blackjack, policy);
+      EpisodeInterface episodeInterface = EpisodeKickoff.single(policy);
       int count = 0;
       while (episodeInterface.hasNext()) {
         episodeInterface.step();

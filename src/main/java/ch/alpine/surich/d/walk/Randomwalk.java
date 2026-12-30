@@ -1,10 +1,7 @@
 // code by jph
 package ch.alpine.surich.d.walk;
 
-import java.util.List;
-
 import ch.alpine.subare.api.DiscreteModel;
-import ch.alpine.subare.api.SaResult;
 import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Coinflip;
 import ch.alpine.tensor.Rational;
@@ -76,11 +73,6 @@ class Randomwalk implements DiscreteModel {
     Throw.unless(!isTerminal(state));
     Tensor next = move(state, action);
     return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
-  }
-
-  @Override
-  public List<SaResult> saResults(Tensor state, Tensor action) {
-    throw new UnsupportedOperationException();
   }
 
   public boolean isTerminal(Tensor state) {

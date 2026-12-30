@@ -42,7 +42,7 @@ enum VI_Cliffwalk {
     // IO.println(state + " " + values.get(stateI).map(ROUND));
     // }
     Policy policy = PolicyType.GREEDY.bestEquiprobable(cliffwalk, ref, null);
-    EpisodeInterface mce = EpisodeKickoff.single(cliffwalk, policy);
+    EpisodeInterface mce = EpisodeKickoff.single(policy);
     while (mce.hasNext()) {
       StepRecord stepRecord = mce.step();
       Tensor state = stepRecord.prevState();

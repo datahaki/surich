@@ -51,7 +51,7 @@ enum Double_Maxbias {
     DiscreteVs vs = DiscreteUtils.createVs(maxbias, qsa1);
     MathematicaFormat.Put.of(HomeDirectory.Ephemeral.resolve("gridworld_" + sarsaType), vs.values());
     Policy policy = PolicyType.GREEDY.bestEquiprobable(maxbias, doubleSarsa.qsa(), doubleSarsa.sac());
-    EpisodeInterface ei = EpisodeKickoff.single(maxbias, policy);
+    EpisodeInterface ei = EpisodeKickoff.single(policy);
     while (ei.hasNext()) {
       StepRecord stepRecord = ei.step();
       Tensor state = stepRecord.prevState();

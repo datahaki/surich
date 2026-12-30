@@ -36,7 +36,7 @@ class VI_RaceTrack implements ManipulateProvider {
     ImageIconRecorder imageIconRecorder = ImageIconRecorder.loop(Duration.ofMillis(400));
     for (Tensor start : racetrack.statesStart) {
       Tensor image = racetrack.image();
-      MonteCarloEpisode mce = new MonteCarloEpisode(racetrack, policy, start, new LinkedList<>());
+      MonteCarloEpisode mce = new MonteCarloEpisode(policy, start, new LinkedList<>());
       while (mce.hasNext()) {
         StepRecord stepRecord = mce.step();
         {

@@ -36,7 +36,7 @@ enum GamblerHelper {
     DiscreteUtils.print(qsa, DecimalForm._2);
     IO.println("---");
     Policy policy = PolicyType.GREEDY.bestEquiprobable(gamblerModel, qsa, null);
-    EpisodeInterface mce = EpisodeKickoff.single(gamblerModel, policy, //
+    EpisodeInterface mce = EpisodeKickoff.single(policy, //
         gamblerModel.startStates().get(gamblerModel.startStates().length() / 2));
     while (mce.hasNext()) {
       StepRecord stepRecord = mce.step();
