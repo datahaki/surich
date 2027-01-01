@@ -11,7 +11,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.api.TensorScalarFunction;
 
@@ -32,7 +31,6 @@ public class Wireloop extends DeterministicDiscreteModel {
       { 0, -1 }, //
       { 0, +1 } //
   }).unmodifiable();
-  static final Tensor ACTIONS_TERMINAL = Array.zeros(1, 2).unmodifiable();
   // ---
   private final Tensor image;
   private final TensorScalarFunction function;
@@ -75,10 +73,8 @@ public class Wireloop extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
-    return isTerminal(state) //
-        ? ACTIONS_TERMINAL // list of actions {...} with only single action = {0, 0}
-        : ACTIONS;
+  public Tensor actionsOfNonTerminal(Tensor state) {
+    return ACTIONS;
   }
 
   @Override

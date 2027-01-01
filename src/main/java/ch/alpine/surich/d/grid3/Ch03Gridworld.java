@@ -41,7 +41,7 @@ public class Ch03Gridworld extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
+  public Tensor actionsOfNonTerminal(Tensor state) {
     return ACTIONS;
   }
 

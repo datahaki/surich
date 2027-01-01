@@ -66,10 +66,8 @@ class Dynamaze extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
-    return isTerminal(state) //
-        ? Tensors.unmodifiableEmpty()
-        : ACTIONS;
+  public Tensor actionsOfNonTerminal(Tensor state) {
+    return ACTIONS;
   }
 
   @Override

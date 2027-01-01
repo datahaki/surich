@@ -72,10 +72,8 @@ public class Windygrid extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
-    return isTerminal(state) //
-        ? Tensors.unmodifiableEmpty()
-        : stateActionMap.actions(state);
+  public Tensor actionsOfNonTerminal(Tensor state) {
+    return stateActionMap.actions(state);
   }
 
   @Override

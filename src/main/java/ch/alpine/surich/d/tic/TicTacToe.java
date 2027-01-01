@@ -37,11 +37,9 @@ class TicTacToe extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
+  public Tensor actionsOfNonTerminal(Tensor state) {
     // check isTerminal is needed because somebody may have won
     // even if freePos != {}
-    if (isTerminal(state))
-      return Tensors.unmodifiableEmpty();
     Set<Tensor> set = new HashSet<>();
     Tensor actions = Tensors.reserve(9);
     freePos(state).forEach(i -> {

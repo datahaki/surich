@@ -57,9 +57,7 @@ public class Airport extends DeterministicDiscreteModel {
 
   /** @return possible stakes */
   @Override
-  public Tensor actions(Tensor state) {
-    if (isTerminal(state))
-      return Tensors.unmodifiableEmpty();
+  public Tensor actionsOfNonTerminal(Tensor state) {
     Tensor actions = Tensors.empty();
     int c1 = Scalars.intValueExact(state.Get(1));
     int c2 = Scalars.intValueExact(state.Get(2));

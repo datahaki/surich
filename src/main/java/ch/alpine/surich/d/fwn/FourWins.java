@@ -51,9 +51,7 @@ class FourWins extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
-    if (isTerminal(state))
-      return Tensors.unmodifiableEmpty();
+  public Tensor actionsOfNonTerminal(Tensor state) {
     Set<Tensor> set = new HashSet<>();
     Tensor actions = Tensors.reserve(n);
     for (int i = 0; i < n; ++i) {

@@ -45,9 +45,7 @@ class NimModel extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
-    if (isTerminal(state))
-      return Tensors.unmodifiableEmpty();
+  public Tensor actionsOfNonTerminal(Tensor state) {
     Set<Tensor> set = new HashSet<>();
     Tensor actions = Tensors.empty();
     int n = Integers.requireEquals(start.length(), state.length());

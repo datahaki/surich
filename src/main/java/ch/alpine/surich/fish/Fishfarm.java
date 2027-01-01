@@ -45,7 +45,7 @@ class Fishfarm extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor actions(Tensor state) {
+  public Tensor actionsOfNonTerminal(Tensor state) {
     Scalar fish = state.Get(1);
     return Range.of(0, Scalars.intValueExact(fish) + 1);
   }
