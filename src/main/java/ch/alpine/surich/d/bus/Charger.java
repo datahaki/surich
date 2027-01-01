@@ -3,9 +3,7 @@ package ch.alpine.surich.d.bus;
 
 import java.awt.Dimension;
 
-import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -66,7 +64,8 @@ class Charger extends DeterministicDiscreteModel {
     return next;
   }
 
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
     final int capacity = Scalars.intValueExact(state.Get(1));
     if (isTerminal(next)) {
       if (isTerminal(state))
@@ -84,13 +83,12 @@ class Charger extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
-  @PackageTestAccess
-  boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return Scalars.intValueExact(state.Get(0)) == tripProfile.length() - 1;
   }
 }

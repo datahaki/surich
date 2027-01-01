@@ -2,7 +2,6 @@
 package ch.alpine.surich.d.airport;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -76,13 +75,6 @@ public class Airport extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    Scalar reward = _expectedReward(state, action);
-    return new StepRecord(state, action, reward, next, isTerminal(next));
-  }
-
-  @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state)) {
       Chop.NONE.requireClose(action, Tensors.of(RealScalar.ZERO));
@@ -93,7 +85,8 @@ public class Airport extends DeterministicDiscreteModel {
     return state.add(shift);
   }
 
-  public Scalar reward(Tensor state, Tensor action, Tensor next) { // deterministic
+  @Override
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) { // deterministic
     if (isTerminal(state))
       return RealScalar.ZERO;
     Scalar customers = RandomVariate.of(DISTRIBUTION); // either 0, 1, 2, 3
@@ -113,11 +106,13 @@ public class Airport extends DeterministicDiscreteModel {
     return states.extract(0, 1);
   }
 
-  public boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return state.Get(0).equals(RealScalar.of(LASTT));
   }
 
-  Scalar _expectedReward(Tensor state, Tensor action) {
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
     if (isTerminal(state))
       return RealScalar.ZERO;
     // deal with rebalancing costs

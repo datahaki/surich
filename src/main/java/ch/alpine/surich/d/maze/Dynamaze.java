@@ -4,13 +4,11 @@ package ch.alpine.surich.d.maze;
 import java.util.List;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.subare.math.Index;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.num.Boole;
@@ -81,23 +79,23 @@ class Dynamaze extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor move(Tensor state, Tensor action) {
+  protected Tensor move(Tensor state, Tensor action) {
     Tensor next = state.add(action);
     return statesIndex.containsKey(next) ? next : state;
   }
 
-  Scalar reward(Tensor state, Tensor next) {
-    return Boole.of(!isTerminal(state) && isTerminal(next));
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
+    return Boole.of(isTerminal(next));
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Throw.unless(!isTerminal(state));
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, next), next, isTerminal(next));
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
-  public boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return terminalIndex.containsKey(state);
   }
 

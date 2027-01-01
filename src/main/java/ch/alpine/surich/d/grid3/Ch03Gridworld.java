@@ -2,7 +2,6 @@
 package ch.alpine.surich.d.grid3;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -51,7 +50,17 @@ public class Ch03Gridworld extends DeterministicDiscreteModel {
     return RealScalar.of(0.9);
   }
 
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
+  @Override
+  public Tensor move(Tensor state, Tensor action) {
+    if (state.equals(WARP1_ANTE))
+      return WARP1_POST;
+    if (state.equals(WARP2_ANTE))
+      return WARP2_POST;
+    return state.add(action).maps(CLIP);
+  }
+
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
     if (state.equals(WARP1_ANTE))
       return RealScalar.of(10);
     if (state.equals(WARP2_ANTE))
@@ -64,17 +73,12 @@ public class Ch03Gridworld extends DeterministicDiscreteModel {
   }
 
   @Override
-  public Tensor move(Tensor state, Tensor action) {
-    if (state.equals(WARP1_ANTE))
-      return WARP1_POST;
-    if (state.equals(WARP2_ANTE))
-      return WARP2_POST;
-    return state.add(action).maps(CLIP);
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, false);
+  protected boolean isTerminal(Tensor state) {
+    return false;
   }
 }

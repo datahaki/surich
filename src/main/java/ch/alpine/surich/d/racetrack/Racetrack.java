@@ -6,10 +6,9 @@ import java.util.List;
 import java.util.Map;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
+import ch.alpine.subare.api.StateActionMap;
+import ch.alpine.subare.api.StateActionMaps;
 import ch.alpine.subare.math.Index;
-import ch.alpine.surich.StateActionMap;
-import ch.alpine.surich.StateActionMaps;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -177,7 +176,8 @@ public class Racetrack extends DeterministicDiscreteModel {
   }
 
   // boolean
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
     if (!isTerminal(state) && isTerminal(next))
       if (next.equals(STATE_COLLISION))
         return RealScalar.of(-10); // cost of collision, required for value iteration
@@ -188,16 +188,16 @@ public class Racetrack extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
   boolean isStart(Tensor state) {
     return statesStartIndex.containsKey(state);
   }
 
-  public boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return statesTerminalIndex.containsKey(state);
   }
 

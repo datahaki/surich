@@ -2,7 +2,6 @@
 package ch.alpine.surich.d.ten;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -52,17 +51,18 @@ class TenGrid extends DeterministicDiscreteModel {
     return state.add(action).maps(CLIP_STATE);
   }
 
-  public Scalar reward(Tensor next) {
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
     return RealScalar.of(isTerminal(next) ? 10 : -1);
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(next), next, isTerminal(next));
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
-  private boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return state.equals(terminal);
   }
 }

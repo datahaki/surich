@@ -2,7 +2,6 @@
 package ch.alpine.surich.d.cliff;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -79,15 +78,6 @@ public class Cliffwalk extends DeterministicDiscreteModel {
     return RealScalar.ONE;
   }
 
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
-    if (isTerminal(next))
-      return Boole.of(!isTerminal(state));
-    if (next.equals(START) && Scalars.lessThan( //
-        RealScalar.ONE, Vector1Norm.between(state, next)))
-      return PRICE_CLIFF; // walked off cliff
-    return PRICE_MOVE; // -1 until goal is reached
-  }
-
   @Override
   public Tensor move(Tensor state, Tensor action) {
     Throw.unless(!isTerminal(state));
@@ -99,19 +89,29 @@ public class Cliffwalk extends DeterministicDiscreteModel {
     return next;
   }
 
-  @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
-  }
-
   boolean isCliff(Tensor coord) {
     Scalar x = coord.Get(0);
     return coord.Get(1).equals(RealScalar.of(MY)) && //
         Sign.isPositive(x) && Scalars.lessThan(x, RealScalar.of(MX));
   }
 
-  public boolean isTerminal(Tensor state) {
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
+    if (isTerminal(next))
+      return Boole.of(!isTerminal(state));
+    if (next.equals(START) && Scalars.lessThan( //
+        RealScalar.ONE, Vector1Norm.between(state, next)))
+      return PRICE_CLIFF; // walked off cliff
+    return PRICE_MOVE; // -1 until goal is reached
+  }
+
+  @Override
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
+  }
+
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return state.equals(GOAL);
   }
 }

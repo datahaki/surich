@@ -8,7 +8,6 @@ import java.util.stream.IntStream;
 
 import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.surich.AllStatesBuilder;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -95,9 +94,13 @@ class TicTacToe extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(next), next, isTerminal(next));
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
+    return reward(next);
+  }
+
+  @Override
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
   @PackageTestAccess
@@ -106,8 +109,8 @@ class TicTacToe extends DeterministicDiscreteModel {
         .filter(i -> Scalars.isZero(state.Get(i)));
   }
 
-  @PackageTestAccess
-  boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return Scalars.nonZero(reward(state)) //
         || freePos(state).count() == 0;
   }

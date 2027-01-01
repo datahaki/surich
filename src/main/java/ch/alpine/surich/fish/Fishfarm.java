@@ -3,7 +3,6 @@
 package ch.alpine.surich.fish;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -77,7 +76,8 @@ class Fishfarm extends DeterministicDiscreteModel {
     return Round.FUNCTION.apply(res.multiply(max));
   }
 
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
+  @Override
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
     if (isTerminal(state))
       return RealScalar.ZERO;
     Scalar fish = (Scalar) action;
@@ -91,13 +91,12 @@ class Fishfarm extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
-  // ---
-  public boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return state.Get(0).equals(RealScalar.of(period));
   }
 }

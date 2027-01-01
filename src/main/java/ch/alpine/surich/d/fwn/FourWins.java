@@ -8,9 +8,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.surich.AllStatesBuilder;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -155,10 +153,13 @@ class FourWins extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    // Throw.unless(!isTerminal(state));
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(next), next, isTerminal(next));
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
+    return reward(next);
+  }
+
+  @Override
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
   }
 
   private static OptionalInt freePos(Tensor state, int i) {
@@ -169,8 +170,8 @@ class FourWins extends DeterministicDiscreteModel {
     return IntStream.range(0, state.length()).allMatch(i -> freePos(state, i).isEmpty());
   }
 
-  @PackageTestAccess
-  boolean isTerminal(Tensor state) {
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return Scalars.nonZero(reward(state)) //
         || allBlocked(state);
   }

@@ -40,8 +40,8 @@ class CliffwalkTest {
   @Test
   void testReward() {
     Cliffwalk cliffwalk = new Cliffwalk(12, 4);
-    assertEquals(cliffwalk.reward(Tensors.vector(11, 2), null, Tensors.vector(11, 3)), RealScalar.ONE);
-    assertEquals(cliffwalk.reward(Tensors.vector(11, 3), null, Tensors.vector(11, 3)), RealScalar.ZERO);
+    assertEquals(cliffwalk.expectedReward(Tensors.vector(11, 2), null, Tensors.vector(11, 3)), RealScalar.ONE);
+    assertEquals(cliffwalk.expectedReward(Tensors.vector(11, 3), null, Tensors.vector(11, 3)), RealScalar.ZERO);
     // assertEquals(cliffwalk.move(, Tensors.vector(0, -1)), Tensors.vector(0, 0));
     // assertEquals(cliffwalk.move(Tensors.vector(0, 0), Tensors.vector(0, 1)), Tensors.vector(0, 1));
     // assertEquals(cliffwalk.move(Tensors.vector(0, 3), Tensors.vector(0, 1)), Tensors.vector(0, 3));

@@ -4,12 +4,10 @@ package ch.alpine.surich.d.grid4;
 import java.util.function.Predicate;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.sca.Clip;
@@ -60,13 +58,17 @@ public class Ch04Gridworld extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Throw.unless(!isTerminal(state));
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, NEGATIVE_ONE, next, isTerminal(next));
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
+    return NEGATIVE_ONE;
   }
 
-  private boolean isTerminal(Tensor state) {
+  @Override
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
+  }
+
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return state.equals(TERMINATE1) //
         || state.equals(TERMINATE2);
   }

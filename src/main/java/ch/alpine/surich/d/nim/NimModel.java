@@ -5,15 +5,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 import ch.alpine.extern.Integers;
-import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
 import ch.alpine.surich.AllStatesBuilder;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.TensorComparator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.grp.SymmetricGroup;
@@ -88,14 +85,17 @@ class NimModel extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Throw.unless(!isTerminal(state));
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(next), next, isTerminal(next));
+  protected Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
+    return reward(next);
   }
 
-  @PackageTestAccess
-  boolean isTerminal(Tensor state) {
+  @Override
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
+  }
+
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return Chop.NONE.allZero(state);
   }
 

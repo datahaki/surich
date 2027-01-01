@@ -2,15 +2,13 @@
 package ch.alpine.surich.d.windy;
 
 import ch.alpine.subare.api.DeterministicDiscreteModel;
-import ch.alpine.subare.api.StepRecord;
-import ch.alpine.surich.StateActionMap;
-import ch.alpine.surich.StateActionMaps;
+import ch.alpine.subare.api.StateActionMap;
+import ch.alpine.subare.api.StateActionMaps;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.sca.Clip;
@@ -85,13 +83,6 @@ public class Windygrid extends DeterministicDiscreteModel {
     return RealScalar.ONE; // undiscounted task
   }
 
-  // ---
-  public Scalar reward(Tensor state, Tensor action, Tensor next) {
-    return isTerminal(next) //
-        ? RealScalar.ZERO
-        : NEGATIVE_ONE; // -1 until goal is reached
-  }
-
   @Override
   public Tensor move(Tensor state, Tensor action) {
     if (isTerminal(state))
@@ -108,13 +99,19 @@ public class Windygrid extends DeterministicDiscreteModel {
   }
 
   @Override
-  public StepRecord sample(Tensor state, Tensor action) {
-    Throw.unless(!isTerminal(state));
-    Tensor next = move(state, action);
-    return new StepRecord(state, action, reward(state, action, next), next, isTerminal(next));
+  public Scalar expectedReward(Tensor state, Tensor action, Tensor next) {
+    return isTerminal(next) //
+        ? RealScalar.ZERO
+        : NEGATIVE_ONE; // -1 until goal is reached
   }
 
-  private static boolean isTerminal(Tensor state) {
+  @Override
+  protected Scalar sampleReward(Tensor state, Tensor action, Tensor next) {
+    return expectedReward(state, action, next);
+  }
+
+  @Override
+  protected boolean isTerminal(Tensor state) {
     return state.equals(GOAL);
   }
 }
