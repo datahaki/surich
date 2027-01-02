@@ -47,7 +47,7 @@ class CarRentalTest {
   void testTransitionProb() {
     CarRental carRental = new CarRental(20);
     Tensor state = Tensors.vector(2, 3);
-    Tensor action = RealScalar.MINUS_ONE;
+    Tensor action = RealScalar.NEGATIVE_ONE;
     Tensor next = Tensors.vector(3, 2);
     Scalar prob = transitionProbability(carRental, state, action, next);
     Chop._03.requireClose(prob, RealScalar.of(0.01849));
@@ -57,7 +57,7 @@ class CarRentalTest {
   void testTransitionProb1() {
     CarRental carRental = new CarRental(20);
     Tensor state = Tensors.vector(2, 3);
-    Tensor action = RealScalar.MINUS_ONE;
+    Tensor action = RealScalar.NEGATIVE_ONE;
     Tensor next = Tensors.vector(10, 10);
     Scalar prob = transitionProbability(carRental, state, action, next);
     Chop._09.requireClose(prob, RealScalar.of(2.053630315535358E-7));

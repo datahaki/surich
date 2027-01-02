@@ -16,7 +16,7 @@ class MaxbiasTest {
     Maxbias maxbias = new Maxbias(3);
     assertEquals(maxbias.move(RealScalar.ONE, RealScalar.ONE), RealScalar.ZERO);
     assertEquals(maxbias.move(RealScalar.of(2), RealScalar.of(1)), RealScalar.of(3));
-    assertEquals(maxbias.move(RealScalar.of(2), RealScalar.MINUS_ONE), RealScalar.of(1));
+    assertEquals(maxbias.move(RealScalar.of(2), RealScalar.NEGATIVE_ONE), RealScalar.of(1));
   }
 
   @Test

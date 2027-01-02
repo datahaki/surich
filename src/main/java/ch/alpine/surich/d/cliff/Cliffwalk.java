@@ -19,7 +19,7 @@ import ch.alpine.tensor.sca.Sign;
 /** Example 6.6 p. 132, cliff walking */
 public class Cliffwalk extends DeterministicDiscreteModel {
   static final Scalar PRICE_CLIFF = RealScalar.of(-20);
-  static final Scalar PRICE_MOVE = RealScalar.MINUS_ONE;
+  static final Scalar PRICE_MOVE = RealScalar.NEGATIVE_ONE;
   // ---
   final int NX;
   final int NY;

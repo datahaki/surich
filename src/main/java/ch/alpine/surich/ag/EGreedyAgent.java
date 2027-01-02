@@ -1,7 +1,10 @@
 // code by jph
 package ch.alpine.surich.ag;
 
-import ch.alpine.subare.math.FairArg;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
+import ch.alpine.subare.math.RobustArgMax;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -30,10 +33,10 @@ public class EGreedyAgent extends Agent {
       notifyAboutRandomizedDecision();
       return RANDOM.nextInt(Qt.length());
     }
-    FairArg fairArgMax = FairArg.max(Qt);
-    if (!fairArgMax.isUnique())
+    List<Integer> list = RobustArgMax.DEFAULT.list(Qt);
+    if (1 < list.size())
       notifyAboutRandomizedDecision();
-    return fairArgMax.nextRandomIndex(); // (2.2)
+    return list.get(ThreadLocalRandom.current().nextInt(list.size()));
   }
 
   @Override

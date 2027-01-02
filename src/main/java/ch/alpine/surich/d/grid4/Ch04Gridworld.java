@@ -15,7 +15,7 @@ import ch.alpine.tensor.sca.Clips;
 
 /** Example 4.1, p.76 */
 public class Ch04Gridworld extends DeterministicDiscreteModel {
-  private static final Scalar NEGATIVE_ONE = RealScalar.MINUS_ONE;
+  private static final Scalar NEGATIVE_ONE = RealScalar.NEGATIVE_ONE;
   private static final Tensor TERMINATE1 = Tensors.vector(0, 0); // A
   private static final Tensor TERMINATE2 = Tensors.vector(3, 3); // A'
   private static final Clip CLIP = Clips.positive(3);

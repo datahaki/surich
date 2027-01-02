@@ -19,7 +19,7 @@ import ch.alpine.tensor.sca.Clips;
 /** game idea taken from gemini */
 record PigModel(Scalar p_win) implements DiscreteModel {
   private static final int MAX = 10;
-  private static final Scalar TERMINAL = RealScalar.MINUS_ONE;
+  private static final Scalar TERMINAL = RealScalar.NEGATIVE_ONE;
 
   @Override
   public Tensor allStates() {

@@ -19,7 +19,7 @@ class Dynamaze extends DeterministicDiscreteModel {
   static final Tensor RED = Tensors.vector(255, 0, 0, 255);
   static final Tensor GREEN = Tensors.vector(0, 255, 0, 255);
   static final Tensor BLACK = Tensors.vector(0, 0, 0, 255);
-  static final Scalar MINUS_ONE = RealScalar.MINUS_ONE;
+  static final Scalar MINUS_ONE = RealScalar.NEGATIVE_ONE;
   static final Tensor ACTIONS = Tensors.matrix(new Number[][] { //
       { -1, 0 }, //
       { +1, 0 }, //

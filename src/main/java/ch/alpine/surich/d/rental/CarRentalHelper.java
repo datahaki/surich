@@ -3,6 +3,7 @@ package ch.alpine.surich.d.rental;
 
 import java.util.List;
 
+import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.pol.PolicyType;
 import ch.alpine.subare.val.DiscreteVs;
@@ -36,7 +37,7 @@ enum CarRentalHelper {
   public static Tensor render(CarRental carRental, Policy policy) {
     final Tensor tensor = Array.of(_ -> DoubleScalar.INDETERMINATE, 21, 21);
     for (Tensor state : carRental.allStates()) {
-      Tensor action = policy.sample(state);
+      Tensor action = Policies.sample(policy, state);
       int x = Scalars.intValueExact(state.Get(0));
       int y = Scalars.intValueExact(state.Get(1));
       Scalar sca = RealScalar.of(5).add(action).divide(RealScalar.of(10));

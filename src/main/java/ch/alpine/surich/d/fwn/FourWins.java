@@ -85,7 +85,7 @@ class FourWins extends DeterministicDiscreteModel {
     int j = optionalInt.getAsInt();
     Tensor next = state.negate();
     Chop.NONE.requireZero(next.Get(i, j)); // check that slot is vacant
-    next.set(RealScalar.MINUS_ONE, i, j);
+    next.set(RealScalar.NEGATIVE_ONE, i, j);
     return MIN.apply(next);
   }
 
@@ -100,7 +100,7 @@ class FourWins extends DeterministicDiscreteModel {
           Tensor block = Flatten.of(state.block(List.of(i, j), len));
           // IO.println(i + "," + j + " -> " + block);
           if (block.equals(ONES))
-            return RealScalar.MINUS_ONE;
+            return RealScalar.NEGATIVE_ONE;
           if (block.equals(NEGA))
             return RealScalar.ONE;
         }
@@ -113,7 +113,7 @@ class FourWins extends DeterministicDiscreteModel {
           Tensor block = Flatten.of(state.block(List.of(i, j), len));
           // IO.println(i + "," + j + " -> " + block);
           if (block.equals(ONES))
-            return RealScalar.MINUS_ONE;
+            return RealScalar.NEGATIVE_ONE;
           if (block.equals(NEGA))
             return RealScalar.ONE;
         }
@@ -129,7 +129,7 @@ class FourWins extends DeterministicDiscreteModel {
                 state.Get(i + 2, j + 2), //
                 state.Get(i + 3, j + 3));
             if (block.equals(ONES))
-              return RealScalar.MINUS_ONE;
+              return RealScalar.NEGATIVE_ONE;
             if (block.equals(NEGA))
               return RealScalar.ONE;
           }
@@ -140,7 +140,7 @@ class FourWins extends DeterministicDiscreteModel {
                 state.Get(i + 1, j + 2), //
                 state.Get(i + 0, j + 3));
             if (block.equals(ONES))
-              return RealScalar.MINUS_ONE;
+              return RealScalar.NEGATIVE_ONE;
             if (block.equals(NEGA))
               return RealScalar.ONE;
           }

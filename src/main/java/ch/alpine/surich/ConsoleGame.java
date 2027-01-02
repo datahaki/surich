@@ -9,6 +9,7 @@ import java.util.function.Function;
 import ch.alpine.bridge.io.AnsiColor;
 import ch.alpine.subare.api.DiscreteModel;
 import ch.alpine.subare.api.StepRecord;
+import ch.alpine.subare.pol.Policies;
 import ch.alpine.subare.pol.Policy;
 import ch.alpine.subare.val.DiscreteQsa;
 import ch.alpine.tensor.RealScalar;
@@ -54,7 +55,7 @@ public record ConsoleGame(Policy policy, Function<Tensor, String> stateToString,
             printInfo(state);
             Tensor pdf = policy.pdf(state);
             IO.println("policy " + pdf);
-            Tensor action = policy.sample(state);
+            Tensor action = Policies.sample(policy, state);
             IO.println("computer chooses " + action);
             StepRecord stepRecord = discreteModel.sample(state, action);
             state = stepRecord.nextState();

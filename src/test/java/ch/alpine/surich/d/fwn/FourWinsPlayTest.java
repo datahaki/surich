@@ -26,12 +26,12 @@ class FourWinsPlayTest {
     {
       Tensor state = Tensors.fromString("{{0,0,0,0},{1,1,1,1},{0,0,0,0},{0,0,0,0}}");
       Scalar reward = fourWins.reward(state);
-      assertEquals(reward, RealScalar.MINUS_ONE);
+      assertEquals(reward, RealScalar.NEGATIVE_ONE);
     }
     {
       Tensor state = Transpose.of(Tensors.fromString("{{0,0,0,0},{1,1,1,1},{0,0,0,0},{0,0,0,0}}"));
       Scalar reward = fourWins.reward(state);
-      assertEquals(reward, RealScalar.MINUS_ONE);
+      assertEquals(reward, RealScalar.NEGATIVE_ONE);
     }
   }
 

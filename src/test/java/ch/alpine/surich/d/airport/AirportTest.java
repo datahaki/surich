@@ -104,9 +104,10 @@ class AirportTest {
 
   public static DiscreteQsa getUcbInQsa(DiscreteModel discreteModel, QsaInterface qsa, StateActionCounter sac) {
     DiscreteQsa qsaWithUcb = DiscreteQsa.build(discreteModel);
+    UcbPolicy ucbPolicy = new UcbPolicy(discreteModel, qsa, sac);
     for (Tensor state : discreteModel.allStates())
       for (Tensor action : discreteModel.actions(state))
-        qsaWithUcb.assign(state, action, UcbPolicy.getUpperConfidenceBound(state, action, qsa.value(state, action), sac));
+        qsaWithUcb.assign(state, action, ucbPolicy.getUpperConfidenceBound(state, action));
     return qsaWithUcb;
   }
 
@@ -118,9 +119,10 @@ class AirportTest {
     Sarsa sarsa = SarsaType.ORIGINAL.sarsa(ConstantLearningRate.of(RealScalar.ZERO), //
         qsa, sac, PolicyType.EGREEDY.bestEquiprobable(airport, qsa, sac));
     DiscreteQsa ucbInQsa = getUcbInQsa(airport, qsa, sarsa.sac());
+    UcbPolicy ucbPolicy = new UcbPolicy(airport, qsa, sac);
     for (Tensor state : airport.allStates()) {
       for (Tensor action : airport.actions(state)) {
-        assertEquals(UcbPolicy.getUpperConfidenceBound(state, action, qsa.value(state, action), sarsa.sac()), DoubleScalar.POSITIVE_INFINITY);
+        assertEquals(ucbPolicy.getUpperConfidenceBound(state, action), DoubleScalar.POSITIVE_INFINITY);
         assertEquals(ucbInQsa.value(state, action), DoubleScalar.POSITIVE_INFINITY);
       }
     }

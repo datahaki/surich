@@ -16,7 +16,7 @@ public final class OptimistAgent extends FairArgAgent {
    * @param alpha is weight for difference (r-Qa) */
   public OptimistAgent(int n, Scalar Q0, Scalar alpha) {
     this.Q0 = Q0;
-    Qt = Array.fill(() -> Q0, n);
+    Qt = Array.same(Q0, n);
     this.alpha = alpha;
   }
 
